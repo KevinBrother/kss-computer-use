@@ -1,0 +1,55 @@
+/target
+# Nested workspace crate builds its own standalone target dir (the crate
+# intentionally declares an empty [workspace] to stay self-contained).
+/crates/native-input/target
+**/*.rs.bk
+.DS_Store
+
+# Multi-agent run transcripts, captured screenshots, and per-run reports are
+# sensitive / machine-generated and must never be committed. Only planning,
+# contract, and review Markdown under .agents/ (CONTRACT.md, README.md,
+# plans/, artifacts/ sources) stays tracked.
+.agents/runs/
+.agents/reports/
+/.agents/build/
+/.agents/scratch/
+**/captures/
+
+# Editor state
+.cursor/
+# Local skill link; its target is empty in this checkout.
+/.claude/skills
+
+# Workstation-specific permissions and troubleshooting journal.
+/docs/user-interventions.md
+
+# Python helper caches
+__pycache__/
+**/__pycache__/
+*.pyc
+
+# Native acceptance-fixture build products (compiled by an independent
+# worker); fixture source stays tracked, binaries/objects do not.
+acceptance-fixture/build/
+/acceptance-fixture/windows/.compile-only-*/
+
+# One-off transfer diagnostics from the repository root.
+/archive.sha256
+/transfer-archive.log
+
+# Local credentials. Only the public fixtures embedded by the tests are shared.
+*.key
+*.token
+*.pem
+!/tests/fixtures/remote/good/ca.pem
+!/tests/fixtures/remote/good/server.pem
+!/tests/fixtures/remote/good/server.key
+!/tests/fixtures/remote/good/client.token
+!/tests/fixtures/remote/good/host.token
+!/tests/fixtures/remote/wrong/ca.pem
+!/tests/fixtures/remote/wrong/server.pem
+!/tests/fixtures/remote/wrong/server.key
+
+# Compiled fixture binaries inside committed .app bundles are build products,
+# not source; Info.plist and other bundle metadata stay tracked.
+.agents/artifacts/**/*.app/Contents/MacOS/

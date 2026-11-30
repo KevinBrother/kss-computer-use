@@ -56,6 +56,17 @@ try {
   assert.equal(meta(await r2.step({...req, request_id:x.request_id, based_on:idB}, attempt)).input_outcome, 'dispatched');
   assert.equal(meta(await r2.step({...req, request_id:'wire-stale', based_on:idB}, attempt)).input_outcome, 'not_started');
   assert.equal(r2.exportTrace().events.at(-1).basis,null,'do not pair across a possibly executed repeated request');
+  // macOS-only short form; keep the same real wire contract, mock inputs only.
+  if (process.platform === 'darwin') {
+    const {createMacShortStep} = await import('../macos-short-step/client.mjs');
+    const c = createMacShortStep({platform:'macos',session_id,observe:call('computer_observe'),step:attempt});
+    const first = await c.observe(); assert.ok(first.frame);
+    await assert.rejects(async () => c.click(first.frame,32,0)); // outside 32x32; valid basis remains
+    const moved = await c.click(first.frame,2,2);
+    assert.ok(moved.frame); assert.notEqual(moved.frame, first.frame);
+    assert.equal(moved.input_outcome,'dispatched');
+    await assert.rejects(async () => c.step(first.frame,{kind:'move',position:[1,1]}));
+  }
   await call('computer_close')({session_id});
   child.stdin.end(); assert.deepEqual(await closed,[0,null]);
   console.log('PASS: release mock stdio → capture → paired action → Python report');

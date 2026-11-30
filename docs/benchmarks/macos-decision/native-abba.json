@@ -1,0 +1,97 @@
+{
+  "image_px": [
+    1365,
+    768
+  ],
+  "initial_frame_ms": 263,
+  "trials": [
+    {
+      "mode": "A",
+      "send_ms": 31222,
+      "receive_ms": 31701,
+      "tool_ms": 413,
+      "correct": true,
+      "exclude_gap": "intervening_rejected_calls",
+      "assistant_start_to_first_chunk_ms": 5987,
+      "first_chunk_to_message_ms": 623,
+      "message_to_dispatch_ms": 7
+    },
+    {
+      "mode": "A",
+      "send_ms": 38674,
+      "receive_ms": 39096,
+      "tool_ms": 396,
+      "correct": true,
+      "exclude_gap": null,
+      "assistant_start_to_first_chunk_ms": 6298,
+      "first_chunk_to_message_ms": 651,
+      "message_to_dispatch_ms": 16
+    },
+    {
+      "mode": "B",
+      "send_ms": 49347,
+      "receive_ms": 49777,
+      "tool_ms": 406,
+      "correct": true,
+      "exclude_gap": null,
+      "assistant_start_to_first_chunk_ms": 9032,
+      "first_chunk_to_message_ms": 1196,
+      "message_to_dispatch_ms": 15
+    },
+    {
+      "mode": "B",
+      "send_ms": 56032,
+      "receive_ms": 56478,
+      "tool_ms": 418,
+      "correct": true,
+      "exclude_gap": null,
+      "assistant_start_to_first_chunk_ms": 4477,
+      "first_chunk_to_message_ms": 1758,
+      "message_to_dispatch_ms": 11
+    },
+    {
+      "mode": "B",
+      "send_ms": 65416,
+      "receive_ms": 65895,
+      "tool_ms": 427,
+      "correct": true,
+      "exclude_gap": null,
+      "assistant_start_to_first_chunk_ms": 8711,
+      "first_chunk_to_message_ms": 209,
+      "message_to_dispatch_ms": 8
+    },
+    {
+      "mode": "B",
+      "send_ms": 75474,
+      "receive_ms": 75961,
+      "tool_ms": 426,
+      "correct": true,
+      "exclude_gap": null,
+      "assistant_start_to_first_chunk_ms": 7955,
+      "first_chunk_to_message_ms": 1599,
+      "message_to_dispatch_ms": 15
+    },
+    {
+      "mode": "A",
+      "send_ms": 84638,
+      "receive_ms": 85094,
+      "tool_ms": 386,
+      "correct": true,
+      "exclude_gap": null,
+      "assistant_start_to_first_chunk_ms": 7850,
+      "first_chunk_to_message_ms": 805,
+      "message_to_dispatch_ms": 12
+    },
+    {
+      "mode": "A",
+      "send_ms": 94245,
+      "receive_ms": 94737,
+      "tool_ms": 406,
+      "correct": true,
+      "exclude_gap": null,
+      "assistant_start_to_first_chunk_ms": 8578,
+      "first_chunk_to_message_ms": 548,
+      "message_to_dispatch_ms": 16
+    }
+  ]
+}

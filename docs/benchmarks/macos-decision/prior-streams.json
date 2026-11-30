@@ -1,0 +1,20 @@
+{
+  "samples": [
+    {
+      "step_start_to_first_tool_block_ms": 6447,
+      "first_to_last_argument_fragment_ms": 1308,
+      "last_fragment_to_block_end_ms": 163,
+      "block_end_to_assistant_message_ms": 4,
+      "argument_fragments": 58,
+      "output_tokens": 72
+    },
+    {
+      "step_start_to_first_tool_block_ms": 5950,
+      "first_to_last_argument_fragment_ms": 1097,
+      "last_fragment_to_block_end_ms": 688,
+      "block_end_to_assistant_message_ms": 4,
+      "argument_fragments": 58,
+      "output_tokens": 72
+    }
+  ]
+}

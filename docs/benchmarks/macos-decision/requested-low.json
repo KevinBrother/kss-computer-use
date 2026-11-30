@@ -1,0 +1,65 @@
+{
+  "actual_provider_effort_verified": false,
+  "image_px": [
+    1365,
+    768
+  ],
+  "steps": [
+    {
+      "arm": "A",
+      "send_ms": 18229,
+      "return_ms": 18711,
+      "excluded": true,
+      "reason": "no_first_frame_timestamp"
+    },
+    {
+      "arm": "A",
+      "send_ms": 24855,
+      "return_ms": 25297,
+      "excluded": false,
+      "reason": null
+    },
+    {
+      "arm": "B",
+      "send_ms": 37764,
+      "return_ms": 38245,
+      "excluded": true,
+      "reason": "helper_preparation_and_raw_image_text"
+    },
+    {
+      "arm": "B",
+      "send_ms": 54614,
+      "return_ms": 55107,
+      "excluded": false,
+      "reason": null
+    },
+    {
+      "arm": "B",
+      "send_ms": 68401,
+      "return_ms": 68886,
+      "excluded": false,
+      "reason": null
+    },
+    {
+      "arm": "B",
+      "send_ms": 77904,
+      "return_ms": 78409,
+      "excluded": false,
+      "reason": null
+    },
+    {
+      "arm": "A",
+      "send_ms": 107851,
+      "return_ms": 108333,
+      "excluded": true,
+      "reason": "syntax_error_before_action"
+    },
+    {
+      "arm": "A",
+      "send_ms": 124032,
+      "return_ms": 124500,
+      "excluded": false,
+      "reason": null
+    }
+  ]
+}

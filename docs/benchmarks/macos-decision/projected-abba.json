@@ -1,0 +1,198 @@
+[
+  {
+    "mode": "A",
+    "trace": {
+      "version": 1,
+      "events": [
+        {
+          "kind": "frame",
+          "id": 1,
+          "at_ms": 157
+        },
+        {
+          "kind": "action",
+          "basis": 1,
+          "at_ms": 5944
+        },
+        {
+          "kind": "frame",
+          "id": 2,
+          "at_ms": 6402
+        },
+        {
+          "kind": "action",
+          "basis": 2,
+          "at_ms": 13438
+        },
+        {
+          "kind": "frame",
+          "id": 3,
+          "at_ms": 13911
+        }
+      ]
+    },
+    "cycles": {
+      "start_ms": 0,
+      "end_ms": 13911,
+      "spans": [
+        {
+          "kind": "assistant_cycle",
+          "start_ms": 560,
+          "end_ms": 5929
+        },
+        {
+          "kind": "assistant_cycle",
+          "start_ms": 6644,
+          "end_ms": 13430
+        }
+      ]
+    }
+  },
+  {
+    "mode": "B",
+    "trace": {
+      "version": 1,
+      "events": [
+        {
+          "kind": "frame",
+          "id": 1,
+          "at_ms": 137
+        },
+        {
+          "kind": "action",
+          "basis": 1,
+          "at_ms": 5398
+        },
+        {
+          "kind": "frame",
+          "id": 2,
+          "at_ms": 5859
+        },
+        {
+          "kind": "action",
+          "basis": 2,
+          "at_ms": 13168
+        },
+        {
+          "kind": "frame",
+          "id": 3,
+          "at_ms": 13589
+        }
+      ]
+    },
+    "cycles": {
+      "start_ms": 0,
+      "end_ms": 13589,
+      "spans": [
+        {
+          "kind": "assistant_cycle",
+          "start_ms": 434,
+          "end_ms": 5388
+        },
+        {
+          "kind": "assistant_cycle",
+          "start_ms": 6106,
+          "end_ms": 13156
+        }
+      ]
+    }
+  },
+  {
+    "mode": "B",
+    "trace": {
+      "version": 1,
+      "events": [
+        {
+          "kind": "frame",
+          "id": 1,
+          "at_ms": 127
+        },
+        {
+          "kind": "action",
+          "basis": 1,
+          "at_ms": 5758
+        },
+        {
+          "kind": "frame",
+          "id": 2,
+          "at_ms": 6209
+        },
+        {
+          "kind": "action",
+          "basis": 2,
+          "at_ms": 14169
+        },
+        {
+          "kind": "frame",
+          "id": 3,
+          "at_ms": 14545
+        }
+      ]
+    },
+    "cycles": {
+      "start_ms": 0,
+      "end_ms": 14545,
+      "spans": [
+        {
+          "kind": "assistant_cycle",
+          "start_ms": 370,
+          "end_ms": 5744
+        },
+        {
+          "kind": "assistant_cycle",
+          "start_ms": 6449,
+          "end_ms": 14159
+        }
+      ]
+    }
+  },
+  {
+    "mode": "A",
+    "trace": {
+      "version": 1,
+      "events": [
+        {
+          "kind": "frame",
+          "id": 1,
+          "at_ms": 133
+        },
+        {
+          "kind": "action",
+          "basis": 1,
+          "at_ms": 5695
+        },
+        {
+          "kind": "frame",
+          "id": 2,
+          "at_ms": 6124
+        },
+        {
+          "kind": "action",
+          "basis": 2,
+          "at_ms": 19543
+        },
+        {
+          "kind": "frame",
+          "id": 3,
+          "at_ms": 19983
+        }
+      ]
+    },
+    "cycles": {
+      "start_ms": 0,
+      "end_ms": 19983,
+      "spans": [
+        {
+          "kind": "assistant_cycle",
+          "start_ms": 374,
+          "end_ms": 5680
+        },
+        {
+          "kind": "assistant_cycle",
+          "start_ms": 6370,
+          "end_ms": 19531
+        }
+      ]
+    }
+  }
+]

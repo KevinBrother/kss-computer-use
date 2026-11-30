@@ -29,8 +29,8 @@ pub const TOOL_RESUME: &str = "computer_resume";
 pub const TOOL_CLOSE: &str = "computer_close";
 
 const SESSION_ID: &str = "Opaque session identifier returned by computer_open. In remote mode it belongs only to the caller connection and current task; never share or reuse it after close, disconnect, or expiry.";
-const OBSERVATION_PROVENANCE: &str = "Every observation returns a PNG image plus width_px/height_px of THAT exact image. Action positions are pixel coordinates of the most recent observation image, origin at its top-left corner. They are NOT OS logical points and NOT physical screen pixels; the runtime maps them for you. Never reuse coordinates from an older observation: after any successful or partial step, call computer_observe and re-derive coordinates from the new image.";
-const OUTCOME_TRUTH: &str = "Outcomes are reported honestly. input_outcome: not_started (no input reached the OS), dispatched (all input events were handed to the OS API — this does NOT prove the application reacted or the task succeeded), partial (some events were injected before a failure/cancellation — the desktop state is between observations), unknown (a prior request with this id cannot be accounted for — do NOT retry blindly). observation_outcome: available / failed / skipped. cleanup_outcome: not_needed / released / failed / unknown. On partial/unknown or cleanup failure, stop and re-observe or close the session instead of retrying the same request. Never treat a dispatched click as proof a task completed; verify with a new observation.";
+const OBSERVATION_PROVENANCE: &str = "Every observation returns a PNG image plus width_px/height_px of THAT exact image. Action positions are pixel coordinates of the most recent observation image, origin at its top-left corner. They are NOT OS logical points and NOT physical screen pixels; the runtime maps them for you. Never reuse coordinates from an older image. After a successful step, inspect its delivered image: if the UI is settled and the next target is clear, derive coordinates from that image and pass its observation.observation_id as based_on; no extra computer_observe is needed. If the image or ID is missing, the UI is still changing, or the target is unclear, call computer_observe before further input.";
+const OUTCOME_TRUTH: &str = "Outcomes are reported honestly. input_outcome: not_started (no input reached the OS), dispatched (all input events were handed to the OS API — this does NOT prove the application reacted or the task succeeded), partial (some events were injected before a failure/cancellation — the desktop state is between observations), unknown (a prior request with this id cannot be accounted for — do NOT retry blindly). observation_outcome: available / failed / skipped. cleanup_outcome: not_needed / released / failed / unknown. On partial/unknown input, stop: do not replay the action under a new request_id. Re-observe and reassess, or close the session; if cleanup failed or is unknown, stop and close. Verify the effect in the returned image when available; dispatched alone is not proof of success.";
 
 fn position_schema(image_hint: &str) -> Value {
     json!({
@@ -130,6 +130,7 @@ fn action_schema() -> Value {
                 "required": ["kind", "key", "duration_ms"],
                 "additionalProperties": false,
             },
+            crate::runtime::batch::schema(),
         ]
     })
 }
@@ -180,14 +181,14 @@ pub fn tool_definitions() -> Vec<ToolDefinition> {
         ToolDefinition {
             name: TOOL_STEP.into(),
             description: format!(
-                "Execute exactly one action based on the current observation, then return a fresh observation. based_on must be the observation_id of the most recent observation; stale or missing observations are rejected (re-observe). request_id makes the call idempotent: repeating the same request_id with the identical body returns the stored result WITHOUT re-injecting input; reusing it with a different body is an error. {OBSERVATION_PROVENANCE} {OUTCOME_TRUTH}"
+                "Execute one action, or one bounded sequential keyboard batch, based on the current observation. A batch returns only a final observation. Only use batch if advertised by the current backend. Only batch predictable mechanical inputs (e.g. in verified macOS Chrome: Cmd+L, URL, Enter; Windows/Linux use individual steps and Ctrl+L, never Meta+L on Windows); stop at any point requiring visual judgment, profile/account confirmation, dialogs, layout changes or confirmation of a consequential action. Never assume an intermediate UI state. based_on must be the observation_id of the most recent observation; stale or missing observations are rejected (re-observe). request_id makes the call idempotent: repeating the same request_id with the identical body returns the stored result WITHOUT re-injecting input; reusing it with a different body is an error. {OBSERVATION_PROVENANCE} {OUTCOME_TRUTH}"
             ),
             input_schema: json!({
                 "type": "object",
                 "properties": {
                     "session_id": {"type": "string", "description": SESSION_ID},
-                    "request_id": {"type": "string", "minLength": 1, "maxLength": 256, "description": "Caller-chosen unique id for this step (e.g. a UUID). Enables safe retries of the same request without duplicate input."},
-                    "based_on": {"type": "string", "description": "observation_id from the most recent computer_observe or computer_step result."},
+                    "request_id": {"type": "string", "minLength": 1, "maxLength": 256, "description": "Caller-chosen unique id for this step (e.g. a UUID). If a reply is lost, look up this id with computer_get_step; never use a new id to blindly replay an action."},
+                    "based_on": {"type": "string", "description": "Use observation_id from computer_observe, or observation.observation_id from the latest successful computer_step whose image you inspected."},
                     "action": action_schema(),
                 },
                 "required": ["session_id", "request_id", "based_on", "action"],
@@ -296,7 +297,8 @@ mod tests {
                 "scroll",
                 "text_input",
                 "key_chord",
-                "key_hold"
+                "key_hold",
+                "batch"
             ]
         );
         for v in variants {

@@ -19,6 +19,7 @@ use crate::runtime::plan::{Plan, PlanEvent};
 use crate::runtime::session::{
     sleep_cancellable, CleanupOutcome, InputOutcome, OBSERVE_PHASE_BUDGET, SETTLE_DELAY,
 };
+use crate::timing::{Stage, Timer};
 
 /// Extra wall-clock allowance for the best-effort release pass once the
 /// input-phase deadline has expired. Releasing a key/button that was
@@ -34,6 +35,7 @@ pub struct ExecutionOutcome {
     pub events_completed: Vec<usize>,
     /// Total input events in the plan (sleeps excluded).
     pub events_total: usize,
+    pub(crate) batch_items: Vec<super::batch::ItemReport>,
     pub cleanup_outcome: CleanupOutcome,
     pub cancelled: bool,
     /// Whether the post-input settle delay elapsed fully. When false, the
@@ -107,6 +109,7 @@ pub fn execute_plan_guarded(
         input_outcome: InputOutcome::NotStarted,
         events_completed: Vec::new(),
         events_total,
+        batch_items: Vec::new(),
         cleanup_outcome: CleanupOutcome::NotNeeded,
         cancelled: false,
         settled: true,
@@ -119,6 +122,7 @@ pub fn execute_plan_guarded(
         return out;
     }
 
+    let inject = Timer::start(Stage::Inject);
     let deadline = Instant::now() + config.input_budget;
     let mut dispatched_all = true;
     let mut first_failure = false;
@@ -262,6 +266,8 @@ pub fn execute_plan_guarded(
         index += 1;
     }
 
+    out.batch_items = super::batch::report(&plan.batch_spans, index, first_failure);
+
     // --- precise outcome ----------------------------------------------------
     // If the first failure happened at the very first input event, that call
     // may still have had partial side effects: report partial, not
@@ -296,10 +302,15 @@ pub fn execute_plan_guarded(
         out.cleanup_outcome = CleanupOutcome::NotNeeded;
     }
 
+    inject.finish(None);
+
     // --- settle --------------------------------------------------------------
     if !out.cancelled {
         let settle = config.settle_delay.min(OBSERVE_PHASE_BUDGET);
-        if sleep_cancellable(settle, cancel).is_err() {
+        let timer = Timer::start(Stage::Settle);
+        let result = sleep_cancellable(settle, cancel);
+        timer.finish(None);
+        if result.is_err() {
             out.cancelled = true;
             out.settled = false;
         }

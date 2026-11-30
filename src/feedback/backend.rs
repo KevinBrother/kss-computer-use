@@ -22,6 +22,12 @@ impl FactBackend {
     }
 }
 impl Backend for FactBackend {
+    fn preflight_keyboard(
+        &self,
+        input: rpa_native_input::KeyboardInput,
+    ) -> Result<(), BackendError> {
+        self.inner.preflight_keyboard(input)
+    }
     fn display_selections(&self) -> &'static [&'static str] {
         self.inner.display_selections()
     }

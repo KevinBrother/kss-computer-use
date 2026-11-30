@@ -30,7 +30,10 @@ pub(crate) fn serialized(value: &Value, limit: usize) -> Option<String> {
     String::from_utf8(bytes).ok()
 }
 pub fn tool_response(id: Value, reply: &Reply) -> String {
-    tool_response_with_limit(id, reply, MAX_OUT_LINE_BYTES - 1)
+    let timer = crate::timing::Timer::start(crate::timing::Stage::ToolEncode);
+    let frame = tool_response_with_limit(id, reply, MAX_OUT_LINE_BYTES - 1);
+    timer.finish(Some(frame.len()));
+    frame
 }
 pub(crate) fn tool_response_with_limit(id: Value, reply: &Reply, limit: usize) -> String {
     // Admission BEFORE base64 allocation. Runtime's capture gate normally makes

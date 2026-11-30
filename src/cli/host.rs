@@ -294,12 +294,22 @@ fn redirect_stderr(path: &std::path::Path) -> std::io::Result<std::fs::File> {
     Ok(file)
 }
 
+fn slow_build_warning(debug_assertions: bool, mock_backend: bool) -> Option<&'static str> {
+    (debug_assertions && !mock_backend).then_some(
+        "[kss-computer-use-host] WARNING: debug assertions are enabled; observe may be slow. \
+         For performance runs use cargo build --release --bin kss-computer-use and check --describe.",
+    )
+}
+
 fn serve(
     listen: Option<std::net::SocketAddr>,
     token_file: Option<std::path::PathBuf>,
     mock_backend: bool,
     feedback: FeedbackConfig,
 ) -> ExitCode {
+    if let Some(message) = slow_build_warning(cfg!(debug_assertions), mock_backend) {
+        eprintln!("{message}");
+    }
     // 1. Cross-process desktop writer exclusion BEFORE any backend work.
     //    Contention yields a clean diagnostic; no input is ever injected.
     //    In explicit mock mode no real desktop input is possible, so the
@@ -658,6 +668,7 @@ fn print_describe(mock_backend: bool, feedback: FeedbackConfig) {
     let describe = serde_json::json!({
         "name": "kss-computer-use-host",
         "version": VERSION,
+        "build": super::build_identity(),
         "backend": if mock_backend { "mock" } else { "desktop" },
         "desktop_feedback": feedback.description(),
         "protocol": {
@@ -696,6 +707,17 @@ mod feedback_cli_tests {
     use super::*;
     fn args(values: &[&str]) -> Vec<String> {
         values.iter().map(|v| (*v).into()).collect()
+    }
+    #[test]
+    fn slow_build_warning_only_for_native_debug_server() {
+        for (debug, mock, expected) in [
+            (true, false, true),
+            (true, true, false),
+            (false, false, false),
+            (false, true, false),
+        ] {
+            assert_eq!(slow_build_warning(debug, mock).is_some(), expected);
+        }
     }
     #[test]
     fn default_off_and_missing_path_is_not_checked_during_parse() {

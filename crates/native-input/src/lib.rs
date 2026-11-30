@@ -83,6 +83,18 @@ mod windows;
 pub use session::Input;
 pub use types::{is_valid_click_count, Axis, Button, Direction, Driver, InputError, Key, Result};
 
+/// A physical key and a Unicode text scalar use different native paths.
+#[derive(Clone, Copy, Debug, Eq, PartialEq)]
+pub enum KeyboardInput {
+    Key(Key),
+    TextScalar(char),
+}
+
+/// Read-only representability check, not permission to dispatch. Do not retain
+/// keycodes across this boundary: the layout may change before execution.
+#[cfg(target_os = "macos")]
+pub use macos::preflight_keyboard;
+
 /// Construct the raw platform [`Driver`] for the current target. The host
 /// runtime wraps this in its own state machine; `Input::new` wraps it in the
 /// crate's [`Input`] session. No `Send`/`Sync` promises: the driver is

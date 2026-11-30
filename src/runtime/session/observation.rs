@@ -1,6 +1,7 @@
 //! Exact generation-bound observations; native provider already composed tiles.
 use super::*;
 use crate::backend::display::{budget, metadata};
+use crate::timing::{Stage, Timer};
 use rpa_display_topology::{CapturePlan, ObservationMapping, PixelSize};
 
 pub fn capture_observation(
@@ -33,6 +34,7 @@ pub fn capture_observation(
     }
     let requested =
         budget::requested(session.max_image.0, session.max_image.1).map_err(ToolError::from)?;
+    let capture = Timer::start(Stage::Capture);
     let (png, actual, mapping) = if let Some(c) =
         backend.capture_display(requested).map_err(|e| {
             let e = ToolError::from(e);
@@ -42,6 +44,7 @@ pub fn capture_observation(
                 e
             }
         })? {
+        capture.finish(Some(c.png.len()));
         if c.geometry != session.geometry
             || Some(c.topology.generation()) != session.display_generation
         {
@@ -50,7 +53,9 @@ pub fn capture_observation(
                 ToolError::new(codes::GEOMETRY_CHANGED, "capture authority changed"),
             ));
         }
+        let decode = Timer::start(Stage::Decode);
         let actual = image::decode_png(&c.png)?;
+        decode.finish(Some(c.png.len()));
         if c.mapping.size()
             != (PixelSize {
                 width: actual.width,
@@ -68,13 +73,16 @@ pub fn capture_observation(
         (c.png, actual, Some(c.mapping))
     } else {
         let c = backend.capture().map_err(ToolError::from)?;
+        capture.finish(Some(c.png.len()));
         if c.geometry != session.geometry {
             return Err(fault(
                 session,
                 ToolError::new(codes::GEOMETRY_CHANGED, "capture geometry changed"),
             ));
         }
+        let scale = Timer::start(Stage::Scale);
         let (png, actual) = image::downscale(&c.png, session.max_image)?;
+        scale.finish(Some(png.len()));
         let mapping = if let Some(s) = &snapshot {
             // Only the explicit single-source legacy/mock seam may use whole
             // image resize. A multiscreen backend MUST provide capture_display.

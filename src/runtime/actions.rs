@@ -44,6 +44,7 @@ impl MouseButton {
 /// (top-left origin), *not* native backend units.
 #[derive(Debug, Clone, PartialEq)]
 pub enum Action {
+    Batch(super::batch::Batch),
     Click {
         position: [i32; 2],
         button: MouseButton,
@@ -86,6 +87,13 @@ impl Action {
         let mut keys = Vec::new();
         let mut buttons = Vec::new();
         match self {
+            Action::Batch(batch) => {
+                for item in batch.items() {
+                    let (k, b) = item.names();
+                    keys.extend(k);
+                    buttons.extend(b);
+                }
+            }
             Action::Click { button, .. } | Action::Drag { button, .. } => {
                 buttons.push(button.name().to_string())
             }
@@ -101,6 +109,7 @@ impl Action {
 
     pub fn kind(&self) -> &'static str {
         match self {
+            Action::Batch(_) => "batch",
             Action::Click { .. } => "click",
             Action::Move { .. } => "move",
             Action::Drag { .. } => "drag",
@@ -143,6 +152,7 @@ pub fn parse_action(value: &serde_json::Value) -> Result<Action, ToolError> {
     // Reject unknown fields to catch model typos early instead of silently
     // ignoring a mistyped parameter.
     let known: &[&str] = match kind {
+        "batch" => &["kind", "actions"],
         "click" => &["kind", "position", "button", "count"],
         "move" => &["kind", "position"],
         "drag" => &["kind", "path", "button", "duration_ms"],
@@ -164,6 +174,7 @@ pub fn parse_action(value: &serde_json::Value) -> Result<Action, ToolError> {
     }
 
     match kind {
+        "batch" => super::batch::parse(value).map(Action::Batch),
         "click" => {
             let position = parse_position(obj.get("position"))?;
             let button = parse_button(obj.get("button"))?;

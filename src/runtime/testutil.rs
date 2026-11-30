@@ -25,6 +25,8 @@ pub struct FakeBackend {
     /// next queued value, with the queued error.
     pub fail_inject_at: VecDeque<(usize, BackendError)>,
     pub inject_calls: usize,
+    pub unavailable: Option<rpa_native_input::KeyboardInput>,
+    pub platform: &'static str,
     pub fail_release_all: Option<BackendError>,
     pub fail_capture: Option<BackendError>,
     pub fail_geometry: Option<BackendError>,
@@ -69,6 +71,8 @@ impl FakeBackend {
             recorded: Vec::new(),
             fail_inject_at: VecDeque::new(),
             inject_calls: 0,
+            unavailable: None,
+            platform: "fake",
             fail_release_all: None,
             fail_capture: None,
             fail_geometry: None,
@@ -121,8 +125,20 @@ impl Backend for FakeBackend {
             )
             .map(Some)
     }
+    fn preflight_keyboard(
+        &self,
+        input: rpa_native_input::KeyboardInput,
+    ) -> Result<(), BackendError> {
+        if self.unavailable == Some(input) {
+            return Err(be(
+                "invalid_action",
+                "input unavailable on simulated layout",
+            ));
+        }
+        Ok(())
+    }
     fn platform(&self) -> &'static str {
-        "fake"
+        self.platform
     }
 
     fn geometry(&mut self) -> Result<Geometry, BackendError> {

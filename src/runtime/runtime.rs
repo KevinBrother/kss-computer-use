@@ -129,6 +129,7 @@ impl Runtime {
         let platform = self.backend.platform();
         let mut data =
             crate::runtime::display::describe(&mut *self.backend, capabilities(platform));
+        data["build"] = crate::cli::build_identity();
         data["desktop_feedback"] = json!({"enabled": self.feedback.is_some(), "capture_exclusion_verified": false, "control_revoked": self.feedback.as_ref().is_some_and(|f| f.is_terminated())});
         Reply::ok(data, None)
     }

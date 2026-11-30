@@ -60,6 +60,52 @@ mod feedback_lifecycle;
 mod native;
 #[cfg(test)]
 mod tests;
+
+// Under libtest output capture eprintln! bypasses the process stderr lock.
+// Exercise the real lock even when the suite runs with its default options.
+#[test]
+fn watchdog_progress_while_stderr_locked() {
+    if !std::env::args().any(|arg| arg == "--nocapture") {
+        let status = std::process::Command::new(std::env::current_exe().unwrap())
+            .args([
+                "--nocapture",
+                "--exact",
+                "mcp::worker::watchdog_progress_while_stderr_locked",
+            ])
+            .status()
+            .unwrap();
+        assert!(status.success());
+        return;
+    }
+    let worker = Worker::start(BackendFactory::Mock).unwrap();
+    assert!(!worker.call("computer_open", json!({})).unwrap().is_error);
+    let stderr = std::io::stderr().lock();
+    *worker
+        .handle
+        .as_ref()
+        .unwrap()
+        .session_started
+        .lock()
+        .unwrap() = Some(Instant::now() - SESSION_LIFETIME);
+    let deadline = Instant::now() + Duration::from_secs(2);
+    while !worker.cancel_handle().is_cancelled() && Instant::now() < deadline {
+        std::thread::yield_now();
+    }
+    assert!(
+        worker.cancel_handle().is_cancelled(),
+        "watchdog blocked before cancel"
+    );
+    // A fresh open succeeds only if the coordinator also dispatched the forced close.
+    let result = worker
+        .call_with_deadline("computer_open", json!({}), Duration::from_secs(2))
+        .unwrap();
+    drop(stderr);
+    assert!(
+        !result.is_error,
+        "watchdog did not close the expired session: {:?}",
+        result.data
+    );
+}
 mod tracker;
 
 pub use tracker::{ActiveRequest, Admission, CancelHandle, CancelVerdict, TransportGate};
@@ -731,10 +777,6 @@ fn coordinator_main(
                         // handled here, never delivered as an ordinary reply.
                         native_busy = false;
                         if is_error {
-                            eprintln!(
-                                "[kss-computer-use-host] lifetime close reported cleanup problems; \
-                                 session state is unknown, faulting"
-                            );
                             // The watchdog close failed: cleanup state cannot
                             // be guaranteed. Fault like an abandoned call.
                             native_done = true;
@@ -772,10 +814,8 @@ fn coordinator_main(
         let started_at = session_started.lock().ok().and_then(|g| *g);
         if let Some(started) = started_at {
             if started.elapsed() >= SESSION_LIFETIME {
-                eprintln!(
-                    "[kss-computer-use-host] session exceeded {}s lifetime budget; cancelling and closing",
-                    SESSION_LIFETIME.as_secs()
-                );
+                // Never do diagnostic I/O here: a blocked stderr must not delay
+                // either the immediate cancel or dispatch of the forced close.
                 // Epoch first, then the flag (see CancelHandle::cancel).
                 generation.bump();
                 cancel.store(true, Ordering::SeqCst);
@@ -876,11 +916,7 @@ fn coordinator_main(
             if native_busy {
                 if let Some(deadline) = quit_deadline {
                     if Instant::now() >= deadline {
-                        eprintln!(
-                            "[kss-computer-use-host] in-flight native call exceeded {}s grace; \
-                             abandoning wait and reporting shutdown_unknown",
-                            QUIT_GRACE.as_secs()
-                        );
+                        // Return the structured fault without waiting on stderr.
                         final_status = ShutdownStatus::Unknown;
                         // Recorded for the drain diagnostics below; we exit
                         // immediately, so no further dispatch can happen.

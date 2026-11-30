@@ -44,6 +44,7 @@ use crate::mcp::ingress::{self, Control, FrameKind, ReaderIngress};
 use crate::mcp::jsonrpc::{self, FrameReader};
 use crate::mcp::server::{Action, McpService};
 use crate::mcp::worker::Worker;
+use crate::timing::{Stage, Timer};
 
 pub enum StdioOutcome {
     Clean,
@@ -95,7 +96,7 @@ pub fn run_with_reader<R: io::Read + Send + 'static, W: Write>(
 ) -> StdioOutcome {
     // Bounded frame channel: a flooding peer can never grow memory without
     // limit; overflow refuses the connection explicitly.
-    let (event_tx, event_rx) = sync_channel::<LoopEvent>(MAX_QUEUED_FRAMES);
+    let (event_tx, event_rx) = sync_channel::<(ingress::Frame, Timer)>(MAX_QUEUED_FRAMES);
     // Control channel (unbounded, tiny): EOF / the single overflow marker
     // must always get through even when the frame queue is full.
     let (ctrl_tx, ctrl_rx) = channel::<LoopEvent>();
@@ -131,7 +132,10 @@ pub fn run_with_reader<R: io::Read + Send + 'static, W: Write>(
                         // pause/close applies no control below.
                         let frame = ingress::stamped_frame(frame, &generation, &gate);
                         ingress::apply_direct_cancel(&frame, &cancel, &active, &gate);
-                        if event_tx.try_send(LoopEvent::Frame(frame)).is_err() {
+                        if event_tx
+                            .try_send((frame, Timer::start(Stage::StdioQueue)))
+                            .is_err()
+                        {
                             // Overflow is explicit and happens ONCE (latched
                             // for BOTH normal and oversized failures).
                             ingress_gate.refuse_once(&cancel, |m| {
@@ -153,7 +157,10 @@ pub fn run_with_reader<R: io::Read + Send + 'static, W: Write>(
                             return;
                         }
                         if event_tx
-                            .try_send(LoopEvent::Frame(ingress::Frame::oversized_control()))
+                            .try_send((
+                                ingress::Frame::oversized_control(),
+                                Timer::start(Stage::StdioQueue),
+                            ))
                             .is_err()
                         {
                             ingress_gate.refuse_once(&cancel, |m| {
@@ -214,7 +221,8 @@ pub fn run_with_reader<R: io::Read + Send + 'static, W: Write>(
             Err(_) => {}
         }
         match event_rx.recv_timeout(std::time::Duration::from_millis(50)) {
-            Ok(LoopEvent::Frame(frame)) => {
+            Ok((frame, queue)) => {
+                queue.finish(None);
                 let (frames, action) = if frame.kind == FrameKind::Control(Control::Oversized) {
                     (
                         vec![jsonrpc::error_response(
@@ -245,12 +253,6 @@ pub fn run_with_reader<R: io::Read + Send + 'static, W: Write>(
                     Action::Continue => {}
                 }
             }
-            Ok(LoopEvent::Eof) => {
-                // Unreachable in practice (EOF rides the control channel),
-                // but handle it if it ever arrives as data.
-                let (_frames, _) = service.handle_eof();
-                break 'outer;
-            }
             Err(std::sync::mpsc::RecvTimeoutError::Timeout) => {}
             Err(std::sync::mpsc::RecvTimeoutError::Disconnected) => {
                 // Reader thread died; check the control slot once more.
@@ -274,9 +276,12 @@ pub fn run_with_reader<R: io::Read + Send + 'static, W: Write>(
 }
 
 fn write_frame(out: &mut impl io::Write, frame: &str) -> io::Result<()> {
+    let timer = Timer::start(Stage::StdioEmit);
     out.write_all(frame.as_bytes())?;
     out.write_all(b"\n")?;
-    out.flush()
+    out.flush()?;
+    timer.finish(Some(frame.len() + 1));
+    Ok(())
 }
 
 #[cfg(test)]

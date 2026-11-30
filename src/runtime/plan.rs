@@ -42,6 +42,11 @@ pub enum PlanEvent {
 /// truthfully.
 pub const TEXT_SCALAR_INTERVAL_MS: u64 = 1;
 
+/// OS dispatch is asynchronous: give the UI a short opportunity to handle a
+/// focus-changing shortcut before starting the next batch item. Not an
+/// acknowledgement of application readiness. At most seven waits per batch.
+const BATCH_HANDOFF_MS: u64 = 100;
+
 /// Normalize CRLF (`"\r\n"`) to a single `'\n'` so one newline produces
 /// exactly ONE Return click downstream. Lone `'\n'` and lone `'\r'` are kept
 /// (each maps to one Return click). Pure, order/content preserving.
@@ -70,6 +75,7 @@ pub struct Plan {
     pub events: Vec<PlanEvent>,
     pub hold_press: Option<usize>,
     pub hold_end: usize,
+    pub(crate) batch_spans: Vec<super::batch::Span>,
 }
 
 impl Plan {
@@ -191,7 +197,25 @@ pub fn compile_plan(action: &Action, drag_moves: usize) -> Plan {
     let mut events = Vec::new();
     let mut hold_press = None;
     let mut hold_end = 0;
+    let mut batch_spans = Vec::new();
     match action {
+        Action::Batch(batch) => {
+            // Reuse primitives and the outer deadline, guard, cancel, cleanup and
+            // settle. No child has a timed hold (the only key_hold allowed is a tap).
+            for (i, item) in batch.items().iter().enumerate() {
+                if i != 0 {
+                    // Outside BOTH spans: a deadline or cancellation at this
+                    // boundary cannot make the completed item partial.
+                    events.push(PlanEvent::Sleep(BATCH_HANDOFF_MS));
+                }
+                let start = events.len();
+                events.extend(compile_plan(item, drag_moves).events);
+                batch_spans.push(super::batch::Span {
+                    kind: item.kind(),
+                    events: start..events.len(),
+                });
+            }
+        }
         Action::Click {
             position,
             button,
@@ -324,6 +348,7 @@ pub fn compile_plan(action: &Action, drag_moves: usize) -> Plan {
         events,
         hold_press,
         hold_end,
+        batch_spans,
     }
 }
 

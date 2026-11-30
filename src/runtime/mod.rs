@@ -2,6 +2,7 @@
 //! truthful step results, bounded memory. No model or MCP dependencies.
 
 pub mod actions;
+pub mod batch;
 pub(crate) mod display;
 pub(crate) mod display_input;
 pub mod error;

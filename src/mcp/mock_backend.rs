@@ -53,6 +53,10 @@ impl Default for MockBackend {
 }
 
 impl Backend for MockBackend {
+    fn preflight_keyboard(&self, _: rpa_native_input::KeyboardInput) -> Result<(), BackendError> {
+        // Diagnostic sink accepts every parsed key/scalar; no OS layout exists.
+        Ok(())
+    }
     fn display_snapshot(
         &mut self,
     ) -> Result<Option<rpa_display_topology::TopologySnapshot>, BackendError> {

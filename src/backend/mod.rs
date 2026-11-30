@@ -193,6 +193,17 @@ pub trait Backend {
     ) -> Result<Option<display::DisplayCapture>, BackendError> {
         Ok(None)
     }
+    /// Check representability without injecting, acquiring permissions or changing
+    /// input state. A backend without a read-only check must reject all batches.
+    fn preflight_keyboard(
+        &self,
+        _input: rpa_native_input::KeyboardInput,
+    ) -> Result<(), BackendError> {
+        Err(BackendError::new(
+            "unsupported_action",
+            "keyboard batch preflight unavailable on this backend",
+        ))
+    }
     fn platform(&self) -> &'static str;
     /// Current target-display geometry. Must reflect display/DPI changes.
     fn geometry(&mut self) -> Result<Geometry, BackendError>;

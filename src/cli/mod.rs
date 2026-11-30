@@ -11,6 +11,19 @@ pub mod host;
 
 use std::process::ExitCode;
 
+/// Facts about this process, not guesses based on the executable's directory.
+/// Custom Cargo profiles can override debug assertions independently of opt-level.
+pub fn build_identity() -> serde_json::Value {
+    let executable = std::env::current_exe().ok();
+    serde_json::json!({
+        "executable": executable.as_deref().and_then(std::path::Path::to_str),
+        "package_version": env!("CARGO_PKG_VERSION"),
+        "debug_assertions": cfg!(debug_assertions),
+        "os": std::env::consts::OS,
+        "arch": std::env::consts::ARCH,
+    })
+}
+
 /// Dispatch for the all-in-one `kss-computer-use` binary.
 ///
 /// * `kss-computer-use-client[.exe]` as argv[0] -> client (compat symlink/copy)

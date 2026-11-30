@@ -10,6 +10,7 @@ pub mod cli;
 pub mod feedback;
 pub mod mcp;
 pub mod runtime;
+mod timing;
 
 // Shared credential acquisition is not a desktop/session authorization grant.
 #[cfg(any(target_os = "linux", test))]

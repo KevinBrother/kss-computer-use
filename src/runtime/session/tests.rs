@@ -576,4 +576,6 @@ fn single_image_exceeding_budget_errors_without_state_corruption() {
     assert_eq!(err.code, codes::RESOURCE_LIMIT);
 }
 
+mod batch;
 mod multiclick;
+mod preflight;

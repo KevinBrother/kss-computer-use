@@ -11,6 +11,20 @@
          → kss-computer-use-host（本仓库编译产物）→ Runtime → 平台后端 → 当前桌面
 ```
 
+## 低延迟使用路径
+
+1. 用 `cargo build --release --bin kss-computer-use` 构建，把 **MCP 实际启动命令**指向该发布文件；在当前连接上调用 `computer_describe`，核对 `build.executable` 和 `build.debug_assertions`。只构建而不重载 MCP 不会换掉旧进程。
+2. 第一次 `computer_open` 后要 `computer_observe`；成功 step 随附的**实际图像**也是下一步依据。画面稳定、目标明确时直接用 `observation.observation_id`，不再多截一张。响应丢失先用原 request_id 查询；部分执行、未知结果、画面变化都不能盲重放。
+3. 先检查`computer_open` 返回的顶层 `actions` 包含 `batch`，再把确定性的键盘序列作为一个 `computer_step.action`。下面是 **macOS Chrome 专用**示例，在已确认的浏览器窗口定位地址栏、输入 URL、回车。Windows/Linux 浏览器通常使用 `ctrl` 而不是 `cmd`；**切勿在 Windows 照抄 `cmd+l`，它会触发 Win+L 锁屏。**
+
+~~~json
+{"kind":"batch","actions":[{"kind":"key_chord","modifiers":["cmd"],"key":"l"},{"kind":"text_input","text":"about:blank"},{"kind":"key_hold","key":"enter","duration_ms":0}]}
+~~~
+
+   当前只在原生 macOS 与 mock 开放批次；Windows/Linux 使用普通单步。每批 1–8 项，串行执行，相邻项之间有 100 ms 可取消等待，仅尝试一张末图；中间不看屏幕。身份选择、弹窗、支付/发布确认、页面跳转后的下一步不要放在同一批。`batch_items` 描述的是输入派发，不是应用效果。macOS 仅支持主屏，目标不在主屏不要猜坐标。
+
+实测口径、条件优化和限制见[性能验收记录](docs/computer-use-performance.md)。
+
 ## 架构与模块
 
 | 模块 | 职责 |
@@ -28,7 +42,9 @@
 "迁移进行中"的旧代码）。设计依据为 `.agents/CONTRACT.md` 与设计文档
 `docs/2026-09-24-computer-use-runtime-design.md`。
 
-## 当前状态（2026-09-28）
+## 历史验证状态（2026-09-28）
+
+下列是当时的快照；最新 macOS 主屏实测（含发布构建、键盘批次及三站入口）见[性能验收记录](docs/computer-use-performance.md)。
 
 - 实现仍在验证与加固中，当前源码与候选二进制**均非最终冻结物**，本文不作任何
   最终通过声明。

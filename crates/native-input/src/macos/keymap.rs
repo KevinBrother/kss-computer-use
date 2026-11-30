@@ -185,6 +185,28 @@ pub(super) fn validate_text_char(ch: char) -> Result<()> {
 /// other TIS users in the same process, and GUI embedding additionally
 /// requires all TIS calls to happen on the application main thread.
 pub(super) fn char_to_keycode(ch: char) -> Result<u16> {
+    resolve_character(ch, false)
+}
+
+pub(super) fn preflight_character(ch: char) -> Result<()> {
+    resolve_character(ch, true).map(drop)
+}
+
+// The dispatcher uses the FIRST match (including keypad and prefix matches).
+// Never certify a later match it wouldn't use. Batch chords require a single
+// unshifted scalar on the main typing block, not e.g. keypad 1 on AZERTY.
+fn check_batch_match(keycode: u16, len: c_ulong) -> Result<()> {
+    if len == 1 && matches!(keycode, 0x00..=0x23 | 0x25..=0x2f | 0x32) {
+        Ok(())
+    } else {
+        Err(InputError::new(
+            "invalid_key",
+            "batch character key lacks an unambiguous unshifted main-keyboard mapping",
+        ))
+    }
+}
+
+fn resolve_character(ch: char, for_batch: bool) -> Result<u16> {
     if !character_allowed(ch) {
         return Err(InputError::new(
             "invalid_key",
@@ -254,6 +276,9 @@ pub(super) fn char_to_keycode(ch: char) -> Result<u16> {
             )
         };
         if status == 0 && len > 0 && buf[0] == lower as u16 {
+            if for_batch {
+                check_batch_match(keycode, len)?;
+            }
             return Ok(keycode);
         }
     }
@@ -333,6 +358,13 @@ mod tests {
         for key in named {
             assert!(named_key_code(key).is_some(), "missing mapping for {key:?}");
         }
+    }
+
+    #[test]
+    fn batch_preflight_rejects_keypad_substitution_and_multi_scalar_prefix() {
+        assert!(check_batch_match(vk::ONE, 1).is_ok());
+        assert!(check_batch_match(0x53, 1).is_err()); // kVK_ANSI_Keypad1
+        assert!(check_batch_match(vk::ONE, 2).is_err());
     }
 
     #[test]

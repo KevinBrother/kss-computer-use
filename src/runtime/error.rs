@@ -37,6 +37,7 @@ impl From<BackendError> for ToolError {
 pub fn backend_code(e: &BackendError) -> &'static str {
     match e.code.as_str() {
         // Explicit contract codes.
+        "unsupported_action" => codes::UNSUPPORTED_ACTION,
         "invalid_action" => codes::INVALID_ACTION,
         "permission_denied" => codes::PERMISSION_DENIED,
         "desktop_unavailable" => codes::DESKTOP_UNAVAILABLE,

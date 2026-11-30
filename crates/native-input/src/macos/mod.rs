@@ -13,6 +13,22 @@ use std::collections::HashMap;
 
 use crate::{Axis, Button, Direction, Driver, InputError, Key, Result};
 
+pub fn preflight_keyboard(input: crate::KeyboardInput) -> Result<()> {
+    match input {
+        crate::KeyboardInput::Key(Key::Character(ch)) => keymap::preflight_character(ch),
+        crate::KeyboardInput::Key(named) => {
+            keymap::named_key_code(named).map(drop).ok_or_else(|| {
+                InputError::new(
+                    "invalid_key",
+                    format!("key {named:?} has no macOS keycode mapping"),
+                )
+            })
+        }
+        // macOS posts Unicode text directly; it does not need a physical key.
+        crate::KeyboardInput::TextScalar(ch) => keymap::validate_text_char(ch),
+    }
+}
+
 mod ffi;
 mod keymap;
 #[cfg(test)]

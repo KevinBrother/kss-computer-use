@@ -129,6 +129,7 @@ pub struct StepRecord {
     pub events_completed: Vec<usize>,
     /// Total input events in the plan.
     pub events_total: usize,
+    pub(crate) batch_items: Vec<super::batch::ItemReport>,
     pub observation_outcome: ObservationOutcome,
     pub cleanup_outcome: CleanupOutcome,
     pub cancelled: bool,
@@ -156,6 +157,9 @@ impl StepRecord {
             "duration_ms": self.duration_ms,
             "image_available": image_available,
         });
+        if !self.batch_items.is_empty() {
+            v["batch_items"] = json!(&self.batch_items);
+        }
         if let Some(e) = &self.error {
             v["error"] = e.to_json();
         }
@@ -548,6 +552,7 @@ pub fn execute_step(
         input_outcome: InputOutcome::NotStarted,
         events_completed: Vec::new(),
         events_total: 0,
+        batch_items: Vec::new(),
         observation_outcome: ObservationOutcome::Skipped,
         cleanup_outcome: CleanupOutcome::NotNeeded,
         cancelled: false,
@@ -572,7 +577,7 @@ pub fn execute_step(
             record.error = Some(ToolError::new(
                 codes::REQUEST_CONFLICT,
                 "request was registered earlier but its result record is missing; \
-                 previous input effects are unknown — re-observe and use a new request_id",
+                 previous input effects are unknown — do not replay; re-observe and reassess or close",
             ));
             record.duration_ms = started.elapsed().as_millis() as u64;
             return record;
@@ -638,6 +643,7 @@ pub fn execute_step(
     record.input_outcome = outcome.input_outcome;
     record.events_completed = outcome.events_completed;
     record.events_total = outcome.events_total;
+    record.batch_items = outcome.batch_items;
     record.cleanup_outcome = outcome.cleanup_outcome;
     record.cancelled = outcome.cancelled;
     record.error = outcome.error;
@@ -794,6 +800,9 @@ fn validate_step(
     }
 
     let action = actions::parse_action(action_value)?;
+    if let Action::Batch(batch) = &action {
+        preflight::check(backend, batch)?;
+    }
     for pos in action.positions() {
         if !crate::runtime::display_input::contains(&basis, pos) {
             return Err(ToolError::new(
@@ -927,16 +936,28 @@ impl Session {
 
 /// Capabilities advertised by `computer_describe`/`computer_open`.
 pub fn capabilities(platform: &str) -> Value {
+    let mut actions = vec![
+        "click",
+        "move",
+        "drag",
+        "scroll",
+        "text_input",
+        "key_chord",
+        "key_hold",
+    ];
+    if preflight::available(platform) {
+        actions.push("batch");
+    }
     json!({
         "platform": platform,
-        "actions": [
-            "click", "move", "drag", "scroll", "text_input", "key_chord", "key_hold"
-        ],
+        "actions": actions,
         "limits": {
             "click_count_max": actions::CLICK_MAX_COUNT,
             "drag_points": [actions::DRAG_MIN_POINTS, actions::DRAG_MAX_POINTS],
             "drag_duration_ms_max": actions::DRAG_MAX_DURATION_MS,
             "text_chars_max": actions::TEXT_MAX_CHARS,
+            "batch_actions_max": super::batch::MAX_ITEMS,
+            "batch_text_chars_max": actions::TEXT_MAX_CHARS,
             "scroll_ticks_max": actions::SCROLL_MAX_TICKS,
             "scroll_unit": "wheel_ticks",
             "key_hold_ms_max": actions::HOLD_MAX_DURATION_MS,
@@ -951,5 +972,6 @@ pub fn capabilities(platform: &str) -> Value {
     })
 }
 
+mod preflight;
 #[cfg(test)]
 mod tests;

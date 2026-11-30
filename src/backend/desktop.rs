@@ -95,6 +95,14 @@ impl DesktopBackend {
 }
 
 impl Backend for DesktopBackend {
+    #[cfg(target_os = "macos")]
+    fn preflight_keyboard(
+        &self,
+        input: rpa_native_input::KeyboardInput,
+    ) -> Result<(), BackendError> {
+        rpa_native_input::preflight_keyboard(input)
+            .map_err(|e| BackendError::new(e.code, e.message))
+    }
     #[cfg(any(target_os = "windows", target_os = "linux"))]
     fn display_selections(&self) -> &'static [&'static str] {
         &["primary", "id", "desktop"]

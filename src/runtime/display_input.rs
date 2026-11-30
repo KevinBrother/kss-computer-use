@@ -81,6 +81,7 @@ fn prepare(action: &Action, m: &ObservationMapping, moves: usize) -> Result<Prep
                 events,
                 hold_press: Some(1),
                 hold_end: end,
+                batch_spans: Vec::new(),
             },
             drag: Some(drag),
             samples,

@@ -130,9 +130,13 @@ impl CoordMap {
     pub fn to_native(&self, pos: [i32; 2]) -> (i32, i32) {
         let sx = self.input_size.0 as f64 / self.image_width as f64;
         let sy = self.input_size.1 as f64 / self.image_height as f64;
+        // With more backing pixels than native points, rounding the last
+        // valid pixel can yield the exclusive far edge of the target display.
+        let last_x = f64::from(self.input_size.0 - 1);
+        let last_y = f64::from(self.input_size.1 - 1);
         (
-            self.input_origin.0 + (pos[0] as f64 * sx).round() as i32,
-            self.input_origin.1 + (pos[1] as f64 * sy).round() as i32,
+            self.input_origin.0 + (pos[0] as f64 * sx).round().min(last_x) as i32,
+            self.input_origin.1 + (pos[1] as f64 * sy).round().min(last_y) as i32,
         )
     }
 

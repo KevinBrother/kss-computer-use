@@ -18,7 +18,7 @@
 ## 自主处理的规则
 
 - 桌面锁冲突（`lease_conflict` / `CONNECTION_CLOSED`）一律自己处理，不要问用户：用 `ps -axo pid,ppid,etime,command | grep kss-computer` 找到占锁进程，直接 kill（包括其他 agent 平台如 Hermes 拉起的实例），然后验证。
-- 不能直接连 MCP 时，用 Python 脚本经 stdio 直接跑 `target/debug/kss-computer-use` 的 JSON-RPC 来测试，不要等用户重连。
+- 不能直接连 MCP 时，用 Python 脚本经 stdio 直接跑 `target/release/kss-computer-use` 的 JSON-RPC 来测试（debug 仅用于显式对照实验），不要等用户重连。
 - 只有 macOS 系统权限（辅助功能、屏幕录制）这类只有用户能点的设置，才需要请求用户协助；授权对象是实际宿主进程（后台会话为 `claude.exe`）。
 
 ## 性能基线（macOS）

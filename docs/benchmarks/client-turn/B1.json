@@ -1,0 +1,28 @@
+{
+  "start_ms": 0, "end_ms": 86497,
+  "spans": [
+    {"kind":"mcp","start_ms":0,"end_ms":635},
+    {"kind":"ocr","start_ms":637,"end_ms":1394},
+    {"kind":"mcp","start_ms":1394,"end_ms":1938},
+    {"kind":"ocr","start_ms":1942,"end_ms":2527},
+    {"kind":"mcp","start_ms":2527,"end_ms":3089},
+    {"kind":"ocr","start_ms":3089,"end_ms":3651},
+    {"kind":"assistant_cycle","start_ms":3663,"end_ms":16533},
+    {"kind":"mcp","start_ms":16546,"end_ms":17058},
+    {"kind":"ocr","start_ms":17059,"end_ms":17754},
+    {"kind":"assistant_cycle","start_ms":17766,"end_ms":33101},
+    {"kind":"mcp","start_ms":33109,"end_ms":33745},
+    {"kind":"ocr","start_ms":33746,"end_ms":34544},
+    {"kind":"assistant_cycle","start_ms":34562,"end_ms":51740},
+    {"kind":"mcp","start_ms":51756,"end_ms":52517},
+    {"kind":"ocr","start_ms":52519,"end_ms":53238},
+    {"kind":"mcp","start_ms":53239,"end_ms":53831},
+    {"kind":"ocr","start_ms":53832,"end_ms":54481},
+    {"kind":"assistant_cycle","start_ms":54493,"end_ms":63280},
+    {"kind":"mcp","start_ms":63288,"end_ms":63881},
+    {"kind":"ocr","start_ms":63882,"end_ms":64538},
+    {"kind":"assistant_cycle","start_ms":64550,"end_ms":85068},
+    {"kind":"mcp","start_ms":85088,"end_ms":85687},
+    {"kind":"ocr","start_ms":85687,"end_ms":86497}
+  ]
+}

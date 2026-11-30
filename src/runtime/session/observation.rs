@@ -1,8 +1,21 @@
 //! Exact generation-bound observations; native provider already composed tiles.
+#[cfg(test)]
+mod raw_tests;
 use super::*;
 use crate::backend::display::{budget, metadata};
 use crate::timing::{Stage, Timer};
 use rpa_display_topology::{CapturePlan, ObservationMapping, PixelSize};
+
+/// Capture providers may discover a geometry change independently of the
+/// surrounding geometry queries. In that case no earlier input basis is safe.
+fn provider_capture_error(session: &mut Session, error: crate::backend::BackendError) -> ToolError {
+    let e = ToolError::from(error);
+    if e.code == codes::GEOMETRY_CHANGED {
+        fault(session, e)
+    } else {
+        e
+    }
+}
 
 pub fn capture_observation(
     session: &mut Session,
@@ -35,15 +48,10 @@ pub fn capture_observation(
     let requested =
         budget::requested(session.max_image.0, session.max_image.1).map_err(ToolError::from)?;
     let capture = Timer::start(Stage::Capture);
-    let (png, actual, mapping) = if let Some(c) =
-        backend.capture_display(requested).map_err(|e| {
-            let e = ToolError::from(e);
-            if e.code == codes::GEOMETRY_CHANGED {
-                fault(session, e)
-            } else {
-                e
-            }
-        })? {
+    let (png, actual, mapping) = if let Some(c) = backend
+        .capture_display(requested)
+        .map_err(|e| provider_capture_error(session, e))?
+    {
         capture.finish(Some(c.png.len()));
         if c.geometry != session.geometry
             || Some(c.topology.generation()) != session.display_generation
@@ -71,6 +79,34 @@ pub fn capture_observation(
             ));
         }
         (c.png, actual, Some(c.mapping))
+    } else if let Some(raw) = match (&snapshot, &session.display_selection) {
+        (None, rpa_display_topology::Selection::Primary) => backend
+            .capture_primary_rgba()
+            .map_err(|e| provider_capture_error(session, e))?,
+        _ => None,
+    } {
+        capture.finish(Some(raw.pixels.as_raw().len()));
+        if raw.geometry != session.geometry {
+            return Err(fault(
+                session,
+                ToolError::new(codes::GEOMETRY_CHANGED, "capture geometry changed"),
+            ));
+        }
+        let scale = Timer::start(Stage::Scale);
+        let (png, actual) = image::encode_observation_rgba(raw.pixels, session.max_image)?;
+        scale.finish(Some(png.len()));
+        // macOS has no topology generation; the primary/DPI may have changed
+        // while the OS was capturing or while the final PNG was encoded.
+        if backend.geometry().map_err(|e| fault(session, e.into()))? != session.geometry {
+            return Err(fault(
+                session,
+                ToolError::new(
+                    codes::GEOMETRY_CHANGED,
+                    "primary geometry changed during capture",
+                ),
+            ));
+        }
+        (png, actual, None)
     } else {
         let c = backend.capture().map_err(ToolError::from)?;
         capture.finish(Some(c.png.len()));

@@ -1,0 +1,30 @@
+{
+  "version": 1,
+  "events": [
+    {
+      "kind": "frame",
+      "id": 1,
+      "at_ms": 201
+    },
+    {
+      "kind": "action",
+      "basis": 1,
+      "at_ms": 8468
+    },
+    {
+      "kind": "frame",
+      "id": 2,
+      "at_ms": 8907
+    },
+    {
+      "kind": "action",
+      "basis": 2,
+      "at_ms": 16898
+    },
+    {
+      "kind": "frame",
+      "id": 3,
+      "at_ms": 17362
+    }
+  ]
+}

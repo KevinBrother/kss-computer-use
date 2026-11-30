@@ -48,6 +48,17 @@ impl Backend for FactBackend {
         }
         result
     }
+    fn capture_primary_rgba(&mut self) -> Result<Option<crate::backend::RawCapture>, BackendError> {
+        let tag = self
+            .feedback
+            .begin_dispatch(Phase::Observing)
+            .map_err(revoked)?;
+        let result = self.inner.capture_primary_rgba();
+        if let (Some(tag), Ok(Some(c))) = (tag.as_ref(), &result) {
+            self.feedback.captured(tag, &c.geometry);
+        }
+        result
+    }
     fn display_snapshot(
         &mut self,
     ) -> Result<Option<rpa_display_topology::TopologySnapshot>, BackendError> {

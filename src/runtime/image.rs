@@ -11,8 +11,7 @@ use crate::runtime::error::{codes, ToolError};
 /// Smallest image dimension we will ever produce; guards against degenerate
 /// sizes that would divide by zero during coordinate mapping.
 pub const MIN_IMAGE_DIM: u32 = 16;
-/// Hard ceiling on accepted capture dimensions (also protects memory).
-pub const MAX_CAPTURE_DIM: u32 = 16384;
+pub use crate::backend::capture::MAX_CAPTURE_DIM;
 
 /// Header of a decoded PNG.
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
@@ -21,26 +20,28 @@ pub struct PngInfo {
     pub height: u32,
 }
 
-/// Decode a PNG and report its actual pixel dimensions. Never trusts the
-/// caller's claimed size. Decoding is bounded so a hostile or corrupt
-/// capture cannot exhaust memory.
-pub fn decode_png(png: &[u8]) -> Result<PngInfo, ToolError> {
+fn capture_limits() -> image::io::Limits {
     let mut limits = image::io::Limits::default();
     limits.max_image_width = Some(MAX_CAPTURE_DIM);
     limits.max_image_height = Some(MAX_CAPTURE_DIM);
-    let mut reader = image::io::Reader::with_format(
-        std::io::BufReader::new(std::io::Cursor::new(png)),
-        image::ImageFormat::Png,
-    );
-    reader.limits(limits);
-    let img = reader.decode().map_err(|e| {
+    limits
+}
+
+fn decode_capture(png: &[u8]) -> Result<image::DynamicImage, ToolError> {
+    // Always decode the pixels, including for a frame that will pass through untouched.
+    let mut reader =
+        image::io::Reader::with_format(std::io::Cursor::new(png), image::ImageFormat::Png);
+    reader.limits(capture_limits());
+    reader.decode().map_err(|e| {
         ToolError::new(
             codes::CAPTURE_ERROR,
             format!("capture is not a decodable PNG: {e}"),
         )
-    })?;
-    let width = img.width();
-    let height = img.height();
+    })
+}
+
+fn checked_info(img: &image::DynamicImage) -> Result<PngInfo, ToolError> {
+    let (width, height) = (img.width(), img.height());
     if width == 0 || height == 0 {
         return Err(ToolError::new(
             codes::CAPTURE_ERROR,
@@ -48,6 +49,11 @@ pub fn decode_png(png: &[u8]) -> Result<PngInfo, ToolError> {
         ));
     }
     Ok(PngInfo { width, height })
+}
+
+/// Fully decode a bounded PNG and report its actual pixel dimensions.
+pub fn decode_png(png: &[u8]) -> Result<PngInfo, ToolError> {
+    checked_info(&decode_capture(png)?)
 }
 
 /// Compute the proportional target size fitting `src` within `max`, never
@@ -67,26 +73,47 @@ pub fn fit_within(src: (u32, u32), max: (u32, u32)) -> (u32, u32) {
 }
 
 /// Downscale a captured PNG to fit within `max`, preserving aspect ratio.
-/// Returns the final bytes plus their *actual* decoded dimensions.
+/// Unscaled PNGs are fully decoded for validation, but returned byte-for-byte.
 pub fn downscale(png: &[u8], max: (u32, u32)) -> Result<(Vec<u8>, PngInfo), ToolError> {
-    let info = decode_png(png)?;
-    let (max_w, max_h) = (max.0.max(MIN_IMAGE_DIM), max.1.max(MIN_IMAGE_DIM));
-    if info.width <= max_w && info.height <= max_h {
-        return Ok((png.to_vec(), info));
-    }
-    let img = image::load_from_memory_with_format(png, image::ImageFormat::Png)
-        .map_err(|e| ToolError::new(codes::CAPTURE_ERROR, format!("capture decode failed: {e}")))?;
-    let (tw, th) = fit_within((info.width, info.height), (max_w, max_h));
-    let resized = img.resize_exact(tw, th, image::imageops::FilterType::Triangle);
+    prepare_png(decode_capture(png)?, max, Some(png))
+}
+
+/// Fit trusted backend pixels without encoding a full-size intermediate PNG.
+pub(crate) fn encode_observation_rgba(
+    pixels: image::RgbaImage,
+    max: (u32, u32),
+) -> Result<(Vec<u8>, PngInfo), ToolError> {
+    crate::backend::capture::validate_rgba_size(pixels.width(), pixels.height())
+        .map_err(ToolError::from)?;
+    prepare_png(image::DynamicImage::ImageRgba8(pixels), max, None)
+}
+
+fn prepare_png(
+    img: image::DynamicImage,
+    max: (u32, u32),
+    original_png: Option<&[u8]>,
+) -> Result<(Vec<u8>, PngInfo), ToolError> {
+    let info = checked_info(&img)?;
+    let max = (max.0.max(MIN_IMAGE_DIM), max.1.max(MIN_IMAGE_DIM));
+    let frame = if info.width <= max.0 && info.height <= max.1 {
+        if let Some(bytes) = original_png {
+            return Ok((bytes.to_vec(), info));
+        }
+        img
+    } else {
+        let (tw, th) = fit_within((info.width, info.height), max);
+        let resized = img.resize_exact(tw, th, image::imageops::FilterType::Triangle);
+        drop(img);
+        resized
+    };
+    // write_to takes dimensions and pixels from this very frame. Only publish
+    // metadata after encoding succeeds; verifying it does not require inflating the PNG.
+    let actual = checked_info(&frame)?;
     let mut buf = std::io::Cursor::new(Vec::new());
-    resized
+    frame
         .write_to(&mut buf, image::ImageFormat::Png)
         .map_err(|e| ToolError::new(codes::CAPTURE_ERROR, format!("resized encode failed: {e}")))?;
-    let bytes = buf.into_inner();
-    // Verify by decoding what we produced: declared metadata must equal the
-    // actual encoded dimensions, not the resize request.
-    let actual = decode_png(&bytes)?;
-    Ok((bytes, actual))
+    Ok((buf.into_inner(), actual))
 }
 
 /// A deterministic, pure mapping from observation-image pixels to native
@@ -206,6 +233,100 @@ mod tests {
             }
         );
         assert_eq!(bytes, png);
+    }
+
+    #[test]
+    fn downscale_rejects_incomplete_pixels_even_when_ihdr_fits() {
+        let png = make_png(64, 32);
+        let idat = png.windows(4).position(|chunk| chunk == b"IDAT").unwrap();
+        // A real IHDR and the start of IDAT, but not a complete pixel stream.
+        let truncated = &png[..idat + 5];
+        for max in [(64, 32), (32, 16)] {
+            assert_eq!(
+                downscale(truncated, max).unwrap_err().code,
+                codes::CAPTURE_ERROR
+            );
+        }
+        assert_eq!(
+            decode_png(truncated).unwrap_err().code,
+            codes::CAPTURE_ERROR
+        );
+    }
+
+    #[test]
+    fn downscale_rejects_oversized_source_before_resizing() {
+        for (w, h) in [(MAX_CAPTURE_DIM + 1, 1), (1, MAX_CAPTURE_DIM + 1)] {
+            let png = make_png(w, h);
+            assert_eq!(
+                downscale(&png, (16, 16)).unwrap_err().code,
+                codes::CAPTURE_ERROR
+            );
+        }
+    }
+
+    #[test]
+    fn scaled_png_preserves_sixteen_bit_color_and_alpha() {
+        let pixel = image::Rgba([0x1234u16, 0xabcd, 0x3456, 0x789a]);
+        let img = image::ImageBuffer::from_pixel(64, 32, pixel);
+        let mut png = std::io::Cursor::new(Vec::new());
+        img.write_to(&mut png, image::ImageFormat::Png).unwrap();
+        let (bytes, info) = downscale(png.get_ref(), (32, 16)).unwrap();
+        let decoded = image::load_from_memory(&bytes).unwrap();
+        let output = decoded.as_rgba16().expect("RGBA16, not converted to RGBA8");
+        assert_eq!(output.dimensions(), (32, 16));
+        assert_eq!(output.dimensions(), (info.width, info.height));
+        assert!(output.pixels().all(|p| p == &pixel));
+    }
+
+    #[test]
+    fn two_to_one_triangle_blends_color_and_alpha_at_the_edge() {
+        let pixels = image::RgbaImage::from_fn(64, 32, |x, _| {
+            if x < 32 {
+                image::Rgba([8, 16, 24, 32])
+            } else {
+                image::Rgba([248, 144, 104, 224])
+            }
+        });
+        let (bytes, _) = encode_observation_rgba(pixels, (32, 16)).unwrap();
+        let decoded = image::load_from_memory(&bytes).unwrap().into_rgba8();
+        // 2:1 Triangle weights are [1, 3, 3, 1]/8. Across this step the two
+        // neighbouring output pixels contain 1/8 and 7/8 of the right color.
+        assert_eq!(decoded.get_pixel(15, 8).0, [38, 32, 34, 56]);
+        assert_eq!(decoded.get_pixel(16, 8).0, [218, 128, 94, 200]);
+    }
+
+    #[test]
+    fn owned_rgba_matches_png_observation_for_resized_and_unscaled_frames() {
+        let pixels = image::RgbaImage::from_fn(77, 45, |x, y| {
+            image::Rgba([x as u8, (255 - y) as u8, (x ^ y) as u8, (x + y) as u8])
+        });
+        let mut png = std::io::Cursor::new(Vec::new());
+        pixels.write_to(&mut png, image::ImageFormat::Png).unwrap();
+        for (max, expected) in [((100, 100), (77, 45)), ((40, 40), (40, 23))] {
+            let (bytes, info) = encode_observation_rgba(pixels.clone(), max).unwrap();
+            let raw = image::load_from_memory(&bytes).unwrap().into_rgba8();
+            assert_eq!(raw.dimensions(), expected);
+            assert_eq!((info.width, info.height), expected);
+            let (legacy, _) = downscale(png.get_ref(), max).unwrap();
+            assert_eq!(raw, image::load_from_memory(&legacy).unwrap().into_rgba8());
+        }
+    }
+
+    #[test]
+    fn owned_rgba_rejects_invalid_source_before_resizing() {
+        for (w, h) in [
+            (0, 16),
+            (16, 0),
+            (MAX_CAPTURE_DIM + 1, 16),
+            (16, MAX_CAPTURE_DIM + 1),
+        ] {
+            assert_eq!(
+                encode_observation_rgba(image::RgbaImage::new(w, h), (16, 16))
+                    .unwrap_err()
+                    .code,
+                codes::CAPTURE_ERROR
+            );
+        }
     }
 
     #[test]

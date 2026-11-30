@@ -23,7 +23,7 @@
 
    当前只在原生 macOS 与 mock 开放批次；Windows/Linux 使用普通单步。每批 1–8 项，串行执行，相邻项之间有 100 ms 可取消等待，仅尝试一张末图；中间不看屏幕。身份选择、弹窗、支付/发布确认、页面跳转后的下一步不要放在同一批。`batch_items` 描述的是输入派发，不是应用效果。macOS 仅支持主屏，目标不在主屏不要猜坐标。
 
-实测口径、条件优化和限制见[性能验收记录](docs/computer-use-performance.md)。
+通用截图链路的改动、跨应用 release 对照与复测方法见[通用截图性能](docs/generic-capture-performance.md)。模型往返与用户任务墙钟要另算，见[客户端分段计时](docs/client-turn-latency.md)；首次发布构建和键盘批次的基线见[第一轮性能验收](docs/computer-use-performance.md)。
 
 ## 架构与模块
 

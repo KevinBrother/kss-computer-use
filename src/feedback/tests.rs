@@ -86,6 +86,12 @@ impl Backend for FakeBackend {
             geometry: geometry(),
         })
     }
+    fn capture_primary_rgba(&mut self) -> Result<Option<crate::backend::RawCapture>, BackendError> {
+        Ok(Some(crate::backend::RawCapture {
+            pixels: image::RgbaImage::new(20, 24),
+            geometry: geometry(),
+        }))
+    }
     fn inject(&mut self, _: &InputEvent) -> Result<(), BackendError> {
         if self.fail_input {
             Err(BackendError::new("input_failed", "private-secret"))
@@ -136,6 +142,27 @@ fn actual_callbacks_only_confirm_successful_pointer_and_never_serialize_text() {
     h.terminate();
     assert!(b.inject(&InputEvent::Move { x: 100, y: 100 }).is_err());
     assert!(h.snapshot().pointer.is_none());
+}
+#[test]
+fn feedback_forwards_raw_capture_without_bypassing_revocation() {
+    let (h, _) = control();
+    h.grant("session-a", &geometry()).unwrap();
+    let mut b = FactBackend::new(
+        Box::new(FakeBackend {
+            fail_input: false,
+            fail_release: false,
+        }),
+        h.clone(),
+    );
+    let raw = b
+        .capture_primary_rgba()
+        .unwrap()
+        .expect("wrapped backend supports raw pixels");
+    assert_eq!(raw.pixels.dimensions(), (20, 24));
+    assert_eq!(raw.geometry, geometry());
+    assert_eq!(h.snapshot().phase, Phase::Observing);
+    h.terminate();
+    assert!(matches!(b.capture_primary_rgba(), Err(e) if e.code == "cancelled"));
 }
 #[test]
 fn failed_dispatch_does_not_confirm_pointer() {

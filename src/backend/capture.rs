@@ -1,7 +1,33 @@
 //! Screen capture against the target (primary) display, with truthful PNG
 //! dimensions and a geometry version that tracks display/DPI changes.
 
-use super::Geometry;
+use super::{BackendError, Geometry};
+
+/// Per-axis ceiling shared by decoded PNG and native RGBA observations.
+pub const MAX_CAPTURE_DIM: u32 = 16384;
+
+/// Apply the image decoder's allocation ceiling to RGBA captures as well.
+/// Check dimensions before multiplication so even hostile u32 inputs cannot
+/// overflow, and do not allocate anything to check a reported display size.
+pub(crate) fn validate_rgba_size(width: u32, height: u32) -> Result<(), BackendError> {
+    if width == 0 || height == 0 || width > MAX_CAPTURE_DIM || height > MAX_CAPTURE_DIM {
+        return Err(BackendError::new(
+            "capture_error",
+            format!("invalid RGBA capture dimensions: {width}x{height}"),
+        ));
+    }
+    let bytes = u64::from(width) * u64::from(height) * 4;
+    if image::io::Limits::default()
+        .max_alloc
+        .is_some_and(|limit| bytes > limit)
+    {
+        return Err(BackendError::new(
+            "capture_error",
+            "RGBA capture exceeds image allocation limit",
+        ));
+    }
+    Ok(())
+}
 
 /// Target display descriptor: `display_info` uses native backend input units
 /// (macOS global points / Windows virtual-screen pixels). `capture_width` /
@@ -208,6 +234,22 @@ pub fn encode_png(
 #[cfg(test)]
 mod tests {
     use super::*;
+
+    #[test]
+    fn raw_size_preflight_limits_each_axis_and_total_allocation() {
+        for (w, h) in [
+            (0, 2),
+            (2, 0),
+            (16385, 1),
+            (1, 16385),
+            (16384, 16384),
+            (u32::MAX, u32::MAX),
+        ] {
+            assert_eq!(validate_rgba_size(w, h).unwrap_err().code, "capture_error");
+        }
+        assert!(validate_rgba_size(16384, 1).is_ok());
+        assert!(validate_rgba_size(3024, 1964).is_ok());
+    }
 
     #[test]
     fn version_changes_with_identity_geometry_and_dpi() {

@@ -124,6 +124,15 @@ impl Backend for DesktopBackend {
         }
     }
 
+    #[cfg(target_os = "macos")]
+    fn capture_primary_rgba(&mut self) -> Result<Option<super::RawCapture>, BackendError> {
+        let target = capture::target_screen()?;
+        Ok(Some(super::RawCapture {
+            pixels: super::platform::capture_screen_rgba(&target)?,
+            geometry: target.geometry(),
+        }))
+    }
+
     fn capture(&mut self) -> Result<Capture, BackendError> {
         #[cfg(any(target_os = "windows", target_os = "linux"))]
         {

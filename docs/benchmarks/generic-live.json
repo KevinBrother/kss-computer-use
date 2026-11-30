@@ -1,0 +1,216 @@
+{
+  "protocol": "DSH MCP computer_open/observe/close, primary display, max 1366x768; cold=first RPC after session open, not machine/process cold; sequential; time performance.now() around awaited computer_observe, excludes guards, in-memory PNG and ROI checks; p95 nearest rank; standard fixture window on macOS",
+  "display": {
+    "primary_id": 2,
+    "width_points": 1920,
+    "height_points": 1080,
+    "png_width": 1365,
+    "png_height": 768
+  },
+  "baseline_sha256": "47fd5a3b37a2b88fc74fca817bbfcb6eebeaf577ef3d68abde21d747005a979f",
+  "old_host_pid": 5067,
+  "baseline_order": [
+    "Preview",
+    "TextEdit"
+  ],
+  "trial_summaries": [
+    {
+      "app": "Preview",
+      "arm": "old",
+      "n": 21,
+      "samples_ms": [
+        274.323,
+        303.331,
+        393.223,
+        259.611,
+        251.823,
+        266.251,
+        238.995,
+        248.169,
+        224.356,
+        243.415,
+        275.632,
+        258.887,
+        253.754,
+        243.534,
+        244.125,
+        254.286,
+        227.149,
+        264.334,
+        280.808,
+        266,
+        257.556
+      ],
+      "cold_ms": 274.3,
+      "warm_median_ms": 255.9,
+      "warm_p95_ms": 303.3,
+      "pixel_class_signature": "2392eb6f135cf165"
+    },
+    {
+      "app": "TextEdit",
+      "arm": "old",
+      "samples_ms": [
+        216,
+        211,
+        206,
+        197,
+        212,
+        188,
+        211,
+        218,
+        208,
+        216,
+        224,
+        211,
+        189,
+        204,
+        211,
+        207,
+        213,
+        197,
+        208,
+        208,
+        192
+      ],
+      "precision_ms": 1,
+      "cold_ms": 215.975,
+      "warm_median_ms": 208.275,
+      "warm_p95_ms_approx": 218,
+      "pixel_class_signature": "ab2c6698bf8c8232",
+      "n": 21
+    },
+    {
+      "app": "TextEdit",
+      "arm": "new",
+      "n": 21,
+      "samples_ms": [
+        272.65,
+        153.525,
+        158.436,
+        107.661,
+        119.559,
+        141.226,
+        122.625,
+        111.739,
+        136.615,
+        130.291,
+        114.461,
+        145.531,
+        146.426,
+        147.689,
+        165.447,
+        116.505,
+        131.549,
+        110.597,
+        112.748,
+        148.148,
+        143.467
+      ],
+      "cold_ms": 272.6,
+      "warm_median_ms": 134.1,
+      "warm_p95_ms": 158.4,
+      "pixel_class_signature": "a8b351f03ce5c151"
+    },
+    {
+      "app": "Preview",
+      "arm": "new",
+      "n": 21,
+      "samples_ms": [
+        197.647,
+        110.691,
+        142.291,
+        142.439,
+        101.217,
+        144.653,
+        166.685,
+        148.861,
+        122.635,
+        150.847,
+        152.809,
+        209.42,
+        145.979,
+        159.61,
+        154.321,
+        156.501,
+        116.918,
+        146.794,
+        112.619,
+        148.59,
+        151.777
+      ],
+      "cold_ms": 197.6,
+      "warm_median_ms": 147.7,
+      "warm_p95_ms": 166.7,
+      "pixel_class_signature": "2392eb6f135cf165"
+    }
+  ],
+  "exclusions": [
+    "Not pooled: old TextEdit partial 12 before geometry loss, old Preview partial 6 before window disappeared, old TextEdit 1 before ROI changed",
+    "Separate old TextEdit full 1+20 exploratory cohort (before/after AX, not pixel class mask per frame) excluded from comparison",
+    "Independent stdio old binary failed lease_conflict before zero frames; not mixed with DSH MCP",
+    "New Preview discarded entire 3-observation partial session after ROI changed; subsequent full cohort validated"
+  ],
+  "new_host_pid": 22450,
+  "candidate_sha256": "56f7b3cac2e04fffefaa87bbbfe38c310482628d867d93a3bd6a20cce113e5ef",
+  "candidate_order": [
+    "TextEdit",
+    "Preview"
+  ],
+  "limitations": [
+    "Agent-level heavy jobs staggered, OS background CPU was not pinned or isolated (8 logical CPUs, candidate pre-run loadavg 9.44/14.12/12.25).",
+    "Preview cross-version ROI signatures identical. TextEdit same physical file/document/window/geometry, but ROI signature differs after reversible navigation and return to top. Do not imply cross-version pixel identity.",
+    "Cold sample per arm is a single first observe after open, not process start; two builds measured in blocks and app order reversed, not ABAB across binary swaps.",
+    "No stderr or image data from capture in this report."
+  ],
+  "reversible_step": {
+    "scope": "TextEdit synthetic read-only document, Cmd+Down, Cmd+Up",
+    "old": {
+      "input_sequence": [
+        1,
+        2
+      ],
+      "outcomes": [
+        "dispatched/available",
+        "dispatched/available"
+      ],
+      "step_ms": [
+        642.4,
+        555.9
+      ],
+      "masks": [
+        "ab2c6698bf8c8232",
+        "23dac434b1dd4294",
+        "a8b351f03ce5c151"
+      ],
+      "scroll_after": 0,
+      "selection_after": [
+        0,
+        0
+      ]
+    },
+    "new": {
+      "input_sequence": [
+        1,
+        2
+      ],
+      "outcomes": [
+        "dispatched/available",
+        "dispatched/available"
+      ],
+      "step_ms": [
+        506.8,
+        450.5
+      ],
+      "masks": [
+        "a8b351f03ce5c151",
+        "a96ef901a130eba9",
+        "a8b351f03ce5c151"
+      ],
+      "scroll_after": 0,
+      "selection_after": [
+        0,
+        0
+      ]
+    }
+  }
+}

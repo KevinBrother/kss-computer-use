@@ -1,0 +1,20 @@
+{
+  "start_ms": 0, "end_ms": 93500,
+  "spans": [
+    {"kind":"assistant_cycle","start_ms":0,"end_ms":17504},
+    {"kind":"mcp","start_ms":17519,"end_ms":18150},
+    {"kind":"ocr","start_ms":18151,"end_ms":18819},
+    {"kind":"assistant_cycle","start_ms":18834,"end_ms":38437},
+    {"kind":"mcp","start_ms":38452,"end_ms":39097},
+    {"kind":"ocr","start_ms":39098,"end_ms":39867},
+    {"kind":"assistant_cycle","start_ms":39878,"end_ms":56654},
+    {"kind":"mcp","start_ms":56664,"end_ms":57287},
+    {"kind":"ocr","start_ms":57291,"end_ms":58053},
+    {"kind":"assistant_cycle","start_ms":58066,"end_ms":70177},
+    {"kind":"mcp","start_ms":70185,"end_ms":71006},
+    {"kind":"ocr","start_ms":71007,"end_ms":71815},
+    {"kind":"assistant_cycle","start_ms":71827,"end_ms":92049},
+    {"kind":"mcp","start_ms":92065,"end_ms":92691},
+    {"kind":"ocr","start_ms":92692,"end_ms":93500}
+  ]
+}

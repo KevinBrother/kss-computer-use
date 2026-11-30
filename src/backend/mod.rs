@@ -27,7 +27,7 @@
 //! `input_failed`, `invalid_key`, `invalid_button`, `invalid_text`,
 //! `geometry_changed`, `internal`.
 
-mod capture;
+pub(crate) mod capture;
 mod desktop;
 pub(crate) mod dispatch;
 mod dispatch_core;
@@ -84,6 +84,13 @@ pub struct Capture {
     pub png: Vec<u8>,
     pub width: u32,
     pub height: u32,
+    pub geometry: Geometry,
+}
+
+/// An owned, tightly packed RGBA8 primary-display frame. Pixel dimensions
+/// come from the image; the geometry remains in native input units.
+pub struct RawCapture {
+    pub pixels: image::RgbaImage,
     pub geometry: Geometry,
 }
 
@@ -207,6 +214,11 @@ pub trait Backend {
     fn platform(&self) -> &'static str;
     /// Current target-display geometry. Must reflect display/DPI changes.
     fn geometry(&mut self) -> Result<Geometry, BackendError>;
+    /// Optional raw primary-display capture for backends without a topology
+    /// provider. None means unsupported, not a failed capture.
+    fn capture_primary_rgba(&mut self) -> Result<Option<RawCapture>, BackendError> {
+        Ok(None)
+    }
     /// Capture the target display. PNG dimensions are reported truthfully.
     fn capture(&mut self) -> Result<Capture, BackendError>;
     /// Inject a single atomic input event. Names are validated before any

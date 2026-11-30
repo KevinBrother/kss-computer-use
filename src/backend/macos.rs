@@ -162,6 +162,15 @@ pub(crate) fn session_blocked(display_id: u32) -> Option<BackendError> {
 /// Returns the encoded bytes and the ACTUAL pixel dimensions of the image
 /// CoreGraphics produced — those are authoritative.
 pub(crate) fn capture_screen(target: &TargetScreen) -> Result<(Vec<u8>, u32, u32), BackendError> {
+    let img = capture_screen_rgba(target)?;
+    encode_png(img.width(), img.height(), img.into_raw()).map_err(BackendError::from)
+}
+
+/// The screenshots crate already converts native BGRA and padded rows into
+/// packed RGBA8. Retain its channel order and top-left pixel orientation.
+/// Both legacy PNG callers and raw observations use the same permission,
+/// lock-state, and backing-resolution checks.
+pub(crate) fn capture_screen_rgba(target: &TargetScreen) -> Result<image::RgbaImage, BackendError> {
     if !unsafe { CGPreflightScreenCaptureAccess() } {
         return Err(BackendError::new(
             "screen_capture_denied",
@@ -174,6 +183,9 @@ pub(crate) fn capture_screen(target: &TargetScreen) -> Result<(Vec<u8>, u32, u32
     if let Some(e) = session_blocked(id) {
         return Err(e);
     }
+    // Bound the expected backing frame before asking the OS/library to
+    // allocate it; actual dimensions can differ on scaled display modes.
+    super::capture::validate_rgba_size(target.capture_width, target.capture_height)?;
     let screen = screenshots::Screen::new(&target.display_info);
     let img = screen.capture().map_err(|e| {
         BackendError::from(ScreenCaptureError::Failed(format!(
@@ -181,11 +193,7 @@ pub(crate) fn capture_screen(target: &TargetScreen) -> Result<(Vec<u8>, u32, u32
         )))
     })?;
     let (w, h) = img.dimensions();
-    if w == 0 || h == 0 {
-        return Err(BackendError::from(ScreenCaptureError::Failed(format!(
-            "CoreGraphics returned an empty image for display {id}"
-        ))));
-    }
+    super::capture::validate_rgba_size(w, h)?;
 
     // Sanity cross-check only: CGDisplayPixelsWide/High may report a
     // logical-mode size SMALLER than the rendered backing store (scaled
@@ -198,5 +206,5 @@ pub(crate) fn capture_screen(target: &TargetScreen) -> Result<(Vec<u8>, u32, u32
             ))));
         }
     }
-    encode_png(w, h, img.into_raw()).map_err(BackendError::from)
+    Ok(img)
 }

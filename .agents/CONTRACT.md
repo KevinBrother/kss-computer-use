@@ -53,6 +53,8 @@ pub struct DesktopBackend { /* private */ }
 impl DesktopBackend { pub fn new() -> Result<Self, BackendError>; }
 ```
 
+Additive observation seam: a backend may implement `capture_primary_rgba(&mut self) -> Result<Option<RawCapture>, BackendError>`, where `RawCapture` holds a fresh `image::RgbaImage` and its `Geometry`. `Ok(None)` means this path is unsupported; a capture error is terminal for the request, not an invitation to retry another capture API. Mapped providers take precedence; the raw primary fallback cannot substitute for a multi-display composition. The Runtime emits the same bounded PNG and coordinate metadata on the wire.
+
 Backend tracks input it may have pressed, best-effort release_all (try all, preserve/report failures), validates key and button names before injection. `new` must avoid injected input; permissions checked explicitly; geometry-only opening must not claim actual input success. OS resources constructed/used on same thread. No screenshot redaction magic or model-specific code.
 
 Key names: ctrl/control, shift, alt/option, meta/cmd/command/win, enter/return, tab, space, backspace, delete, escape/esc, up/down/left/right, home/end, pageup/pagedown, f1–f12, one ASCII alphanumeric character. Chords must use real key events, not text().

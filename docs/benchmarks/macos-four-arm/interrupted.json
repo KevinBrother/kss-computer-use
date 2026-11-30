@@ -1,0 +1,30 @@
+{
+  "binary_sha256": {
+    "A": "29bf8f6ddbd48e57978a2576c9548d564d606dc3b10badcde08002896166ab10",
+    "B": "27e4ca7f460b298c2b4bf986c6415ade72f2c69c55aa558dc6cbc1cb9b485de2",
+    "C": "47fd5a3b37a2b88fc74fca817bbfcb6eebeaf577ef3d68abde21d747005a979f",
+    "D": "47fd5a3b37a2b88fc74fca817bbfcb6eebeaf577ef3d68abde21d747005a979f"
+  },
+  "start_key": "S1",
+  "runs": [
+    {
+      "arm": "A",
+      "binary_sha256": "29bf8f6ddbd48e57978a2576c9548d564d606dc3b10badcde08002896166ab10",
+      "start_key": "S1",
+      "matched_start": true,
+      "outcome": "failure",
+      "expected": [
+        false,
+        false,
+        false
+      ],
+      "wall_ms": 210449,
+      "decisions": 4,
+      "steps": 4,
+      "observes": 5,
+      "frames": 8,
+      "recoveries": 1,
+      "batches": 0
+    }
+  ]
+}

@@ -500,6 +500,7 @@ fn result_metadata_retained_for_all_registered_requests_images_trimmed() {
             png: Vec::new(),
             map: obs.map,
             regions: obs.regions.clone(),
+            foreground: obs.foreground,
         };
     }
     // Metadata for ALL requests is retained — none becomes falsely unknown.
@@ -555,6 +556,7 @@ fn image_budget_accounts_all_retained_pngs_once() {
             png: Vec::new(),
             map: obs.map,
             regions: obs.regions.clone(),
+            foreground: obs.foreground,
         };
         assert!(
             s.image_bytes() <= png_len * 3 + png_len / 2,
@@ -578,4 +580,6 @@ fn single_image_exceeding_budget_errors_without_state_corruption() {
 
 mod batch;
 mod multiclick;
+mod foreground;
+mod pair;
 mod preflight;

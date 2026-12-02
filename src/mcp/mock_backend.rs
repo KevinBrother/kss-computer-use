@@ -53,6 +53,10 @@ impl Default for MockBackend {
 }
 
 impl Backend for MockBackend {
+    fn foreground_identity(&mut self) -> Option<crate::backend::ForegroundIdentity> {
+        // One synthetic foreground instance; never query the real desktop.
+        crate::backend::ForegroundIdentity::new(1)
+    }
     fn preflight_keyboard(&self, _: rpa_native_input::KeyboardInput) -> Result<(), BackendError> {
         // Diagnostic sink accepts every parsed key/scalar; no OS layout exists.
         Ok(())

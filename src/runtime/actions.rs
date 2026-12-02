@@ -127,6 +127,7 @@ impl Action {
             | Action::Move { position }
             | Action::Scroll { position, .. } => vec![*position],
             Action::Drag { path, .. } => path.clone(),
+            Action::Batch(batch) => batch.items().iter().flat_map(Action::positions).collect(),
             _ => Vec::new(),
         }
     }

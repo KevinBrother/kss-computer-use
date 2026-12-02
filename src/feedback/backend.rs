@@ -22,6 +22,9 @@ impl FactBackend {
     }
 }
 impl Backend for FactBackend {
+    fn foreground_identity(&mut self) -> Option<crate::backend::ForegroundIdentity> {
+        self.inner.foreground_identity()
+    }
     fn preflight_keyboard(
         &self,
         input: rpa_native_input::KeyboardInput,

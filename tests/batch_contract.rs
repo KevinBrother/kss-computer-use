@@ -3,7 +3,7 @@ use kss_computer_use::runtime::{actions::parse_action, session::capabilities, to
 use serde_json::json;
 
 #[test]
-fn advertised_batch_is_bounded_keyboard_only_and_matches_capabilities() {
+fn advertised_batch_separates_bounded_keyboard_and_exact_click_text_recipes() {
     let tools = tool_definitions();
     let step = tools.iter().find(|t| t.name == "computer_step").unwrap();
     let action = step.input_schema["properties"]["action"]["oneOf"]
@@ -27,7 +27,25 @@ fn advertised_batch_is_bounded_keyboard_only_and_matches_capabilities() {
     assert_eq!(items["minItems"], 1);
     assert_eq!(items["maxItems"], 8);
     assert_eq!(items["maxItems"], caps["limits"]["batch_actions_max"]);
-    let variants = items["items"]["oneOf"].as_array().unwrap();
+    let recipes = items["oneOf"].as_array().expect("separate recipes");
+    assert_eq!(recipes.len(), 2);
+    let pair = &recipes[1];
+    assert_eq!(pair["minItems"], 2);
+    assert_eq!(pair["maxItems"], 2);
+    let pair_items = pair["items"]["oneOf"].as_array().unwrap();
+    assert_eq!(pair_items.len(), 2);
+    assert_eq!(pair_items[0]["properties"]["button"]["const"], "left");
+    assert_eq!(pair_items[0]["properties"]["count"]["const"], 1);
+    assert_eq!(pair_items[1]["properties"]["method"]["const"], "native");
+    assert_eq!(
+        pair["allOf"][0]["prefixItems"][0]["properties"]["kind"]["const"],
+        "click"
+    );
+    assert_eq!(
+        pair["allOf"][0]["prefixItems"][1]["properties"]["kind"]["const"],
+        "text_input"
+    );
+    let variants = recipes[0]["items"]["oneOf"].as_array().unwrap();
     let kinds: Vec<_> = variants
         .iter()
         .map(|i| i["properties"]["kind"]["const"].as_str().unwrap())

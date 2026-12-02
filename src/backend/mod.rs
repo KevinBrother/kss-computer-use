@@ -167,10 +167,30 @@ impl From<ScreenCaptureError> for BackendError {
     }
 }
 
+/// Opaque process-instance identity, never serialized or included in diagnostics.
+#[derive(Clone, Copy, PartialEq, Eq)]
+pub struct ForegroundIdentity(std::num::NonZeroU64);
+
+impl ForegroundIdentity {
+    pub fn new(token: u64) -> Option<Self> {
+        std::num::NonZeroU64::new(token).map(Self)
+    }
+}
+
+impl std::fmt::Debug for ForegroundIdentity {
+    fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
+        f.write_str("ForegroundIdentity(<opaque>)")
+    }
+}
+
 /// Native platform backend. Intentionally NOT `Send`: native input resources
 /// (CGEventSource / SendInput state) must be created and used on the same
 /// worker thread.
 pub trait Backend {
+    /// Read-only, instantaneous front application instance. Unknown is never a match.
+    fn foreground_identity(&mut self) -> Option<ForegroundIdentity> {
+        None
+    }
     fn display_selections(&self) -> &'static [&'static str] {
         &["primary"]
     }

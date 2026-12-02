@@ -96,6 +96,10 @@ impl DesktopBackend {
 
 impl Backend for DesktopBackend {
     #[cfg(target_os = "macos")]
+    fn foreground_identity(&mut self) -> Option<super::ForegroundIdentity> {
+        super::macos::foreground_identity()
+    }
+    #[cfg(target_os = "macos")]
     fn preflight_keyboard(
         &self,
         input: rpa_native_input::KeyboardInput,

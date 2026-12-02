@@ -47,6 +47,12 @@ pub fn capture_observation(
     }
     let requested =
         budget::requested(session.max_image.0, session.max_image.1).map_err(ToolError::from)?;
+    // Opt-in only. Ordinary observations remain valid when a sample is
+    // unavailable or the front application changes during capture.
+    let sample_foreground = preflight::click_text_available(backend.platform());
+    let before = sample_foreground
+        .then(|| backend.foreground_identity())
+        .flatten();
     let capture = Timer::start(Stage::Capture);
     let (png, actual, mapping) = if let Some(c) = backend
         .capture_display(requested)
@@ -146,6 +152,10 @@ pub fn capture_observation(
         };
         (png, actual, mapping)
     };
+    let after = sample_foreground
+        .then(|| backend.foreground_identity())
+        .flatten();
+    let foreground = before.filter(|id| Some(*id) == after);
     budget::check_png(png.len()).map_err(ToolError::from)?;
     crate::runtime::display::check(backend, session.display_generation)
         .map_err(|e| fault(session, e))?;
@@ -180,6 +190,7 @@ pub fn capture_observation(
         png,
         map,
         regions: mapping.map(Arc::new),
+        foreground,
     };
     session.store_observation(obs.clone())?;
     Ok(obs)

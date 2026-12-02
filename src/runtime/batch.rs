@@ -1,5 +1,5 @@
-//! A bounded keyboard recipe, not a general sequence of computer actions.
-use super::actions::{parse_action, Action, TEXT_MAX_CHARS};
+//! Bounded keyboard recipes and exactly one synthetic click/text pair.
+use super::actions::{parse_action, Action, MouseButton, TEXT_MAX_CHARS};
 use super::error::{codes, ToolError};
 use crate::backend::keys::parse_key;
 use serde::Serialize;
@@ -14,6 +14,14 @@ pub const MAX_ITEMS: usize = 8;
 pub struct Batch(Vec<Action>);
 
 impl Batch {
+    /// Only parse() can construct a Batch, after enforcing both item payloads.
+    pub(crate) fn is_click_text(&self) -> bool {
+        matches!(
+            self.items(),
+            [Action::Click { .. }, Action::TextInput { .. }]
+        )
+    }
+
     pub(crate) fn items(&self) -> &[Action] {
         &self.0
     }
@@ -25,12 +33,17 @@ pub(crate) fn parse(value: &Value) -> Result<Batch, ToolError> {
         .as_array()
         .filter(|a| (1..=MAX_ITEMS).contains(&a.len()))
         .ok_or_else(|| invalid(format!("batch.actions must contain 1..={MAX_ITEMS} items")))?;
+    // Never admit pointers to the keyboard item allowlist. The sole exception
+    // is a complete, ordered two-item recipe; no prefix/suffix or recursion.
+    let click_text =
+        matches!(items.as_slice(), [a,b] if a["kind"] == "click" && b["kind"] == "text_input");
     let mut actions = Vec::with_capacity(items.len());
     let mut total = 0;
     for (i, item) in items.iter().enumerate() {
         let reject = |reason: &str| invalid(format!("batch.actions[{i}]: {reason}"));
         // Check kind BEFORE calling the ordinary parser: never descend into another batch.
         match item["kind"].as_str() {
+            Some("click") if click_text && i == 0 => {}
             Some("text_input" | "key_hold") => {}
             Some("key_chord")
                 if item["modifiers"]
@@ -55,6 +68,12 @@ pub(crate) fn parse(value: &Value) -> Result<Batch, ToolError> {
         }
         let action = parse_action(item).map_err(|e| reject(&e.message))?;
         match &action {
+            Action::Click {
+                button: MouseButton::Left,
+                count: 1,
+                ..
+            } if click_text => {}
+            Action::Click { .. } => return Err(reject("click_text requires one left click")),
             Action::TextInput { text } => {
                 if text.is_empty()
                     || text
@@ -140,21 +159,32 @@ pub(crate) fn report(spans: &[Span], cursor: usize, failed_inject: bool) -> Vec<
 }
 
 pub(crate) fn schema() -> Value {
+    let text = json!({"type":"object", "required":["kind","text"], "additionalProperties":false, "properties":{
+        "kind":{"const":"text_input"},"text":{"type":"string","minLength":1,"maxLength":TEXT_MAX_CHARS,"not":{"pattern":r"[\u0000-\u001f\u007f-\u009f\u2028\u2029]"}},"method":{"const":"native"}}});
+    let click = json!({"type":"object", "required":["kind","position"], "additionalProperties":false, "properties":{
+        "kind":{"const":"click"},"position":{"type":"array","minItems":2,"maxItems":2,"items":{"type":"integer","minimum":0}},"button":{"const":"left"},"count":{"const":1}}});
+    let keyboard = json!({"items": {"oneOf": [text,
+        {"type":"object", "required":["kind","modifiers","key"], "additionalProperties":false, "properties":{
+            "kind":{"const":"key_chord"},"key":{"type":"string","description":"One supported non-modifier key, with no surrounding whitespace"},"modifiers":{"type":"array","minItems":1,"maxItems":4,"uniqueItems":true,"items":{"enum":["ctrl","control","shift","alt","option","meta","cmd","command","win","super"]}}}},
+        {"type":"object", "required":["kind","key","duration_ms"], "additionalProperties":false, "properties":{
+            "kind":{"const":"key_hold"},"key":{"enum":["enter","return","tab"]},"duration_ms":{"const":0}}}
+    ]}});
+    // Keep object-valued 'items' (valid in both draft-07 and 2020-12). The
+    // two 'contains' clauses enforce one of each even on older clients;
+    // 2020-12 also checks order. parse() always enforces the exact tuple.
+    let kind = |name: &str| json!({"properties":{"kind":{"const":name}}});
+    let pair = json!({"minItems":2,"maxItems":2,"items":{"oneOf":[click,text]},
+        "contains":kind("click"),"allOf":[{"prefixItems":[kind("click"),kind("text_input")]},{"contains":kind("text_input")}],
+        "description":"Only when click_text is advertised in batch_recipes: exactly [one left single click, one nonempty single-line native text_input] in that order. Synthetic test fields only; never send sensitive text. The observed field, window and focus must not need rechecking after the click. Dispatch does not verify the recipient."
+    });
     json!({
         "type": "object", "required": ["kind", "actions"], "additionalProperties": false,
-        "description": "Only use when the current backend advertises batch in the actions array of computer_open (native macOS or mock; otherwise use individual steps). Fixed keyboard recipe on one observed surface; no intermediate images, waits, decisions, clicks, or nesting. Stop on first failure. Dispatch is not proof of application success. Never reissue irreversible input with a fresh request_id after a lost/partial result: look up the original request.",
+        "description": "Use only a recipe advertised by computer_open. Fixed recipe on the latest observed surface; no intermediate images, decisions, or nesting. Stop on first failure. Dispatch is not proof of application success. Never reissue irreversible input with a fresh request_id after a lost/partial result: look up the original request.",
         "properties": {
             "kind": {"const": "batch"},
             "actions": {"type": "array", "minItems": 1, "maxItems": MAX_ITEMS,
-                "description": "At most 4096 Unicode scalars across all native text items; use explicit Return/Tab taps, never control characters in text.",
-                "items": {"oneOf": [
-                    {"type":"object", "required":["kind","text"], "additionalProperties":false, "properties":{
-                        "kind":{"const":"text_input"},"text":{"type":"string","minLength":1,"maxLength":TEXT_MAX_CHARS},"method":{"const":"native"}}},
-                    {"type":"object", "required":["kind","modifiers","key"], "additionalProperties":false, "properties":{
-                        "kind":{"const":"key_chord"},"key":{"type":"string","description":"One supported non-modifier key, with no surrounding whitespace"},"modifiers":{"type":"array","minItems":1,"maxItems":4,"uniqueItems":true,"items":{"enum":["ctrl","control","shift","alt","option","meta","cmd","command","win","super"]}}}},
-                    {"type":"object", "required":["kind","key","duration_ms"], "additionalProperties":false, "properties":{
-                        "kind":{"const":"key_hold"},"key":{"enum":["enter","return","tab"]},"duration_ms":{"const":0}}}
-                ]}
+                "description": "At most 4096 Unicode scalars across all native text items; use explicit Return/Tab taps in keyboard recipes, never control characters in text.",
+                "oneOf": [keyboard,pair]
             }
         }
     })

@@ -58,6 +58,8 @@ extern "C" {
 
 #[link(name = "ApplicationServices", kind = "framework")]
 extern "C" {
+    // HIServices: OSErr GetFrontProcess(ProcessSerialNumber *).
+    fn GetFrontProcess(psn: *mut ProcessSerialNumber) -> i16;
     /// Accessibility (input injection) permission preflight. Never prompts.
     fn AXIsProcessTrusted() -> bool;
 }
@@ -65,6 +67,24 @@ extern "C" {
 // ---------------------------------------------------------------------------
 // Backend hooks
 // ---------------------------------------------------------------------------
+
+#[repr(C)]
+#[derive(Default)]
+struct ProcessSerialNumber {
+    high: u32,
+    low: u32,
+}
+
+/// Read the front application instance without looking at its windows, fields,
+/// text or selection. A PSN identifies one launch, not a focused widget.
+pub(super) fn foreground_identity() -> Option<super::ForegroundIdentity> {
+    let mut psn = ProcessSerialNumber::default();
+    // SAFETY: the SDK writes two UInt32s to this caller-owned output record.
+    if unsafe { GetFrontProcess(&mut psn) } != 0 {
+        return None;
+    }
+    super::ForegroundIdentity::new((u64::from(psn.high) << 32) | u64::from(psn.low))
+}
 
 /// No thread-level preparation needed on macOS (input units == global
 /// CoreGraphics points, independent of any process DPI declaration).

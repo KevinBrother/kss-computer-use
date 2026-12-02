@@ -14,6 +14,7 @@ pub enum Recorded {
     ReleaseAll,
     Geometry,
     Capture,
+    ForegroundProbe,
 }
 
 pub struct FakeBackend {
@@ -25,6 +26,9 @@ pub struct FakeBackend {
     /// next queued value, with the queued error.
     pub fail_inject_at: VecDeque<(usize, BackendError)>,
     pub inject_calls: usize,
+    /// Scripted foreground samples; the diagnostic desktop defaults to instance 1.
+    pub foreground_samples: VecDeque<Option<u64>>,
+    pub legacy_display: bool,
     pub unavailable: Option<rpa_native_input::KeyboardInput>,
     pub platform: &'static str,
     pub fail_release_all: Option<BackendError>,
@@ -71,6 +75,8 @@ impl FakeBackend {
             recorded: Vec::new(),
             fail_inject_at: VecDeque::new(),
             inject_calls: 0,
+            foreground_samples: VecDeque::new(),
+            legacy_display: false,
             unavailable: None,
             platform: "fake",
             fail_release_all: None,
@@ -109,9 +115,19 @@ impl FakeBackend {
 }
 
 impl Backend for FakeBackend {
+    fn foreground_identity(&mut self) -> Option<crate::backend::ForegroundIdentity> {
+        self.recorded.push(Recorded::ForegroundProbe);
+        self.foreground_samples
+            .pop_front()
+            .unwrap_or(Some(1))
+            .and_then(crate::backend::ForegroundIdentity::new)
+    }
     fn display_snapshot(
         &mut self,
     ) -> Result<Option<rpa_display_topology::TopologySnapshot>, BackendError> {
+        if self.legacy_display {
+            return Ok(None);
+        }
         let g = self.geometry()?;
         let size = crate::runtime::image::decode_png(&self.png)
             .map_err(|e| be("capture_error", &e.message))?;

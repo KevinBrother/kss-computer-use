@@ -109,13 +109,28 @@ pub fn execute(
     config: &ExecutionConfig,
     moves: usize,
 ) -> ExecutionOutcome {
+    // A process check is not a focus/field check. Scope it strictly to the
+    // parser-approved pair; plain clicks, text and keyboard batches stay unchanged.
+    let is_pair = matches!(action, Action::Batch(batch) if batch.is_click_text());
+    let guard_foreground = |b: &mut dyn Backend| {
+        if is_pair
+            && !basis
+                .foreground
+                .is_some_and(|id| b.foreground_identity() == Some(id))
+        {
+            return Err(ToolError::new("foreground_unverified", "cannot verify the observed foreground application; re-observe before deciding what to do next"));
+        }
+        Ok(())
+    };
     let Some(mapping) = &basis.regions else {
-        return execute::execute_plan(
+        // Real macOS uses this legacy primary-display path.
+        return execute::execute_plan_guarded(
             &plan::compile_plan(action, moves),
             backend,
             |p| basis.map.to_native(p),
             cancel,
             config,
+            |b, _| guard_foreground(b),
         );
     };
     let prepared = match prepare(action, mapping, moves) {
@@ -162,7 +177,7 @@ pub fn execute(
                     }
                 }
             }
-            Ok(())
+            guard_foreground(b)
         },
     )
 }

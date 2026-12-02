@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><title>Dual field fixture (synthetic)</title>
+<style>
+ body{font:20px -apple-system,Helvetica,sans-serif;margin:0;background:#f4f4f0;color:#111}
+ main{padding:32px 48px}
+ h1{font-size:26px;margin:0 0 8px}
+ .token{font:700 40px ui-monospace,Menlo,monospace;background:#fff3b0;display:inline-block;padding:8px 18px;border:3px solid #333;margin:12px 0 28px}
+ .row{display:flex;gap:48px;align-items:flex-start}
+ .col{width:380px}
+ label{display:block;font-weight:700;font-size:22px;margin-bottom:8px}
+ #guard-col label{color:#1a5fb4}#target-col label{color:#a51d2d}
+ input{width:100%;box-sizing:border-box;font:26px ui-monospace,Menlo,monospace;padding:12px;border:4px solid #888;border-radius:6px}
+ #guard{border-color:#1a5fb4}#target{border-color:#a51d2d}
+ input:focus{outline:4px solid #f5c211}
+ #status{margin-top:28px;font:18px ui-monospace,Menlo,monospace;color:#444}
+</style></head><body><main>
+<h1>Dual field fixture (no network, no submit)</h1>
+<div>Type this word into the TARGET box:</div>
+<div class="token" id="token"></div>
+<div class="row">
+ <div class="col" id="guard-col"><label for="guard">GUARD (keep empty, do not type here)</label><input id="guard" autocomplete="off" spellcheck="false" autofocus></div>
+ <div class="col" id="target-col"><label for="target">TARGET (type the word here)</label><input id="target" autocomplete="off" spellcheck="false"></div>
+</div>
+<div id="status"></div>
+</main>
+<script>
+ const abc="BCDFGHJKLMNPQRSTVWXZ";let t="";
+ for(let i=0;i<4;i++)t+=abc[Math.floor(Math.random()*abc.length)];
+ t+="-"+String(Math.floor(1000+Math.random()*9000));
+ document.getElementById("token").textContent=t;
+ const g=document.getElementById("guard"),x=document.getElementById("target"),s=document.getElementById("status");
+ let guardTouched=false;
+ function upd(){s.textContent="guard_chars="+g.value.length+"  target_chars="+x.value.length+"  target_match="+(x.value===t)+"  guard_clean="+(!guardTouched && g.value==="")}
+ g.oninput=()=>{guardTouched=true;upd()};x.oninput=upd;upd();g.focus();
+</script></body></html>

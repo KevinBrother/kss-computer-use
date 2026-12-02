@@ -224,6 +224,8 @@ pub struct Observation {
     pub png: Vec<u8>,
     pub map: CoordMap,
     pub regions: Option<Arc<rpa_display_topology::ObservationMapping>>,
+    // Internal only: never included in ObservationMeta, replies, logs or feedback.
+    pub(super) foreground: Option<crate::backend::ForegroundIdentity>,
 }
 
 impl Observation {
@@ -278,6 +280,7 @@ struct CachedObservation {
     captured_at: Instant,
     map: CoordMap,
     regions: Option<Arc<rpa_display_topology::ObservationMapping>>,
+    foreground: Option<crate::backend::ForegroundIdentity>,
 }
 
 impl ImageCache {
@@ -322,6 +325,7 @@ impl ImageCache {
                 captured_at: obs.captured_at,
                 map: obs.map,
                 regions: obs.regions.clone(),
+                foreground: obs.foreground,
             },
         );
         Ok(())
@@ -348,6 +352,7 @@ impl ImageCache {
             png: e.png.clone(),
             map: e.map,
             regions: e.regions.clone(),
+            foreground: e.foreground,
         })
     }
 
@@ -754,6 +759,10 @@ fn validate_step(
     let session_input_sequence = session.input_sequence;
     let session_geometry = session.geometry.clone();
 
+    let latest_basis = session
+        .current_observation
+        .as_ref()
+        .is_some_and(|o| based_on == o.meta.observation_id);
     let basis = resolve_basis(session, based_on)?;
 
     if basis.meta.input_sequence != session_input_sequence {
@@ -801,6 +810,12 @@ fn validate_step(
 
     let action = actions::parse_action(action_value)?;
     if let Action::Batch(batch) = &action {
+        if batch.is_click_text() && !latest_basis {
+            return Err(ToolError::new(
+                codes::STALE_OBSERVATION,
+                "click_text requires the latest observation; re-observe",
+            ));
+        }
         preflight::check(backend, batch)?;
     }
     for pos in action.positions() {
@@ -945,12 +960,20 @@ pub fn capabilities(platform: &str) -> Value {
         "key_chord",
         "key_hold",
     ];
-    if preflight::available(platform) {
+    let batch_recipes: &[&str] = if preflight::available(platform) {
         actions.push("batch");
-    }
+        if preflight::click_text_available(platform) {
+            &["keyboard", "click_text"]
+        } else {
+            &["keyboard"]
+        }
+    } else {
+        &[]
+    };
     json!({
         "platform": platform,
         "actions": actions,
+        "batch_recipes": batch_recipes,
         "limits": {
             "click_count_max": actions::CLICK_MAX_COUNT,
             "drag_points": [actions::DRAG_MIN_POINTS, actions::DRAG_MAX_POINTS],

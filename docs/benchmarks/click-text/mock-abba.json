@@ -1,0 +1,67 @@
+{
+  "backend": "mock",
+  "sha256": "49596a1aec40eff7ccdfe81206b57bc3fcc3d2ad6c2bd79cf091ccf7c3e99496",
+  "runs": [
+    {
+      "arm": "A",
+      "steps": 2,
+      "frames_with_initial": 3,
+      "step_sequence_ms": 738.18,
+      "status": "ok"
+    },
+    {
+      "arm": "B",
+      "steps": 1,
+      "frames_with_initial": 2,
+      "step_sequence_ms": 471.123,
+      "status": "ok"
+    },
+    {
+      "arm": "B",
+      "steps": 1,
+      "frames_with_initial": 2,
+      "step_sequence_ms": 465.358,
+      "status": "ok"
+    },
+    {
+      "arm": "A",
+      "steps": 2,
+      "frames_with_initial": 3,
+      "step_sequence_ms": 785.978,
+      "status": "ok"
+    },
+    {
+      "arm": "A",
+      "steps": 2,
+      "frames_with_initial": 3,
+      "step_sequence_ms": 725.202,
+      "status": "ok"
+    },
+    {
+      "arm": "B",
+      "steps": 1,
+      "frames_with_initial": 2,
+      "step_sequence_ms": 483.892,
+      "status": "ok"
+    },
+    {
+      "arm": "B",
+      "steps": 1,
+      "frames_with_initial": 2,
+      "step_sequence_ms": 483.372,
+      "status": "ok"
+    },
+    {
+      "arm": "A",
+      "steps": 2,
+      "frames_with_initial": 3,
+      "step_sequence_ms": 723.107,
+      "status": "ok"
+    }
+  ],
+  "failed_count": 0,
+  "median_step_sequence_ms": {
+    "A": 731.691,
+    "B": 477.2475
+  }
+}

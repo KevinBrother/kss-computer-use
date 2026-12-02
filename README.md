@@ -23,6 +23,14 @@
 
    当前只在原生 macOS 与 mock 开放批次；Windows/Linux 使用普通单步。每批 1–8 项，串行执行，相邻项之间有 100 ms 可取消等待，仅尝试一张末图；中间不看屏幕。身份选择、弹窗、支付/发布确认、页面跳转后的下一步不要放在同一批。`batch_items` 描述的是输入派发，不是应用效果。macOS 仅支持主屏，目标不在主屏不要猜坐标。
 
+**实验：一次单击 + 一次输入。** 只在专用、无敏感内容的 macOS 测试桌面上为宿主进程设置 `RPA_COMPUTER_SYNTHETIC_CLICK_TEXT=1`；生产默认不开放。即使 `actions` 包含 `batch`，也须在当前 `computer_open.batch_recipes` 看到 `click_text`。用最新帧定位已明确可编辑的测试框，发一条 step，动作参数示例如下（坐标仅示意，不能照抄）：
+
+~~~json
+{"kind":"batch","actions":[{"kind":"click","position":[320,210]},{"kind":"text_input","text":"QRTV-4821"}]}
+~~~
+
+只接受此顺序的一次左键单击与一段原生单行文本，不允许再接回车、Tab、第二次点击或提交。截图前后和每个输入事件前会核对前台应用实例；无法核对或应用已切换则停止，返回 `foreground_unverified`。**这不锁定窗口，也不能确认同一应用中的字段已聚焦。** 不用于密码、真实客户数据、发送消息、命令行或不确定的控件。末图要核对目标文本完整、相邻框未被改动；若焦点必须先确认，仍用两次单步，看第一步已返回的图再输入。见[对照结果与适用边界](docs/macos-click-text.md)及[无网络双字段夹具](examples/acceptance/click-text/README.md)。
+
 通用截图链路的改动、跨应用 release 对照与复测方法见[通用截图性能](docs/generic-capture-performance.md)。模型往返与用户任务墙钟要另算，见[客户端分段计时](docs/client-turn-latency.md)；首次发布构建和键盘批次的基线见[第一轮性能验收](docs/computer-use-performance.md)。macOS 上「图已经回来了，还在等什么」的实测见[逐步决策延迟](docs/macos-decision-latency.md)。
 
 在真实 Mac 上复测四种策略（固定起点、记录每次失败、可换任务）见[真机四组验收协议](docs/macos-four-arm-acceptance.md)。

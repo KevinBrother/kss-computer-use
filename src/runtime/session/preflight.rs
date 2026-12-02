@@ -10,6 +10,20 @@ pub(super) fn available(platform: &str) -> bool {
     matches!(platform, "macos" | "mock") || (cfg!(test) && platform == "fake")
 }
 
+/// Pointer-to-text handoffs cannot prove which widget will receive the text.
+/// Enable only for an explicitly opted-in synthetic macOS fixture or mock.
+pub(super) fn click_text_available(platform: &str) -> bool {
+    match platform {
+        "macos" => {
+            std::env::var_os("RPA_COMPUTER_SYNTHETIC_CLICK_TEXT").as_deref()
+                == Some(std::ffi::OsStr::new("1"))
+        }
+        "mock" => true,
+        "fake" => cfg!(test),
+        _ => false,
+    }
+}
+
 pub(super) fn check(backend: &dyn Backend, batch: &Batch) -> Result<(), ToolError> {
     if !available(backend.platform()) {
         return Err(ToolError::new(
@@ -17,10 +31,18 @@ pub(super) fn check(backend: &dyn Backend, batch: &Batch) -> Result<(), ToolErro
             "keyboard batch preflight unavailable on this platform; use single steps",
         ));
     }
+    if batch.is_click_text() && !click_text_available(backend.platform()) {
+        return Err(ToolError::new(
+            codes::UNSUPPORTED_ACTION,
+            "click_text is restricted to opted-in synthetic fixtures; use single steps",
+        ));
+    }
     for (index, item) in batch.items().iter().enumerate() {
         let check_key =
             |name: &str| backend.preflight_keyboard(KeyboardInput::Key(parse_key(name)?.key()));
         let result = match item {
+            // Sole pointer recipe; validate_step checks its observed position.
+            Action::Click { .. } if batch.is_click_text() => Ok(()),
             Action::TextInput { text } => text
                 .chars()
                 .try_for_each(|ch| backend.preflight_keyboard(KeyboardInput::TextScalar(ch))),

@@ -1,0 +1,189 @@
+{
+  "backend": "macos",
+  "release_sha256": "49596a1aec40eff7ccdfe81206b57bc3fcc3d2ad6c2bd79cf091ccf7c3e99496",
+  "image_px": [
+    1365,
+    768
+  ],
+  "method": "Operator read the real frames; Date.now() around RPCs. Per-trial elapsed summaries, not a retained absolute-time trace. Excludes fixture setup and final interpretation.",
+  "trials": [
+    {
+      "id": "N1",
+      "app": "native",
+      "arm": "A",
+      "status": "interrupted_after_click",
+      "action_decisions": 1,
+      "steps": 1,
+      "observes": 1,
+      "frames": 2,
+      "text_attempted": false,
+      "observe_rpc_ms": 244,
+      "click_rpc_ms": 508,
+      "initial_frame_to_final_ms": null
+    },
+    {
+      "id": "N2",
+      "app": "native",
+      "arm": "A",
+      "status": "success",
+      "target_match": true,
+      "guard_clean": true,
+      "target_chars": 9,
+      "guard_chars": 0,
+      "action_decisions": 2,
+      "steps": 2,
+      "observes": 1,
+      "frames": 3,
+      "initial_frame_to_final_ms": 12915,
+      "observe_start_to_final_ms": 13138,
+      "rpc_total_ms": 1279,
+      "between_calls_ms": [
+        6380,
+        5479
+      ]
+    },
+    {
+      "id": "N3",
+      "app": "native",
+      "arm": "B",
+      "status": "success",
+      "target_match": true,
+      "guard_clean": true,
+      "target_chars": 9,
+      "guard_chars": 0,
+      "action_decisions": 1,
+      "steps": 1,
+      "observes": 1,
+      "frames": 2,
+      "initial_frame_to_final_ms": 6396,
+      "observe_start_to_final_ms": 6650,
+      "rpc_total_ms": 934,
+      "between_calls_ms": [
+        5716
+      ]
+    },
+    {
+      "id": "N4",
+      "app": "native",
+      "arm": "B",
+      "status": "success",
+      "target_match": true,
+      "guard_clean": true,
+      "target_chars": 9,
+      "guard_chars": 0,
+      "action_decisions": 1,
+      "steps": 1,
+      "observes": 1,
+      "frames": 2,
+      "initial_frame_to_final_ms": 5968,
+      "observe_start_to_final_ms": 6178,
+      "rpc_total_ms": 862,
+      "between_calls_ms": [
+        5316
+      ]
+    },
+    {
+      "id": "N5",
+      "app": "native",
+      "arm": "A",
+      "status": "success",
+      "target_match": true,
+      "guard_clean": true,
+      "target_chars": 9,
+      "guard_chars": 0,
+      "action_decisions": 2,
+      "steps": 2,
+      "observes": 1,
+      "frames": 3,
+      "initial_frame_to_final_ms": 13635,
+      "observe_start_to_final_ms": 13890,
+      "rpc_total_ms": 1241,
+      "between_calls_ms": [
+        5795,
+        6854
+      ]
+    },
+    {
+      "id": "H1",
+      "app": "browser",
+      "arm": "A",
+      "status": "success",
+      "target_match": true,
+      "guard_clean": true,
+      "target_chars": 9,
+      "guard_chars": 0,
+      "action_decisions": 2,
+      "steps": 2,
+      "observes": 1,
+      "frames": 3,
+      "initial_frame_to_final_ms": 16816,
+      "observe_start_to_final_ms": 17046,
+      "rpc_total_ms": 1201,
+      "between_calls_ms": [
+        8095,
+        7750
+      ]
+    },
+    {
+      "id": "H2",
+      "app": "browser",
+      "arm": "B",
+      "status": "success",
+      "target_match": true,
+      "guard_clean": true,
+      "target_chars": 9,
+      "guard_chars": 0,
+      "action_decisions": 1,
+      "steps": 1,
+      "observes": 1,
+      "frames": 2,
+      "initial_frame_to_final_ms": 10067,
+      "observe_start_to_final_ms": 10264,
+      "rpc_total_ms": 858,
+      "between_calls_ms": [
+        9406
+      ]
+    },
+    {
+      "id": "H3",
+      "app": "browser",
+      "arm": "B",
+      "status": "success",
+      "target_match": true,
+      "guard_clean": true,
+      "target_chars": 9,
+      "guard_chars": 0,
+      "action_decisions": 1,
+      "steps": 1,
+      "observes": 1,
+      "frames": 2,
+      "initial_frame_to_final_ms": 9130,
+      "observe_start_to_final_ms": 9346,
+      "rpc_total_ms": 880,
+      "between_calls_ms": [
+        8466
+      ]
+    },
+    {
+      "id": "H4",
+      "app": "browser",
+      "arm": "A",
+      "status": "success",
+      "target_match": true,
+      "guard_clean": true,
+      "target_chars": 9,
+      "guard_chars": 0,
+      "action_decisions": 2,
+      "steps": 2,
+      "observes": 1,
+      "frames": 3,
+      "initial_frame_to_final_ms": 21643,
+      "observe_start_to_final_ms": 21859,
+      "rpc_total_ms": 1288,
+      "between_calls_ms": [
+        13650,
+        6921
+      ]
+    }
+  ]
+}

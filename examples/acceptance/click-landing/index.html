@@ -1,0 +1,22 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+<title>Click landing · offline instrument</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#edf1f3;color:#142b3a;font:18px -apple-system,sans-serif}header{position:absolute;left:48px;top:36px}small{letter-spacing:.15em;font-weight:700}h1{margin:6px 0;font-size:32px}p{margin:0}section{position:absolute;top:150px;left:48px;width:256px}section+section{left:432px}button{width:256px;height:128px;border:0;color:white;font:bold 46px -apple-system,sans-serif;background:#144fc8;cursor:default}#B{background:#be3489}button:focus{outline:none}.hover{height:28px;background:#333;color:white;text-align:center;font:16px/28px Menlo,monospace}button:hover+.hover{background:white;color:black}.row{height:48px;position:relative;padding-top:10px;font:14px Menlo,monospace}.bits{position:absolute;top:8px;left:112px;display:flex;gap:4px}.bit{width:18px;height:24px;background:#181818}.on{background:#fafafa}.key{position:absolute;top:356px;left:0;width:256px;height:20px;background:linear-gradient(to right,#101010 25%,#fff 25% 50%,#101010 50% 75%,#fff 75%)}footer{position:absolute;top:560px;left:48px;font-size:16px}
+</style><header><small>OFFLINE / INPUT INSTRUMENT 01</small><h1>Click landing</h1><p>Pointer origin and three independent event counters.</p></header>
+<main></main><footer>Counts latch until this fixture closes. White band = pointer over button.</footer>
+<script>
+'use strict';
+for(const id of ['A','B']){
+ const panel=document.createElement('section'); document.querySelector('main').append(panel);
+ const button=document.createElement('button');button.id=id;button.textContent=id;button.type='button';panel.append(button);
+ const hover=document.createElement('div');hover.className='hover';hover.textContent='POINTER';panel.append(hover);
+ for(const [event,label] of [['mousedown','DOWN'],['mouseup','UP'],['click','CLICK']]){
+  let count=0;const row=document.createElement('div'), caption=document.createElement('span'),bits=document.createElement('span');row.className='row';bits.className='bits';panel.append(row);row.append(caption,bits);
+  for(let i=0;i<6;i++){const bit=document.createElement('i');bit.className='bit';bits.append(bit)}
+  function render(){caption.textContent=label+' '+count;Array.from(bits.children).forEach((bit,i)=>bit.classList.toggle('on',!!(count&(1<<i))))}render();
+  button.addEventListener(event,e=>{if(e.isTrusted && e.button===0){count++;render()}});
+ }
+ const key=document.createElement('div');key.className='key';panel.append(key);
+}
+</script></html>

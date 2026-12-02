@@ -1,0 +1,1432 @@
+{
+  "protocol": "Native macOS primary display, exclusive stdio MCP process per block, fresh isolated full-screen Chrome per trial; no batch or DOM and no screenshot persisted.",
+  "sha256": {
+    "300ms": "9e9cbc3ed16a2aef7c6d3a27754e2ca36299ce77b00c7568e22f8a9857a0deeb",
+    "0ms": "1eb0318fdbf55f42e54d6647efde593c2a8565295aad86a0c9af42ba5940d4be"
+  },
+  "fixture_sha256": "50d604971fd51d036f5a95a75aa76d3917c13011795f7986ad535494b390553b",
+  "production_sha256": "49596a1aec40eff7ccdfe81206b57bc3fcc3d2ad6c2bd79cf091ccf7c3e99496",
+  "client": "perf_counter_ns relative milliseconds since collector initialization; end = decoded JSON-RPC reply including PNG base64, before extracting/classifying pixels. No LLM in timed loop. Open, initial observe, local guard and classification costs separate. Follow-up gap included in first_usable_ms.",
+  "scope_notes": {
+    "clock": "Relative monotonic milliseconds per clock_epoch. The collector stopped before input when the 12th initial frame could not establish identity. Epoch 2 resumes in a new process, without rerunning completed rows. Pilot clocks are independent.",
+    "cost": "Scoring counts Start step + follow-ups. A row additionally records open, initial observe, preposition move step and close (four more tool calls). setup_to_cleanup_ms includes kiosk startup, local processing and teardown, not authoring, operator coordination or model inference. No inter-frame human/model time in the scored loop.",
+    "oracle": "Green is the fixture-specific expected terminal; unchanged, a dispatched step or an elapsed timer is not verified success. false_terminal tests the unchanged control, not a general business error rate.",
+    "interruption": "One rejected initial observe is outside the Start denominator; its RTT was not retained. All scored Start and follow-up RTTs are retained. first_usable_ms measures first green delivered, not the first instant of screen paint.",
+    "host": "Paired rebuilt releases on the same commit, not byte-identical to the installed production release; identical native stdio path. Only the single-action settle interval differs. Batch handoff not exercised or changed."
+  },
+  "cap": "Follow-up if <1000 ms since step end and <8 follow-ups; one in-flight call may cross deadline. Unknown until green. actual_roundtrips counts only step + follow-ups.",
+  "order": [
+    "300ms",
+    "0ms",
+    "0ms",
+    "300ms"
+  ],
+  "rows": [
+    {
+      "trial": 1,
+      "block": 1,
+      "mode": "immediate",
+      "arm": "300ms",
+      "status": "ok",
+      "setup_start_ms": 161.709,
+      "open_ms": 27.004,
+      "initial_observe": {
+        "call_start_ms": 1382.437,
+        "call_end_ms": 1683.026,
+        "rtt_ms": 300.589,
+        "state": "gray",
+        "terminal": false,
+        "client_verified_ms": 1732.823
+      },
+      "warmup_move": {
+        "call_start_ms": 1733.695,
+        "call_end_ms": 2147.664,
+        "rtt_ms": 413.969,
+        "state": "gray",
+        "terminal": false,
+        "client_verified_ms": 2159.778
+      },
+      "step": {
+        "call_start_ms": 2161.612,
+        "call_end_ms": 2609.56,
+        "rtt_ms": 447.948,
+        "state": "green",
+        "terminal": true,
+        "client_verified_ms": 2621.377
+      },
+      "observes": [],
+      "unknown": false,
+      "false_terminal": false,
+      "recovery_observes": 0,
+      "actual_roundtrips": 1,
+      "first_usable_ms": 447.948,
+      "last_evidence_ms": 447.948,
+      "verified_first_usable_ms": 459.765,
+      "close_ms": 43.013,
+      "setup_to_cleanup_ms": 2569.89,
+      "clock_epoch": 1
+    },
+    {
+      "trial": 1,
+      "block": 1,
+      "mode": "delayed",
+      "arm": "300ms",
+      "status": "ok",
+      "setup_start_ms": 2732.486,
+      "open_ms": 20.834,
+      "initial_observe": {
+        "call_start_ms": 3905.456,
+        "call_end_ms": 4098.895,
+        "rtt_ms": 193.439,
+        "state": "gray",
+        "terminal": false,
+        "client_verified_ms": 4124.616
+      },
+      "warmup_move": {
+        "call_start_ms": 4126.633,
+        "call_end_ms": 4561.174,
+        "rtt_ms": 434.541,
+        "state": "gray",
+        "terminal": false,
+        "client_verified_ms": 4573.569
+      },
+      "step": {
+        "call_start_ms": 4575.427,
+        "call_end_ms": 5036.015,
+        "rtt_ms": 460.588,
+        "state": "gray",
+        "terminal": false,
+        "client_verified_ms": 5047.91
+      },
+      "observes": [
+        {
+          "call_start_ms": 5048.737,
+          "call_end_ms": 5195.574,
+          "rtt_ms": 146.837,
+          "state": "green",
+          "terminal": true,
+          "client_verified_ms": 5206.945
+        }
+      ],
+      "unknown": false,
+      "false_terminal": false,
+      "recovery_observes": 1,
+      "actual_roundtrips": 2,
+      "first_usable_ms": 620.147,
+      "last_evidence_ms": 620.147,
+      "verified_first_usable_ms": 631.518,
+      "close_ms": 38.862,
+      "setup_to_cleanup_ms": 2552.833,
+      "clock_epoch": 1
+    },
+    {
+      "trial": 1,
+      "block": 1,
+      "mode": "staged",
+      "arm": "300ms",
+      "status": "ok",
+      "setup_start_ms": 5286.27,
+      "open_ms": 40.227,
+      "initial_observe": {
+        "call_start_ms": 6480.109,
+        "call_end_ms": 6652.312,
+        "rtt_ms": 172.203,
+        "state": "gray",
+        "terminal": false,
+        "client_verified_ms": 6663.925
+      },
+      "warmup_move": {
+        "call_start_ms": 6664.408,
+        "call_end_ms": 7123.628,
+        "rtt_ms": 459.22,
+        "state": "gray",
+        "terminal": false,
+        "client_verified_ms": 7135.558
+      },
+      "step": {
+        "call_start_ms": 7136.871,
+        "call_end_ms": 7597.411,
+        "rtt_ms": 460.54,
+        "state": "yellow",
+        "terminal": false,
+        "client_verified_ms": 7609.912
+      },
+      "observes": [
+        {
+          "call_start_ms": 7611.77,
+          "call_end_ms": 7728.963,
+          "rtt_ms": 117.193,
+          "state": "green",
+          "terminal": true,
+          "client_verified_ms": 7740.388
+        }
+      ],
+      "unknown": false,
+      "false_terminal": false,
+      "recovery_observes": 1,
+      "actual_roundtrips": 2,
+      "first_usable_ms": 592.092,
+      "last_evidence_ms": 592.092,
+      "verified_first_usable_ms": 603.517,
+      "close_ms": 43.368,
+      "setup_to_cleanup_ms": 2558.184,
+      "clock_epoch": 1
+    },
+    {
+      "trial": 1,
+      "block": 1,
+      "mode": "unchanged",
+      "arm": "300ms",
+      "status": "ok",
+      "setup_start_ms": 7854.855,
+      "open_ms": 13.891,
+      "initial_observe": {
+        "call_start_ms": 8856.314,
+        "call_end_ms": 9067.72,
+        "rtt_ms": 211.406,
+        "state": "gray",
+        "terminal": false,
+        "client_verified_ms": 9080.564
+      },
+      "warmup_move": {
+        "call_start_ms": 9083.763,
+        "call_end_ms": 9538.746,
+        "rtt_ms": 454.983,
+        "state": "gray",
+        "terminal": false,
+        "client_verified_ms": 9551.179
+      },
+      "step": {
+        "call_start_ms": 9552.876,
+        "call_end_ms": 9986.92,
+        "rtt_ms": 434.044,
+        "state": "gray",
+        "terminal": false,
+        "client_verified_ms": 10002.851
+      },
+      "observes": [
+        {
+          "call_start_ms": 10003.999,
+          "call_end_ms": 10123.901,
+          "rtt_ms": 119.902,
+          "state": "gray",
+          "terminal": false,
+          "client_verified_ms": 10135.566
+        },
+        {
+          "call_start_ms": 10137.058,
+          "call_end_ms": 10259.67,
+          "rtt_ms": 122.612,
+          "state": "gray",
+          "terminal": false,
+          "client_verified_ms": 10271.048
+        },
+        {
+          "call_start_ms": 10272.711,
+          "call_end_ms": 10417.566,
+          "rtt_ms": 144.855,
+          "state": "gray",
+          "terminal": false,
+          "client_verified_ms": 10432.512
+        },
+        {
+          "call_start_ms": 10433.669,
+          "call_end_ms": 10555.294,
+          "rtt_ms": 121.625,
+          "state": "gray",
+          "terminal": false,
+          "client_verified_ms": 10569.935
+        },
+        {
+          "call_start_ms": 10570.994,
+          "call_end_ms": 10688.521,
+          "rtt_ms": 117.527,
+          "state": "gray",
+          "terminal": false,
+          "client_verified_ms": 10699.498
+        },
+        {
+          "call_start_ms": 10701.002,
+          "call_end_ms": 10821.137,
+          "rtt_ms": 120.135,
+          "state": "gray",
+          "terminal": false,
+          "client_verified_ms": 10832.408
+        },
+        {
+          "call_start_ms": 10833.98,
+          "call_end_ms": 10966.756,
+          "rtt_ms": 132.776,
+          "state": "gray",
+          "terminal": false,
+          "client_verified_ms": 10977.59
+        },
+        {
+          "call_start_ms": 10979.236,
+          "call_end_ms": 11101.504,
+          "rtt_ms": 122.268,
+          "state": "gray",
+          "terminal": false,
+          "client_verified_ms": 11112.778
+        }
+      ],
+      "unknown": true,
+      "false_terminal": false,
+      "recovery_observes": 8,
+      "actual_roundtrips": 9,
+      "first_usable_ms": null,
+      "last_evidence_ms": 1548.628,
+      "verified_first_usable_ms": null,
+      "close_ms": 39.467,
+      "setup_to_cleanup_ms": 3380.231,
+      "clock_epoch": 1
+    },
+    {
+      "trial": 1,
+      "block": 2,
+      "mode": "immediate",
+      "arm": "0ms",
+      "status": "ok",
+      "setup_start_ms": 11410.695,
+      "open_ms": 62.685,
+      "initial_observe": {
+        "call_start_ms": 12507.913,
+        "call_end_ms": 12720.695,
+        "rtt_ms": 212.782,
+        "state": "gray",
+        "terminal": false,
+        "client_verified_ms": 12731.752
+      },
+      "warmup_move": {
+        "call_start_ms": 12732.236,
+        "call_end_ms": 12865.252,
+        "rtt_ms": 133.016,
+        "state": "gray",
+        "terminal": false,
+        "client_verified_ms": 12875.191
+      },
+      "step": {
+        "call_start_ms": 12876.276,
+        "call_end_ms": 13001.386,
+        "rtt_ms": 125.11,
+        "state": "green",
+        "terminal": true,
+        "client_verified_ms": 13012.028
+      },
+      "observes": [],
+      "unknown": false,
+      "false_terminal": false,
+      "recovery_observes": 0,
+      "actual_roundtrips": 1,
+      "first_usable_ms": 125.11,
+      "last_evidence_ms": 125.11,
+      "verified_first_usable_ms": 135.752,
+      "close_ms": 44.142,
+      "setup_to_cleanup_ms": 1675.246,
+      "clock_epoch": 1
+    },
+    {
+      "trial": 1,
+      "block": 2,
+      "mode": "delayed",
+      "arm": "0ms",
+      "status": "ok",
+      "setup_start_ms": 13093.09,
+      "open_ms": 3.665,
+      "initial_observe": {
+        "call_start_ms": 14190.658,
+        "call_end_ms": 14393.3,
+        "rtt_ms": 202.642,
+        "state": "gray",
+        "terminal": false,
+        "client_verified_ms": 14404.976
+      },
+      "warmup_move": {
+        "call_start_ms": 14405.49,
+        "call_end_ms": 14510.754,
+        "rtt_ms": 105.264,
+        "state": "gray",
+        "terminal": false,
+        "client_verified_ms": 14522.102
+      },
+      "step": {
+        "call_start_ms": 14522.829,
+        "call_end_ms": 14636.151,
+        "rtt_ms": 113.322,
+        "state": "gray",
+        "terminal": false,
+        "client_verified_ms": 14647.452
+      },
+      "observes": [
+        {
+          "call_start_ms": 14648.587,
+          "call_end_ms": 14768.241,
+          "rtt_ms": 119.654,
+          "state": "gray",
+          "terminal": false,
+          "client_verified_ms": 14779.012
+        },
+        {
+          "call_start_ms": 14780.267,
+          "call_end_ms": 14899.016,
+          "rtt_ms": 118.749,
+          "state": "gray",
+          "terminal": false,
+          "client_verified_ms": 14910.038
+        },
+        {
+          "call_start_ms": 14911.668,
+          "call_end_ms": 15024.914,
+          "rtt_ms": 113.246,
+          "state": "gray",
+          "terminal": false,
+          "client_verified_ms": 15036.184
+        },
+        {
+          "call_start_ms": 15037.874,
+          "call_end_ms": 15157.611,
+          "rtt_ms": 119.737,
+          "state": "green",
+          "terminal": true,
+          "client_verified_ms": 15168.909
+        }
+      ],
+      "unknown": false,
+      "false_terminal": false,
+      "recovery_observes": 4,
+      "actual_roundtrips": 5,
+      "first_usable_ms": 634.782,
+      "last_evidence_ms": 634.782,
+      "verified_first_usable_ms": 646.08,
+      "close_ms": 43.551,
+      "setup_to_cleanup_ms": 2188.041,
+      "clock_epoch": 1
+    },
+    {
+      "trial": 1,
+      "block": 2,
+      "mode": "staged",
+      "arm": "0ms",
+      "status": "ok",
+      "setup_start_ms": 15294.498,
+      "open_ms": 52.643,
+      "initial_observe": {
+        "call_start_ms": 16353.432,
+        "call_end_ms": 16550.414,
+        "rtt_ms": 196.982,
+        "state": "gray",
+        "terminal": false,
+        "client_verified_ms": 16570.115
+      },
+      "warmup_move": {
+        "call_start_ms": 16570.996,
+        "call_end_ms": 16667.89,
+        "rtt_ms": 96.894,
+        "state": "gray",
+        "terminal": false,
+        "client_verified_ms": 16678.084
+      },
+      "step": {
+        "call_start_ms": 16678.66,
+        "call_end_ms": 16789.591,
+        "rtt_ms": 110.931,
+        "state": "yellow",
+        "terminal": false,
+        "client_verified_ms": 16799.716
+      },
+      "observes": [
+        {
+          "call_start_ms": 16800.212,
+          "call_end_ms": 16917.922,
+          "rtt_ms": 117.71,
+          "state": "yellow",
+          "terminal": false,
+          "client_verified_ms": 16928.807
+        },
+        {
+          "call_start_ms": 16930.083,
+          "call_end_ms": 17051.945,
+          "rtt_ms": 121.862,
+          "state": "yellow",
+          "terminal": false,
+          "client_verified_ms": 17063.45
+        },
+        {
+          "call_start_ms": 17065.085,
+          "call_end_ms": 17189.191,
+          "rtt_ms": 124.106,
+          "state": "yellow",
+          "terminal": false,
+          "client_verified_ms": 17199.852
+        },
+        {
+          "call_start_ms": 17201.648,
+          "call_end_ms": 17327.38,
+          "rtt_ms": 125.732,
+          "state": "green",
+          "terminal": true,
+          "client_verified_ms": 17338.523
+        }
+      ],
+      "unknown": false,
+      "false_terminal": false,
+      "recovery_observes": 4,
+      "actual_roundtrips": 5,
+      "first_usable_ms": 648.72,
+      "last_evidence_ms": 648.72,
+      "verified_first_usable_ms": 659.863,
+      "close_ms": 43.724,
+      "setup_to_cleanup_ms": 2158.008,
+      "clock_epoch": 1
+    },
+    {
+      "trial": 1,
+      "block": 2,
+      "mode": "unchanged",
+      "arm": "0ms",
+      "status": "ok",
+      "setup_start_ms": 17463.782,
+      "open_ms": 55.86,
+      "initial_observe": {
+        "call_start_ms": 18530.882,
+        "call_end_ms": 18735.351,
+        "rtt_ms": 204.469,
+        "state": "gray",
+        "terminal": false,
+        "client_verified_ms": 18750.821
+      },
+      "warmup_move": {
+        "call_start_ms": 18751.452,
+        "call_end_ms": 18862.736,
+        "rtt_ms": 111.284,
+        "state": "gray",
+        "terminal": false,
+        "client_verified_ms": 18874.438
+      },
+      "step": {
+        "call_start_ms": 18875.125,
+        "call_end_ms": 18983.385,
+        "rtt_ms": 108.26,
+        "state": "gray",
+        "terminal": false,
+        "client_verified_ms": 18993.954
+      },
+      "observes": [
+        {
+          "call_start_ms": 18994.528,
+          "call_end_ms": 19112.038,
+          "rtt_ms": 117.51,
+          "state": "gray",
+          "terminal": false,
+          "client_verified_ms": 19122.791
+        },
+        {
+          "call_start_ms": 19124.131,
+          "call_end_ms": 19237.454,
+          "rtt_ms": 113.323,
+          "state": "gray",
+          "terminal": false,
+          "client_verified_ms": 19248.128
+        },
+        {
+          "call_start_ms": 19249.392,
+          "call_end_ms": 19368.128,
+          "rtt_ms": 118.736,
+          "state": "gray",
+          "terminal": false,
+          "client_verified_ms": 19379.02
+        },
+        {
+          "call_start_ms": 19380.365,
+          "call_end_ms": 19498.263,
+          "rtt_ms": 117.898,
+          "state": "gray",
+          "terminal": false,
+          "client_verified_ms": 19509.239
+        },
+        {
+          "call_start_ms": 19510.871,
+          "call_end_ms": 19625.978,
+          "rtt_ms": 115.107,
+          "state": "gray",
+          "terminal": false,
+          "client_verified_ms": 19637.023
+        },
+        {
+          "call_start_ms": 19638.622,
+          "call_end_ms": 19756.273,
+          "rtt_ms": 117.651,
+          "state": "gray",
+          "terminal": false,
+          "client_verified_ms": 19766.917
+        },
+        {
+          "call_start_ms": 19768.593,
+          "call_end_ms": 19891.552,
+          "rtt_ms": 122.959,
+          "state": "gray",
+          "terminal": false,
+          "client_verified_ms": 19902.859
+        },
+        {
+          "call_start_ms": 19904.475,
+          "call_end_ms": 20055.81,
+          "rtt_ms": 151.335,
+          "state": "gray",
+          "terminal": false,
+          "client_verified_ms": 20093.678
+        }
+      ],
+      "unknown": true,
+      "false_terminal": false,
+      "recovery_observes": 8,
+      "actual_roundtrips": 9,
+      "first_usable_ms": null,
+      "last_evidence_ms": 1180.685,
+      "verified_first_usable_ms": null,
+      "close_ms": 17.057,
+      "setup_to_cleanup_ms": 2727.238,
+      "clock_epoch": 1
+    },
+    {
+      "trial": 2,
+      "block": 3,
+      "mode": "unchanged",
+      "arm": "0ms",
+      "status": "ok",
+      "setup_start_ms": 20345.641,
+      "open_ms": 27.49,
+      "initial_observe": {
+        "call_start_ms": 21477.729,
+        "call_end_ms": 21691.662,
+        "rtt_ms": 213.933,
+        "state": "gray",
+        "terminal": false,
+        "client_verified_ms": 21708.327
+      },
+      "warmup_move": {
+        "call_start_ms": 21709.003,
+        "call_end_ms": 21829.623,
+        "rtt_ms": 120.62,
+        "state": "gray",
+        "terminal": false,
+        "client_verified_ms": 21840.305
+      },
+      "step": {
+        "call_start_ms": 21841.802,
+        "call_end_ms": 21960.289,
+        "rtt_ms": 118.487,
+        "state": "gray",
+        "terminal": false,
+        "client_verified_ms": 21970.963
+      },
+      "observes": [
+        {
+          "call_start_ms": 21972.076,
+          "call_end_ms": 22090.991,
+          "rtt_ms": 118.915,
+          "state": "gray",
+          "terminal": false,
+          "client_verified_ms": 22101.711
+        },
+        {
+          "call_start_ms": 22102.917,
+          "call_end_ms": 22223.532,
+          "rtt_ms": 120.615,
+          "state": "gray",
+          "terminal": false,
+          "client_verified_ms": 22234.285
+        },
+        {
+          "call_start_ms": 22236.104,
+          "call_end_ms": 22355.617,
+          "rtt_ms": 119.513,
+          "state": "gray",
+          "terminal": false,
+          "client_verified_ms": 22366.257
+        },
+        {
+          "call_start_ms": 22367.67,
+          "call_end_ms": 22489.276,
+          "rtt_ms": 121.606,
+          "state": "gray",
+          "terminal": false,
+          "client_verified_ms": 22500.217
+        },
+        {
+          "call_start_ms": 22501.853,
+          "call_end_ms": 22626.892,
+          "rtt_ms": 125.039,
+          "state": "gray",
+          "terminal": false,
+          "client_verified_ms": 22638.21
+        },
+        {
+          "call_start_ms": 22639.905,
+          "call_end_ms": 22761.934,
+          "rtt_ms": 122.029,
+          "state": "gray",
+          "terminal": false,
+          "client_verified_ms": 22773.024
+        },
+        {
+          "call_start_ms": 22774.584,
+          "call_end_ms": 22911.971,
+          "rtt_ms": 137.387,
+          "state": "gray",
+          "terminal": false,
+          "client_verified_ms": 22928.651
+        },
+        {
+          "call_start_ms": 22929.58,
+          "call_end_ms": 23059.388,
+          "rtt_ms": 129.808,
+          "state": "gray",
+          "terminal": false,
+          "client_verified_ms": 23071.976
+        }
+      ],
+      "unknown": true,
+      "false_terminal": false,
+      "recovery_observes": 8,
+      "actual_roundtrips": 9,
+      "first_usable_ms": null,
+      "last_evidence_ms": 1217.586,
+      "verified_first_usable_ms": null,
+      "close_ms": 42.379,
+      "setup_to_cleanup_ms": 2809.679,
+      "clock_epoch": 1
+    },
+    {
+      "trial": 2,
+      "block": 3,
+      "mode": "staged",
+      "arm": "0ms",
+      "status": "ok",
+      "setup_start_ms": 23159.288,
+      "open_ms": 36.385,
+      "initial_observe": {
+        "call_start_ms": 24356.222,
+        "call_end_ms": 24514.569,
+        "rtt_ms": 158.347,
+        "state": "gray",
+        "terminal": false,
+        "client_verified_ms": 24526.063
+      },
+      "warmup_move": {
+        "call_start_ms": 24526.585,
+        "call_end_ms": 24630.053,
+        "rtt_ms": 103.468,
+        "state": "gray",
+        "terminal": false,
+        "client_verified_ms": 24642.094
+      },
+      "step": {
+        "call_start_ms": 24642.831,
+        "call_end_ms": 24751.643,
+        "rtt_ms": 108.812,
+        "state": "gray",
+        "terminal": false,
+        "client_verified_ms": 24762.931
+      },
+      "observes": [
+        {
+          "call_start_ms": 24764.022,
+          "call_end_ms": 24882.945,
+          "rtt_ms": 118.923,
+          "state": "yellow",
+          "terminal": false,
+          "client_verified_ms": 24895.243
+        },
+        {
+          "call_start_ms": 24896.785,
+          "call_end_ms": 25028.494,
+          "rtt_ms": 131.709,
+          "state": "yellow",
+          "terminal": false,
+          "client_verified_ms": 25039.926
+        },
+        {
+          "call_start_ms": 25041.589,
+          "call_end_ms": 25160.67,
+          "rtt_ms": 119.081,
+          "state": "yellow",
+          "terminal": false,
+          "client_verified_ms": 25171.247
+        },
+        {
+          "call_start_ms": 25172.858,
+          "call_end_ms": 25294.025,
+          "rtt_ms": 121.167,
+          "state": "green",
+          "terminal": true,
+          "client_verified_ms": 25304.503
+        }
+      ],
+      "unknown": false,
+      "false_terminal": false,
+      "recovery_observes": 4,
+      "actual_roundtrips": 5,
+      "first_usable_ms": 651.194,
+      "last_evidence_ms": 651.194,
+      "verified_first_usable_ms": 661.672,
+      "close_ms": 44.377,
+      "setup_to_cleanup_ms": 2261.889,
+      "clock_epoch": 1
+    },
+    {
+      "trial": 2,
+      "block": 3,
+      "mode": "delayed",
+      "arm": "0ms",
+      "status": "ok",
+      "setup_start_ms": 25422.354,
+      "open_ms": 34.461,
+      "initial_observe": {
+        "call_start_ms": 26482.685,
+        "call_end_ms": 26680.521,
+        "rtt_ms": 197.836,
+        "state": "gray",
+        "terminal": false,
+        "client_verified_ms": 26696.538
+      },
+      "warmup_move": {
+        "call_start_ms": 26697.204,
+        "call_end_ms": 26798.363,
+        "rtt_ms": 101.159,
+        "state": "gray",
+        "terminal": false,
+        "client_verified_ms": 26808.743
+      },
+      "step": {
+        "call_start_ms": 26809.338,
+        "call_end_ms": 26919.783,
+        "rtt_ms": 110.445,
+        "state": "gray",
+        "terminal": false,
+        "client_verified_ms": 26929.713
+      },
+      "observes": [
+        {
+          "call_start_ms": 26930.205,
+          "call_end_ms": 27051.192,
+          "rtt_ms": 120.987,
+          "state": "gray",
+          "terminal": false,
+          "client_verified_ms": 27062.827
+        },
+        {
+          "call_start_ms": 27063.898,
+          "call_end_ms": 27191.431,
+          "rtt_ms": 127.533,
+          "state": "gray",
+          "terminal": false,
+          "client_verified_ms": 27202.434
+        },
+        {
+          "call_start_ms": 27204.052,
+          "call_end_ms": 27330.182,
+          "rtt_ms": 126.13,
+          "state": "gray",
+          "terminal": false,
+          "client_verified_ms": 27341.61
+        },
+        {
+          "call_start_ms": 27343.29,
+          "call_end_ms": 27461.395,
+          "rtt_ms": 118.105,
+          "state": "green",
+          "terminal": true,
+          "client_verified_ms": 27472.421
+        }
+      ],
+      "unknown": false,
+      "false_terminal": false,
+      "recovery_observes": 4,
+      "actual_roundtrips": 5,
+      "first_usable_ms": 652.057,
+      "last_evidence_ms": 652.057,
+      "verified_first_usable_ms": 663.083,
+      "close_ms": 43.852,
+      "setup_to_cleanup_ms": 2125.922,
+      "clock_epoch": 1
+    },
+    {
+      "trial": 2,
+      "block": 3,
+      "mode": "immediate",
+      "arm": "0ms",
+      "clock_epoch": 2,
+      "status": "ok",
+      "setup_start_ms": 141.846,
+      "open_ms": 32.492,
+      "initial_observe": {
+        "call_start_ms": 1471.386,
+        "call_end_ms": 1714.285,
+        "rtt_ms": 242.899,
+        "state": "gray",
+        "terminal": false,
+        "client_verified_ms": 1737.826
+      },
+      "warmup_move": {
+        "call_start_ms": 1738.513,
+        "call_end_ms": 1855.335,
+        "rtt_ms": 116.822,
+        "state": "gray",
+        "terminal": false,
+        "client_verified_ms": 1866.553
+      },
+      "step": {
+        "call_start_ms": 1868.697,
+        "call_end_ms": 1979.441,
+        "rtt_ms": 110.744,
+        "state": "gray",
+        "terminal": false,
+        "client_verified_ms": 1989.885
+      },
+      "observes": [
+        {
+          "call_start_ms": 1991.728,
+          "call_end_ms": 2096.763,
+          "rtt_ms": 105.035,
+          "state": "green",
+          "terminal": true,
+          "client_verified_ms": 2107.059
+        }
+      ],
+      "unknown": false,
+      "false_terminal": false,
+      "recovery_observes": 1,
+      "actual_roundtrips": 2,
+      "first_usable_ms": 228.066,
+      "last_evidence_ms": 228.066,
+      "verified_first_usable_ms": 238.362,
+      "close_ms": 43.518,
+      "setup_to_cleanup_ms": 2061.23
+    },
+    {
+      "trial": 2,
+      "block": 4,
+      "mode": "unchanged",
+      "arm": "300ms",
+      "clock_epoch": 2,
+      "status": "ok",
+      "setup_start_ms": 2419.577,
+      "open_ms": 8.68,
+      "initial_observe": {
+        "call_start_ms": 3421.24,
+        "call_end_ms": 3807.253,
+        "rtt_ms": 386.013,
+        "state": "gray",
+        "terminal": false,
+        "client_verified_ms": 3822.631
+      },
+      "warmup_move": {
+        "call_start_ms": 3823.707,
+        "call_end_ms": 4290.504,
+        "rtt_ms": 466.797,
+        "state": "gray",
+        "terminal": false,
+        "client_verified_ms": 4307.862
+      },
+      "step": {
+        "call_start_ms": 4309.735,
+        "call_end_ms": 4725.283,
+        "rtt_ms": 415.548,
+        "state": "gray",
+        "terminal": false,
+        "client_verified_ms": 4735.92
+      },
+      "observes": [
+        {
+          "call_start_ms": 4737.903,
+          "call_end_ms": 4857.614,
+          "rtt_ms": 119.711,
+          "state": "gray",
+          "terminal": false,
+          "client_verified_ms": 4867.906
+        },
+        {
+          "call_start_ms": 4871.098,
+          "call_end_ms": 5020.122,
+          "rtt_ms": 149.024,
+          "state": "gray",
+          "terminal": false,
+          "client_verified_ms": 5031.064
+        },
+        {
+          "call_start_ms": 5032.002,
+          "call_end_ms": 5204.486,
+          "rtt_ms": 172.484,
+          "state": "gray",
+          "terminal": false,
+          "client_verified_ms": 5218.967
+        },
+        {
+          "call_start_ms": 5221.817,
+          "call_end_ms": 5346.481,
+          "rtt_ms": 124.664,
+          "state": "gray",
+          "terminal": false,
+          "client_verified_ms": 5357.802
+        },
+        {
+          "call_start_ms": 5358.876,
+          "call_end_ms": 5494.088,
+          "rtt_ms": 135.212,
+          "state": "gray",
+          "terminal": false,
+          "client_verified_ms": 5504.96
+        },
+        {
+          "call_start_ms": 5506.038,
+          "call_end_ms": 5647.513,
+          "rtt_ms": 141.475,
+          "state": "gray",
+          "terminal": false,
+          "client_verified_ms": 5658.203
+        },
+        {
+          "call_start_ms": 5659.239,
+          "call_end_ms": 5787.715,
+          "rtt_ms": 128.476,
+          "state": "gray",
+          "terminal": false,
+          "client_verified_ms": 5798.666
+        }
+      ],
+      "unknown": true,
+      "false_terminal": false,
+      "recovery_observes": 7,
+      "actual_roundtrips": 8,
+      "first_usable_ms": null,
+      "last_evidence_ms": 1477.98,
+      "verified_first_usable_ms": null,
+      "close_ms": 43.9,
+      "setup_to_cleanup_ms": 3503.548
+    },
+    {
+      "trial": 2,
+      "block": 4,
+      "mode": "staged",
+      "arm": "300ms",
+      "clock_epoch": 2,
+      "status": "ok",
+      "setup_start_ms": 5931.163,
+      "open_ms": 7.441,
+      "initial_observe": {
+        "call_start_ms": 7134.778,
+        "call_end_ms": 7285.914,
+        "rtt_ms": 151.136,
+        "state": "gray",
+        "terminal": false,
+        "client_verified_ms": 7313.276
+      },
+      "warmup_move": {
+        "call_start_ms": 7314.593,
+        "call_end_ms": 7758.78,
+        "rtt_ms": 444.187,
+        "state": "gray",
+        "terminal": false,
+        "client_verified_ms": 7771.173
+      },
+      "step": {
+        "call_start_ms": 7772.959,
+        "call_end_ms": 8226.588,
+        "rtt_ms": 453.629,
+        "state": "yellow",
+        "terminal": false,
+        "client_verified_ms": 8238.745
+      },
+      "observes": [
+        {
+          "call_start_ms": 8240.229,
+          "call_end_ms": 8362.122,
+          "rtt_ms": 121.893,
+          "state": "green",
+          "terminal": true,
+          "client_verified_ms": 8373.43
+        }
+      ],
+      "unknown": false,
+      "false_terminal": false,
+      "recovery_observes": 1,
+      "actual_roundtrips": 2,
+      "first_usable_ms": 589.163,
+      "last_evidence_ms": 589.163,
+      "verified_first_usable_ms": 600.471,
+      "close_ms": 42.997,
+      "setup_to_cleanup_ms": 2545.73
+    },
+    {
+      "trial": 2,
+      "block": 4,
+      "mode": "delayed",
+      "arm": "300ms",
+      "clock_epoch": 2,
+      "status": "ok",
+      "setup_start_ms": 8478.589,
+      "open_ms": 21.681,
+      "initial_observe": {
+        "call_start_ms": 9607.468,
+        "call_end_ms": 9804.838,
+        "rtt_ms": 197.37,
+        "state": "gray",
+        "terminal": false,
+        "client_verified_ms": 9817.108
+      },
+      "warmup_move": {
+        "call_start_ms": 9817.639,
+        "call_end_ms": 10247.466,
+        "rtt_ms": 429.827,
+        "state": "gray",
+        "terminal": false,
+        "client_verified_ms": 10258.678
+      },
+      "step": {
+        "call_start_ms": 10259.948,
+        "call_end_ms": 10716.247,
+        "rtt_ms": 456.299,
+        "state": "gray",
+        "terminal": false,
+        "client_verified_ms": 10728.606
+      },
+      "observes": [
+        {
+          "call_start_ms": 10730.225,
+          "call_end_ms": 10852.584,
+          "rtt_ms": 122.359,
+          "state": "green",
+          "terminal": true,
+          "client_verified_ms": 10863.518
+        }
+      ],
+      "unknown": false,
+      "false_terminal": false,
+      "recovery_observes": 1,
+      "actual_roundtrips": 2,
+      "first_usable_ms": 592.636,
+      "last_evidence_ms": 592.636,
+      "verified_first_usable_ms": 603.57,
+      "close_ms": 43.814,
+      "setup_to_cleanup_ms": 2462.6
+    },
+    {
+      "trial": 2,
+      "block": 4,
+      "mode": "immediate",
+      "arm": "300ms",
+      "clock_epoch": 2,
+      "status": "ok",
+      "setup_start_ms": 10949.05,
+      "open_ms": 22.251,
+      "initial_observe": {
+        "call_start_ms": 12093.074,
+        "call_end_ms": 12224.886,
+        "rtt_ms": 131.812,
+        "state": "gray",
+        "terminal": false,
+        "client_verified_ms": 12237.358
+      },
+      "warmup_move": {
+        "call_start_ms": 12237.911,
+        "call_end_ms": 12675.339,
+        "rtt_ms": 437.428,
+        "state": "gray",
+        "terminal": false,
+        "client_verified_ms": 12688.401
+      },
+      "step": {
+        "call_start_ms": 12695.265,
+        "call_end_ms": 13143.784,
+        "rtt_ms": 448.519,
+        "state": "green",
+        "terminal": true,
+        "client_verified_ms": 13156.148
+      },
+      "observes": [],
+      "unknown": false,
+      "false_terminal": false,
+      "recovery_observes": 0,
+      "actual_roundtrips": 1,
+      "first_usable_ms": 448.519,
+      "last_evidence_ms": 448.519,
+      "verified_first_usable_ms": 460.883,
+      "close_ms": 42.479,
+      "setup_to_cleanup_ms": 2304.053
+    }
+  ],
+  "run_status": "complete",
+  "reset_pilot": {
+    "rows": [
+      {
+        "trial": 1,
+        "block": 1,
+        "mode": "immediate",
+        "arm": "300ms",
+        "status": "preparation",
+        "setup_start_ms": 136.754,
+        "open_ms": 41.443,
+        "initial_observe": {
+          "call_start_ms": 1446.149,
+          "call_end_ms": 1660.439,
+          "rtt_ms": 214.29,
+          "state": "gray",
+          "terminal": false,
+          "client_verified_ms": 1685.455
+        },
+        "warmup_reset": {
+          "call_start_ms": 1686.067,
+          "call_end_ms": 2122.928,
+          "rtt_ms": 436.861,
+          "state": "green",
+          "terminal": true,
+          "client_verified_ms": 2133.91
+        },
+        "close_ms": 39.004
+      }
+    ],
+    "note": "Reset unexpectedly led to green: discarded, no formal Start. Possible move/button cursor read race, not diagnosed conclusively. Formal experiment requires verified pointer already over Start."
+  },
+  "pilot_run": {
+    "protocol": "Native macOS primary display, exclusive stdio MCP process per block, fresh isolated full-screen Chrome per trial; no batch or DOM and no screenshot persisted.",
+    "sha256": {
+      "300ms": "9e9cbc3ed16a2aef7c6d3a27754e2ca36299ce77b00c7568e22f8a9857a0deeb",
+      "0ms": "1eb0318fdbf55f42e54d6647efde593c2a8565295aad86a0c9af42ba5940d4be"
+    },
+    "fixture_sha256": "50d604971fd51d036f5a95a75aa76d3917c13011795f7986ad535494b390553b",
+    "production_sha256": "49596a1aec40eff7ccdfe81206b57bc3fcc3d2ad6c2bd79cf091ccf7c3e99496",
+    "client": "perf_counter_ns relative milliseconds since collector initialization; end = decoded JSON-RPC reply including PNG base64, before extracting/classifying pixels. No LLM in timed loop. Open, initial observe, local guard and classification costs separate. Follow-up gap included in first_usable_ms.",
+    "cap": "Follow-up if <1000 ms since step end and <8 follow-ups; one in-flight call may cross deadline. Unknown until green. actual_roundtrips counts only step + follow-ups.",
+    "order": [
+      "300ms",
+      "0ms",
+      "0ms",
+      "300ms"
+    ],
+    "rows": [
+      {
+        "trial": 1,
+        "block": 1,
+        "mode": "immediate",
+        "arm": "300ms",
+        "status": "ok",
+        "setup_start_ms": 149.734,
+        "open_ms": 54.485,
+        "initial_observe": {
+          "call_start_ms": 1396.458,
+          "call_end_ms": 1646.144,
+          "rtt_ms": 249.686,
+          "state": "gray",
+          "terminal": false,
+          "client_verified_ms": 1668.497
+        },
+        "step": {
+          "call_start_ms": 1669.055,
+          "call_end_ms": 2134.119,
+          "rtt_ms": 465.064,
+          "state": "gray",
+          "terminal": false,
+          "client_verified_ms": 2146.232
+        },
+        "observes": [
+          {
+            "call_start_ms": 2151.01,
+            "call_end_ms": 2267.017,
+            "rtt_ms": 116.007,
+            "state": "gray",
+            "terminal": false,
+            "client_verified_ms": 2277.434
+          },
+          {
+            "call_start_ms": 2278.63,
+            "call_end_ms": 2400.623,
+            "rtt_ms": 121.993,
+            "state": "gray",
+            "terminal": false,
+            "client_verified_ms": 2410.981
+          },
+          {
+            "call_start_ms": 2412.118,
+            "call_end_ms": 2530.708,
+            "rtt_ms": 118.59,
+            "state": "gray",
+            "terminal": false,
+            "client_verified_ms": 2541.61
+          },
+          {
+            "call_start_ms": 2543.371,
+            "call_end_ms": 2667.439,
+            "rtt_ms": 124.068,
+            "state": "gray",
+            "terminal": false,
+            "client_verified_ms": 2678.779
+          },
+          {
+            "call_start_ms": 2679.663,
+            "call_end_ms": 2843.424,
+            "rtt_ms": 163.761,
+            "state": "gray",
+            "terminal": false,
+            "client_verified_ms": 2859.273
+          },
+          {
+            "call_start_ms": 2860.403,
+            "call_end_ms": 2991.826,
+            "rtt_ms": 131.423,
+            "state": "gray",
+            "terminal": false,
+            "client_verified_ms": 3004.135
+          },
+          {
+            "call_start_ms": 3005.28,
+            "call_end_ms": 3123.063,
+            "rtt_ms": 117.783,
+            "state": "gray",
+            "terminal": false,
+            "client_verified_ms": 3134.167
+          }
+        ],
+        "unknown": true,
+        "false_terminal": false,
+        "recovery_observes": 7,
+        "actual_roundtrips": 8,
+        "first_usable_ms": null,
+        "last_evidence_ms": 1454.008,
+        "verified_first_usable_ms": null,
+        "close_ms": 38.967,
+        "setup_to_cleanup_ms": 3104.496
+      },
+      {
+        "trial": 1,
+        "block": 1,
+        "mode": "delayed",
+        "arm": "300ms",
+        "status": "start_attempted",
+        "setup_start_ms": 3254.845,
+        "open_ms": 45.461,
+        "initial_observe": {
+          "call_start_ms": 4422.048,
+          "call_end_ms": 4617.275,
+          "rtt_ms": 195.227,
+          "state": "gray",
+          "terminal": false,
+          "client_verified_ms": 4629.504
+        },
+        "step": {
+          "call_start_ms": 4630.023,
+          "call_end_ms": 5080.373,
+          "rtt_ms": 450.35,
+          "state": "gray",
+          "terminal": false,
+          "client_verified_ms": 5092.951
+        },
+        "observes": [],
+        "close_ms": 43.356
+      }
+    ],
+    "run_status": "aborted",
+    "prior_preflight": {
+      "status": "aborted_before_input",
+      "rows": [
+        {
+          "trial": 1,
+          "block": 1,
+          "mode": "immediate",
+          "arm": "300ms",
+          "status": "preparation",
+          "setup_start_ms": 156.803,
+          "open_ms": 152.907,
+          "close_ms": 6.022
+        }
+      ],
+      "reason": "initial fixture color fingerprint outside original tolerance; read-only native color check found uniform display color conversion. Updated tolerance before any Start."
+    },
+    "abort_type": "RuntimeError"
+  },
+  "pilot_note": "Two excluded Start calls before freezing color calibration and adding a uniform Reset warm-up. Immediate remained gray through cap; delayed recovery color fell outside uncalibrated tolerance and that rejected RPC was not timed in this file. Preserved, not silently retried.",
+  "calibration_click": {
+    "mode": "delayed",
+    "arm": "300ms",
+    "call_start_ms": 3746.324,
+    "call_end_ms": 4212.242,
+    "rtt_ms": 465.918,
+    "state": "gray",
+    "subsequent_green_color": [
+      27,
+      149,
+      77
+    ],
+    "supplemental_observe_timing": null,
+    "excluded": true
+  },
+  "palette": {
+    "method": "Independent read-only native MCP observe of offline swatches; identical rendered RGB and fixed per-channel tolerance for all scored arms. Each color sampled on three 5x5 areas. All identities/geometry verified anew. Warm-up move-only MCP step parks the pointer over Start; read-only native pointer check against fresh PNG and primary geometry before click. No Reset.",
+    "start": [
+      30,
+      56,
+      129
+    ],
+    "reset": [
+      92,
+      57,
+      122
+    ],
+    "mode": {
+      "immediate": [
+        84,
+        43,
+        136
+      ],
+      "delayed": [
+        31,
+        116,
+        139
+      ],
+      "staged": [
+        182,
+        73,
+        38
+      ],
+      "unchanged": [
+        139,
+        39,
+        84
+      ]
+    },
+    "state": {
+      "gray": [
+        116,
+        116,
+        116
+      ],
+      "yellow": [
+        253,
+        185,
+        51
+      ],
+      "green": [
+        27,
+        149,
+        78
+      ]
+    },
+    "tolerance": 8
+  },
+  "prestart_interruptions": [
+    {
+      "row": {
+        "trial": 2,
+        "block": 3,
+        "mode": "immediate",
+        "arm": "0ms",
+        "status": "preparation",
+        "setup_start_ms": 27550.315,
+        "open_ms": 54.417,
+        "close_ms": 38.454
+      },
+      "reason": "initial observe could not identify fresh fixture; aborted before move or Start; new client/host and browser for continuation"
+    }
+  ],
+  "build_commit": "2269595d67ce549b4690d39ddac9442c23fce2d5"
+}

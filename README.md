@@ -33,7 +33,7 @@
 
 通用截图链路的改动、跨应用 release 对照与复测方法见[通用截图性能](docs/generic-capture-performance.md)。模型往返与用户任务墙钟要另算，见[客户端分段计时](docs/client-turn-latency.md)；首次发布构建和键盘批次的基线见[第一轮性能验收](docs/computer-use-performance.md)。macOS 上「图已经回来了，还在等什么」的实测见[逐步决策延迟](docs/macos-decision-latency.md)。
 
-在真实 Mac 上复测四种策略（固定起点、记录每次失败、可换任务）见[真机四组验收协议](docs/macos-four-arm-acceptance.md)。
+点击之后，第一张图是否已经能确认结果？见 [macOS 回图等待对照](docs/macos-settle-stability.md)（300 ms 与 0 ms）。复测四种完整工作流策略见[真机四组验收协议](docs/macos-four-arm-acceptance.md)。
 
 ## 架构与模块
 

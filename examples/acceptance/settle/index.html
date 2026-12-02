@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+  <title>Settle fixture</title>
+  <style>
+    * { box-sizing: border-box; }
+    body { margin: 0; color: #1c2936; background: #e8edf1; font: 16px -apple-system, sans-serif; }
+    main { position: absolute; top: 24px; left: 24px; width: 368px; height: 380px; background: white; outline: 2px solid #283747; }
+    header { position: absolute; left: 24px; top: 22px; }
+    h1 { margin: 0 0 2px; font-size: 23px; }
+    #mode { font: 16px Menlo, monospace; }
+    #mode-key { position: absolute; left: 264px; top: 32px; width: 48px; height: 32px; }
+    #board[data-mode="immediate"] #mode-key { background: rgb(96,48,152); }
+    #board[data-mode="delayed"] #mode-key { background: rgb(24,128,152); }
+    #board[data-mode="staged"] #mode-key { background: rgb(192,80,32); }
+    #board[data-mode="unchanged"] #mode-key { background: rgb(152,40,96); }
+    #sample { position: absolute; left: 24px; top: 88px; width: 320px; height: 128px; background: rgb(128,128,128); }
+    #sample[data-state="transition"] { background: rgb(255,192,0); }
+    #sample[data-state="terminal"] { background: rgb(0,160,80); }
+    button { position: absolute; top: 240px; height: 72px; appearance: none; border: 0; padding: 0; color: white; font: 600 24px -apple-system, sans-serif; user-select: none; }
+    button:focus-visible { outline: 3px solid #111; outline-offset: 3px; }
+    #start { left: 24px; width: 192px; background: rgb(32,64,144); }
+    #start:disabled { background: #535b63; }
+    #reset { left: 232px; width: 112px; background: rgb(104,64,136); }
+    footer { position: absolute; left: 24px; top: 328px; width: 320px; font-size: 14px; line-height: 20px; }
+  </style>
+</head>
+<body>
+  <main id="board">
+    <header><h1>Settle fixture</h1><span id="mode"></span></header>
+    <div id="mode-key" aria-hidden="true"></div>
+    <div id="sample" role="img" aria-label="Initial marker"></div>
+    <button id="start" type="button" disabled>Start</button>
+    <button id="reset" type="button">Reset</button>
+    <footer>Green marks this fixture only.<br>No visible change means unknown.</footer>
+  </main>
+  <script>
+    'use strict';
+    const byId = id => document.getElementById(id);
+    const board = byId('board'), sample = byId('sample'), start = byId('start'), reset = byId('reset');
+    const modes = ['immediate', 'delayed', 'staged', 'unchanged'];
+    let started = false, timer;
+
+    function mark(state) {
+      sample.dataset.state = state;
+      sample.setAttribute('aria-label', state + ' marker');
+    }
+    function resetTrial() {
+      clearTimeout(timer);
+      started = false;
+      mark('initial');
+      const mode = location.hash.slice(1);
+      board.dataset.mode = modes.includes(mode) ? mode : '';
+      byId('mode').textContent = board.dataset.mode || 'Select a scenario hash';
+      start.disabled = !board.dataset.mode;
+    }
+    function startTrial() {
+      if (started || start.disabled) return;
+      started = true;
+      switch (board.dataset.mode) {
+        case 'immediate': mark('terminal'); break;
+        case 'staged':
+          mark('transition');
+          timer = setTimeout(() => mark('terminal'), 450);
+          break;
+        case 'delayed': timer = setTimeout(() => mark('terminal'), 450); break;
+        // unchanged deliberately produces no visual or accessibility-tree mutation.
+      }
+    }
+    // Do not steal focus on pointer activation. Native keyboard activation remains available.
+    for (const button of [start, reset]) button.addEventListener('mousedown', event => event.preventDefault());
+    start.addEventListener('click', startTrial);
+    reset.addEventListener('click', resetTrial);
+    window.addEventListener('hashchange', resetTrial);
+    resetTrial();
+  </script>
+</body>
+</html>

@@ -1,0 +1,2555 @@
+{
+  "schema": 1,
+  "arm": "candidate",
+  "sha256": "cb5aba0d71a0f9ec4ebda3090c862ce01293554a438f41f84dd45dafe2865065",
+  "fixture_sha256": "fb2cadd33067637c504f01385ec4f4986def7453a8e3f50017488ddc85f5b17a",
+  "transport": "native macOS stdio release",
+  "pairs_planned": 8,
+  "run_status": "complete",
+  "rows": [
+    {
+      "trial": 1,
+      "source": "A",
+      "target": "B",
+      "status": "landed",
+      "setup_start_ms": 4909.253,
+      "observe": {
+        "start_ms": 4913.133,
+        "end_ms": 5152.697,
+        "verified_ms": 5187.329,
+        "sequence": 0,
+        "image_size": [
+          1365,
+          768
+        ]
+      },
+      "initial": {
+        "counts": {
+          "A": [
+            0,
+            0,
+            0
+          ],
+          "B": [
+            0,
+            0,
+            0
+          ]
+        },
+        "hover": "B"
+      },
+      "move": {
+        "image_xy": [
+          81,
+          153
+        ],
+        "system_xy": [
+          113.93406593406593,
+          215.15625
+        ],
+        "basis_sequence": 0,
+        "start_ms": 5195.913,
+        "end_ms": 5679.66,
+        "input_outcome": "dispatched",
+        "cleanup_outcome": "not_needed",
+        "observation_outcome": "available",
+        "verified_ms": 5701.402,
+        "sequence": 1,
+        "image_size": [
+          1365,
+          768
+        ]
+      },
+      "before": {
+        "counts": {
+          "A": [
+            0,
+            0,
+            0
+          ],
+          "B": [
+            0,
+            0,
+            0
+          ]
+        },
+        "hover": "A"
+      },
+      "source_image_xy": [
+        81,
+        153
+      ],
+      "target_image_xy": [
+        354,
+        154
+      ],
+      "pointer_before_click": {
+        "system_xy": [
+          114.0,
+          215.0
+        ],
+        "image_xy": [
+          81.05,
+          152.89
+        ]
+      },
+      "display_bounds": [
+        0.0,
+        0.0,
+        1920.0,
+        1080.0
+      ],
+      "click": {
+        "image_xy": [
+          354,
+          154
+        ],
+        "system_xy": [
+          497.9340659340659,
+          216.5625
+        ],
+        "basis_sequence": 1,
+        "start_ms": 5704.238,
+        "end_ms": 6146.748,
+        "input_outcome": "dispatched",
+        "cleanup_outcome": "not_needed",
+        "observation_outcome": "available",
+        "verified_ms": 6169.949,
+        "sequence": 2,
+        "image_size": [
+          1365,
+          768
+        ]
+      },
+      "after": {
+        "counts": {
+          "A": [
+            0,
+            0,
+            0
+          ],
+          "B": [
+            1,
+            1,
+            1
+          ]
+        },
+        "hover": "B"
+      },
+      "pointer_after_click": {
+        "system_xy": [
+          498.0,
+          217.0
+        ],
+        "image_xy": [
+          354.05,
+          154.31
+        ]
+      },
+      "done_ms": 6170.109
+    },
+    {
+      "trial": 2,
+      "source": "B",
+      "target": "A",
+      "status": "landed",
+      "setup_start_ms": 6170.591,
+      "observe": {
+        "start_ms": 6171.951,
+        "end_ms": 6350.164,
+        "verified_ms": 6389.579,
+        "sequence": 2,
+        "image_size": [
+          1365,
+          768
+        ]
+      },
+      "initial": {
+        "counts": {
+          "A": [
+            0,
+            0,
+            0
+          ],
+          "B": [
+            1,
+            1,
+            1
+          ]
+        },
+        "hover": "B"
+      },
+      "move": {
+        "image_xy": [
+          354,
+          154
+        ],
+        "system_xy": [
+          497.9340659340659,
+          216.5625
+        ],
+        "basis_sequence": 2,
+        "start_ms": 6393.832,
+        "end_ms": 6840.694,
+        "input_outcome": "dispatched",
+        "cleanup_outcome": "not_needed",
+        "observation_outcome": "available",
+        "verified_ms": 6861.48,
+        "sequence": 3,
+        "image_size": [
+          1365,
+          768
+        ]
+      },
+      "before": {
+        "counts": {
+          "A": [
+            0,
+            0,
+            0
+          ],
+          "B": [
+            1,
+            1,
+            1
+          ]
+        },
+        "hover": "B"
+      },
+      "source_image_xy": [
+        354,
+        154
+      ],
+      "target_image_xy": [
+        81,
+        153
+      ],
+      "pointer_before_click": {
+        "system_xy": [
+          498.0,
+          217.0
+        ],
+        "image_xy": [
+          354.05,
+          154.31
+        ]
+      },
+      "display_bounds": [
+        0.0,
+        0.0,
+        1920.0,
+        1080.0
+      ],
+      "click": {
+        "image_xy": [
+          81,
+          153
+        ],
+        "system_xy": [
+          113.93406593406593,
+          215.15625
+        ],
+        "basis_sequence": 3,
+        "start_ms": 6865.345,
+        "end_ms": 7280.273,
+        "input_outcome": "dispatched",
+        "cleanup_outcome": "not_needed",
+        "observation_outcome": "available",
+        "verified_ms": 7305.952,
+        "sequence": 4,
+        "image_size": [
+          1365,
+          768
+        ]
+      },
+      "after": {
+        "counts": {
+          "A": [
+            1,
+            1,
+            1
+          ],
+          "B": [
+            1,
+            1,
+            1
+          ]
+        },
+        "hover": "A"
+      },
+      "pointer_after_click": {
+        "system_xy": [
+          114.0,
+          215.0
+        ],
+        "image_xy": [
+          81.05,
+          152.89
+        ]
+      },
+      "done_ms": 7306.004
+    },
+    {
+      "trial": 3,
+      "source": "A",
+      "target": "B",
+      "status": "landed",
+      "setup_start_ms": 7306.539,
+      "observe": {
+        "start_ms": 7307.307,
+        "end_ms": 7418.59,
+        "verified_ms": 7445.897,
+        "sequence": 4,
+        "image_size": [
+          1365,
+          768
+        ]
+      },
+      "initial": {
+        "counts": {
+          "A": [
+            1,
+            1,
+            1
+          ],
+          "B": [
+            1,
+            1,
+            1
+          ]
+        },
+        "hover": "A"
+      },
+      "move": {
+        "image_xy": [
+          81,
+          153
+        ],
+        "system_xy": [
+          113.93406593406593,
+          215.15625
+        ],
+        "basis_sequence": 4,
+        "start_ms": 7448.407,
+        "end_ms": 7854.52,
+        "input_outcome": "dispatched",
+        "cleanup_outcome": "not_needed",
+        "observation_outcome": "available",
+        "verified_ms": 7879.766,
+        "sequence": 5,
+        "image_size": [
+          1365,
+          768
+        ]
+      },
+      "before": {
+        "counts": {
+          "A": [
+            1,
+            1,
+            1
+          ],
+          "B": [
+            1,
+            1,
+            1
+          ]
+        },
+        "hover": "A"
+      },
+      "source_image_xy": [
+        81,
+        153
+      ],
+      "target_image_xy": [
+        354,
+        154
+      ],
+      "pointer_before_click": {
+        "system_xy": [
+          114.0,
+          215.0
+        ],
+        "image_xy": [
+          81.05,
+          152.89
+        ]
+      },
+      "display_bounds": [
+        0.0,
+        0.0,
+        1920.0,
+        1080.0
+      ],
+      "click": {
+        "image_xy": [
+          354,
+          154
+        ],
+        "system_xy": [
+          497.9340659340659,
+          216.5625
+        ],
+        "basis_sequence": 5,
+        "start_ms": 7883.278,
+        "end_ms": 8307.927,
+        "input_outcome": "dispatched",
+        "cleanup_outcome": "not_needed",
+        "observation_outcome": "available",
+        "verified_ms": 8329.952,
+        "sequence": 6,
+        "image_size": [
+          1365,
+          768
+        ]
+      },
+      "after": {
+        "counts": {
+          "A": [
+            1,
+            1,
+            1
+          ],
+          "B": [
+            2,
+            2,
+            2
+          ]
+        },
+        "hover": "B"
+      },
+      "pointer_after_click": {
+        "system_xy": [
+          498.0,
+          217.0
+        ],
+        "image_xy": [
+          354.05,
+          154.31
+        ]
+      },
+      "done_ms": 8330.044
+    },
+    {
+      "trial": 4,
+      "source": "B",
+      "target": "A",
+      "status": "landed",
+      "setup_start_ms": 8331.175,
+      "observe": {
+        "start_ms": 8332.991,
+        "end_ms": 8459.394,
+        "verified_ms": 8484.77,
+        "sequence": 6,
+        "image_size": [
+          1365,
+          768
+        ]
+      },
+      "initial": {
+        "counts": {
+          "A": [
+            1,
+            1,
+            1
+          ],
+          "B": [
+            2,
+            2,
+            2
+          ]
+        },
+        "hover": "B"
+      },
+      "move": {
+        "image_xy": [
+          354,
+          154
+        ],
+        "system_xy": [
+          497.9340659340659,
+          216.5625
+        ],
+        "basis_sequence": 6,
+        "start_ms": 8487.471,
+        "end_ms": 8961.246,
+        "input_outcome": "dispatched",
+        "cleanup_outcome": "not_needed",
+        "observation_outcome": "available",
+        "verified_ms": 8987.047,
+        "sequence": 7,
+        "image_size": [
+          1365,
+          768
+        ]
+      },
+      "before": {
+        "counts": {
+          "A": [
+            1,
+            1,
+            1
+          ],
+          "B": [
+            2,
+            2,
+            2
+          ]
+        },
+        "hover": "B"
+      },
+      "source_image_xy": [
+        354,
+        154
+      ],
+      "target_image_xy": [
+        81,
+        153
+      ],
+      "pointer_before_click": {
+        "system_xy": [
+          498.0,
+          217.0
+        ],
+        "image_xy": [
+          354.05,
+          154.31
+        ]
+      },
+      "display_bounds": [
+        0.0,
+        0.0,
+        1920.0,
+        1080.0
+      ],
+      "click": {
+        "image_xy": [
+          81,
+          153
+        ],
+        "system_xy": [
+          113.93406593406593,
+          215.15625
+        ],
+        "basis_sequence": 7,
+        "start_ms": 8989.817,
+        "end_ms": 9507.97,
+        "input_outcome": "dispatched",
+        "cleanup_outcome": "not_needed",
+        "observation_outcome": "available",
+        "verified_ms": 9533.855,
+        "sequence": 8,
+        "image_size": [
+          1365,
+          768
+        ]
+      },
+      "after": {
+        "counts": {
+          "A": [
+            2,
+            2,
+            2
+          ],
+          "B": [
+            2,
+            2,
+            2
+          ]
+        },
+        "hover": "A"
+      },
+      "pointer_after_click": {
+        "system_xy": [
+          114.0,
+          215.0
+        ],
+        "image_xy": [
+          81.05,
+          152.89
+        ]
+      },
+      "done_ms": 9533.943
+    },
+    {
+      "trial": 5,
+      "source": "A",
+      "target": "B",
+      "status": "landed",
+      "setup_start_ms": 9535.287,
+      "observe": {
+        "start_ms": 9537.31,
+        "end_ms": 9661.219,
+        "verified_ms": 9687.052,
+        "sequence": 8,
+        "image_size": [
+          1365,
+          768
+        ]
+      },
+      "initial": {
+        "counts": {
+          "A": [
+            2,
+            2,
+            2
+          ],
+          "B": [
+            2,
+            2,
+            2
+          ]
+        },
+        "hover": "A"
+      },
+      "move": {
+        "image_xy": [
+          81,
+          153
+        ],
+        "system_xy": [
+          113.93406593406593,
+          215.15625
+        ],
+        "basis_sequence": 8,
+        "start_ms": 9689.695,
+        "end_ms": 10113.041,
+        "input_outcome": "dispatched",
+        "cleanup_outcome": "not_needed",
+        "observation_outcome": "available",
+        "verified_ms": 10140.703,
+        "sequence": 9,
+        "image_size": [
+          1365,
+          768
+        ]
+      },
+      "before": {
+        "counts": {
+          "A": [
+            2,
+            2,
+            2
+          ],
+          "B": [
+            2,
+            2,
+            2
+          ]
+        },
+        "hover": "A"
+      },
+      "source_image_xy": [
+        81,
+        153
+      ],
+      "target_image_xy": [
+        354,
+        154
+      ],
+      "pointer_before_click": {
+        "system_xy": [
+          114.0,
+          215.0
+        ],
+        "image_xy": [
+          81.05,
+          152.89
+        ]
+      },
+      "display_bounds": [
+        0.0,
+        0.0,
+        1920.0,
+        1080.0
+      ],
+      "click": {
+        "image_xy": [
+          354,
+          154
+        ],
+        "system_xy": [
+          497.9340659340659,
+          216.5625
+        ],
+        "basis_sequence": 9,
+        "start_ms": 10143.471,
+        "end_ms": 10563.477,
+        "input_outcome": "dispatched",
+        "cleanup_outcome": "not_needed",
+        "observation_outcome": "available",
+        "verified_ms": 10592.937,
+        "sequence": 10,
+        "image_size": [
+          1365,
+          768
+        ]
+      },
+      "after": {
+        "counts": {
+          "A": [
+            2,
+            2,
+            2
+          ],
+          "B": [
+            3,
+            3,
+            3
+          ]
+        },
+        "hover": "B"
+      },
+      "pointer_after_click": {
+        "system_xy": [
+          498.0,
+          217.0
+        ],
+        "image_xy": [
+          354.05,
+          154.31
+        ]
+      },
+      "done_ms": 10593.042
+    },
+    {
+      "trial": 6,
+      "source": "B",
+      "target": "A",
+      "status": "landed",
+      "setup_start_ms": 10594.802,
+      "observe": {
+        "start_ms": 10597.381,
+        "end_ms": 10870.232,
+        "verified_ms": 10898.275,
+        "sequence": 10,
+        "image_size": [
+          1365,
+          768
+        ]
+      },
+      "initial": {
+        "counts": {
+          "A": [
+            2,
+            2,
+            2
+          ],
+          "B": [
+            3,
+            3,
+            3
+          ]
+        },
+        "hover": "B"
+      },
+      "move": {
+        "image_xy": [
+          354,
+          154
+        ],
+        "system_xy": [
+          497.9340659340659,
+          216.5625
+        ],
+        "basis_sequence": 10,
+        "start_ms": 10902.165,
+        "end_ms": 11337.541,
+        "input_outcome": "dispatched",
+        "cleanup_outcome": "not_needed",
+        "observation_outcome": "available",
+        "verified_ms": 11366.336,
+        "sequence": 11,
+        "image_size": [
+          1365,
+          768
+        ]
+      },
+      "before": {
+        "counts": {
+          "A": [
+            2,
+            2,
+            2
+          ],
+          "B": [
+            3,
+            3,
+            3
+          ]
+        },
+        "hover": "B"
+      },
+      "source_image_xy": [
+        354,
+        154
+      ],
+      "target_image_xy": [
+        81,
+        153
+      ],
+      "pointer_before_click": {
+        "system_xy": [
+          498.0,
+          217.0
+        ],
+        "image_xy": [
+          354.05,
+          154.31
+        ]
+      },
+      "display_bounds": [
+        0.0,
+        0.0,
+        1920.0,
+        1080.0
+      ],
+      "click": {
+        "image_xy": [
+          81,
+          153
+        ],
+        "system_xy": [
+          113.93406593406593,
+          215.15625
+        ],
+        "basis_sequence": 11,
+        "start_ms": 11369.275,
+        "end_ms": 11784.664,
+        "input_outcome": "dispatched",
+        "cleanup_outcome": "not_needed",
+        "observation_outcome": "available",
+        "verified_ms": 11810.327,
+        "sequence": 12,
+        "image_size": [
+          1365,
+          768
+        ]
+      },
+      "after": {
+        "counts": {
+          "A": [
+            3,
+            3,
+            3
+          ],
+          "B": [
+            3,
+            3,
+            3
+          ]
+        },
+        "hover": "A"
+      },
+      "pointer_after_click": {
+        "system_xy": [
+          114.0,
+          215.0
+        ],
+        "image_xy": [
+          81.05,
+          152.89
+        ]
+      },
+      "done_ms": 11810.432
+    },
+    {
+      "trial": 7,
+      "source": "A",
+      "target": "B",
+      "status": "landed",
+      "setup_start_ms": 11812.187,
+      "observe": {
+        "start_ms": 11819.219,
+        "end_ms": 11932.001,
+        "verified_ms": 11957.532,
+        "sequence": 12,
+        "image_size": [
+          1365,
+          768
+        ]
+      },
+      "initial": {
+        "counts": {
+          "A": [
+            3,
+            3,
+            3
+          ],
+          "B": [
+            3,
+            3,
+            3
+          ]
+        },
+        "hover": "A"
+      },
+      "move": {
+        "image_xy": [
+          81,
+          153
+        ],
+        "system_xy": [
+          113.93406593406593,
+          215.15625
+        ],
+        "basis_sequence": 12,
+        "start_ms": 11960.145,
+        "end_ms": 12362.278,
+        "input_outcome": "dispatched",
+        "cleanup_outcome": "not_needed",
+        "observation_outcome": "available",
+        "verified_ms": 12391.712,
+        "sequence": 13,
+        "image_size": [
+          1365,
+          768
+        ]
+      },
+      "before": {
+        "counts": {
+          "A": [
+            3,
+            3,
+            3
+          ],
+          "B": [
+            3,
+            3,
+            3
+          ]
+        },
+        "hover": "A"
+      },
+      "source_image_xy": [
+        81,
+        153
+      ],
+      "target_image_xy": [
+        354,
+        154
+      ],
+      "pointer_before_click": {
+        "system_xy": [
+          114.0,
+          215.0
+        ],
+        "image_xy": [
+          81.05,
+          152.89
+        ]
+      },
+      "display_bounds": [
+        0.0,
+        0.0,
+        1920.0,
+        1080.0
+      ],
+      "click": {
+        "image_xy": [
+          354,
+          154
+        ],
+        "system_xy": [
+          497.9340659340659,
+          216.5625
+        ],
+        "basis_sequence": 13,
+        "start_ms": 12394.868,
+        "end_ms": 12924.574,
+        "input_outcome": "dispatched",
+        "cleanup_outcome": "not_needed",
+        "observation_outcome": "available",
+        "verified_ms": 12959.352,
+        "sequence": 14,
+        "image_size": [
+          1365,
+          768
+        ]
+      },
+      "after": {
+        "counts": {
+          "A": [
+            3,
+            3,
+            3
+          ],
+          "B": [
+            4,
+            4,
+            4
+          ]
+        },
+        "hover": "B"
+      },
+      "pointer_after_click": {
+        "system_xy": [
+          498.0,
+          217.0
+        ],
+        "image_xy": [
+          354.05,
+          154.31
+        ]
+      },
+      "done_ms": 12959.475
+    },
+    {
+      "trial": 8,
+      "source": "B",
+      "target": "A",
+      "status": "landed",
+      "setup_start_ms": 12961.696,
+      "observe": {
+        "start_ms": 12966.008,
+        "end_ms": 13061.197,
+        "verified_ms": 13087.542,
+        "sequence": 14,
+        "image_size": [
+          1365,
+          768
+        ]
+      },
+      "initial": {
+        "counts": {
+          "A": [
+            3,
+            3,
+            3
+          ],
+          "B": [
+            4,
+            4,
+            4
+          ]
+        },
+        "hover": "B"
+      },
+      "move": {
+        "image_xy": [
+          354,
+          154
+        ],
+        "system_xy": [
+          497.9340659340659,
+          216.5625
+        ],
+        "basis_sequence": 14,
+        "start_ms": 13091.44,
+        "end_ms": 13506.025,
+        "input_outcome": "dispatched",
+        "cleanup_outcome": "not_needed",
+        "observation_outcome": "available",
+        "verified_ms": 13533.303,
+        "sequence": 15,
+        "image_size": [
+          1365,
+          768
+        ]
+      },
+      "before": {
+        "counts": {
+          "A": [
+            3,
+            3,
+            3
+          ],
+          "B": [
+            4,
+            4,
+            4
+          ]
+        },
+        "hover": "B"
+      },
+      "source_image_xy": [
+        354,
+        154
+      ],
+      "target_image_xy": [
+        81,
+        153
+      ],
+      "pointer_before_click": {
+        "system_xy": [
+          498.0,
+          217.0
+        ],
+        "image_xy": [
+          354.05,
+          154.31
+        ]
+      },
+      "display_bounds": [
+        0.0,
+        0.0,
+        1920.0,
+        1080.0
+      ],
+      "click": {
+        "image_xy": [
+          81,
+          153
+        ],
+        "system_xy": [
+          113.93406593406593,
+          215.15625
+        ],
+        "basis_sequence": 15,
+        "start_ms": 13535.905,
+        "end_ms": 13962.656,
+        "input_outcome": "dispatched",
+        "cleanup_outcome": "not_needed",
+        "observation_outcome": "available",
+        "verified_ms": 13988.187,
+        "sequence": 16,
+        "image_size": [
+          1365,
+          768
+        ]
+      },
+      "after": {
+        "counts": {
+          "A": [
+            4,
+            4,
+            4
+          ],
+          "B": [
+            4,
+            4,
+            4
+          ]
+        },
+        "hover": "A"
+      },
+      "pointer_after_click": {
+        "system_xy": [
+          114.0,
+          215.0
+        ],
+        "image_xy": [
+          81.05,
+          152.89
+        ]
+      },
+      "done_ms": 13988.293
+    },
+    {
+      "trial": 9,
+      "source": "A",
+      "target": "B",
+      "status": "landed",
+      "setup_start_ms": 13990.253,
+      "observe": {
+        "start_ms": 13992.548,
+        "end_ms": 14128.3,
+        "verified_ms": 14158.313,
+        "sequence": 16,
+        "image_size": [
+          1365,
+          768
+        ]
+      },
+      "initial": {
+        "counts": {
+          "A": [
+            4,
+            4,
+            4
+          ],
+          "B": [
+            4,
+            4,
+            4
+          ]
+        },
+        "hover": "A"
+      },
+      "move": {
+        "image_xy": [
+          81,
+          153
+        ],
+        "system_xy": [
+          113.93406593406593,
+          215.15625
+        ],
+        "basis_sequence": 16,
+        "start_ms": 14161.453,
+        "end_ms": 14579.992,
+        "input_outcome": "dispatched",
+        "cleanup_outcome": "not_needed",
+        "observation_outcome": "available",
+        "verified_ms": 14606.782,
+        "sequence": 17,
+        "image_size": [
+          1365,
+          768
+        ]
+      },
+      "before": {
+        "counts": {
+          "A": [
+            4,
+            4,
+            4
+          ],
+          "B": [
+            4,
+            4,
+            4
+          ]
+        },
+        "hover": "A"
+      },
+      "source_image_xy": [
+        81,
+        153
+      ],
+      "target_image_xy": [
+        354,
+        154
+      ],
+      "pointer_before_click": {
+        "system_xy": [
+          114.0,
+          215.0
+        ],
+        "image_xy": [
+          81.05,
+          152.89
+        ]
+      },
+      "display_bounds": [
+        0.0,
+        0.0,
+        1920.0,
+        1080.0
+      ],
+      "click": {
+        "image_xy": [
+          354,
+          154
+        ],
+        "system_xy": [
+          497.9340659340659,
+          216.5625
+        ],
+        "basis_sequence": 17,
+        "start_ms": 14609.508,
+        "end_ms": 15018.827,
+        "input_outcome": "dispatched",
+        "cleanup_outcome": "not_needed",
+        "observation_outcome": "available",
+        "verified_ms": 15048.835,
+        "sequence": 18,
+        "image_size": [
+          1365,
+          768
+        ]
+      },
+      "after": {
+        "counts": {
+          "A": [
+            4,
+            4,
+            4
+          ],
+          "B": [
+            5,
+            5,
+            5
+          ]
+        },
+        "hover": "B"
+      },
+      "pointer_after_click": {
+        "system_xy": [
+          498.0,
+          217.0
+        ],
+        "image_xy": [
+          354.05,
+          154.31
+        ]
+      },
+      "done_ms": 15048.923
+    },
+    {
+      "trial": 10,
+      "source": "B",
+      "target": "A",
+      "status": "landed",
+      "setup_start_ms": 15057.116,
+      "observe": {
+        "start_ms": 15058.916,
+        "end_ms": 15156.682,
+        "verified_ms": 15182.802,
+        "sequence": 18,
+        "image_size": [
+          1365,
+          768
+        ]
+      },
+      "initial": {
+        "counts": {
+          "A": [
+            4,
+            4,
+            4
+          ],
+          "B": [
+            5,
+            5,
+            5
+          ]
+        },
+        "hover": "B"
+      },
+      "move": {
+        "image_xy": [
+          354,
+          154
+        ],
+        "system_xy": [
+          497.9340659340659,
+          216.5625
+        ],
+        "basis_sequence": 18,
+        "start_ms": 15185.279,
+        "end_ms": 15648.136,
+        "input_outcome": "dispatched",
+        "cleanup_outcome": "not_needed",
+        "observation_outcome": "available",
+        "verified_ms": 15693.215,
+        "sequence": 19,
+        "image_size": [
+          1365,
+          768
+        ]
+      },
+      "before": {
+        "counts": {
+          "A": [
+            4,
+            4,
+            4
+          ],
+          "B": [
+            5,
+            5,
+            5
+          ]
+        },
+        "hover": "B"
+      },
+      "source_image_xy": [
+        354,
+        154
+      ],
+      "target_image_xy": [
+        81,
+        153
+      ],
+      "pointer_before_click": {
+        "system_xy": [
+          498.0,
+          217.0
+        ],
+        "image_xy": [
+          354.05,
+          154.31
+        ]
+      },
+      "display_bounds": [
+        0.0,
+        0.0,
+        1920.0,
+        1080.0
+      ],
+      "click": {
+        "image_xy": [
+          81,
+          153
+        ],
+        "system_xy": [
+          113.93406593406593,
+          215.15625
+        ],
+        "basis_sequence": 19,
+        "start_ms": 15715.983,
+        "end_ms": 16184.329,
+        "input_outcome": "dispatched",
+        "cleanup_outcome": "not_needed",
+        "observation_outcome": "available",
+        "verified_ms": 16206.751,
+        "sequence": 20,
+        "image_size": [
+          1365,
+          768
+        ]
+      },
+      "after": {
+        "counts": {
+          "A": [
+            5,
+            5,
+            5
+          ],
+          "B": [
+            5,
+            5,
+            5
+          ]
+        },
+        "hover": "A"
+      },
+      "pointer_after_click": {
+        "system_xy": [
+          114.0,
+          215.0
+        ],
+        "image_xy": [
+          81.05,
+          152.89
+        ]
+      },
+      "done_ms": 16206.843
+    },
+    {
+      "trial": 11,
+      "source": "A",
+      "target": "B",
+      "status": "landed",
+      "setup_start_ms": 16209.291,
+      "observe": {
+        "start_ms": 16216.051,
+        "end_ms": 16321.118,
+        "verified_ms": 16341.77,
+        "sequence": 20,
+        "image_size": [
+          1365,
+          768
+        ]
+      },
+      "initial": {
+        "counts": {
+          "A": [
+            5,
+            5,
+            5
+          ],
+          "B": [
+            5,
+            5,
+            5
+          ]
+        },
+        "hover": "A"
+      },
+      "move": {
+        "image_xy": [
+          81,
+          153
+        ],
+        "system_xy": [
+          113.93406593406593,
+          215.15625
+        ],
+        "basis_sequence": 20,
+        "start_ms": 16344.291,
+        "end_ms": 16774.978,
+        "input_outcome": "dispatched",
+        "cleanup_outcome": "not_needed",
+        "observation_outcome": "available",
+        "verified_ms": 16796.316,
+        "sequence": 21,
+        "image_size": [
+          1365,
+          768
+        ]
+      },
+      "before": {
+        "counts": {
+          "A": [
+            5,
+            5,
+            5
+          ],
+          "B": [
+            5,
+            5,
+            5
+          ]
+        },
+        "hover": "A"
+      },
+      "source_image_xy": [
+        81,
+        153
+      ],
+      "target_image_xy": [
+        354,
+        154
+      ],
+      "pointer_before_click": {
+        "system_xy": [
+          114.0,
+          215.0
+        ],
+        "image_xy": [
+          81.05,
+          152.89
+        ]
+      },
+      "display_bounds": [
+        0.0,
+        0.0,
+        1920.0,
+        1080.0
+      ],
+      "click": {
+        "image_xy": [
+          354,
+          154
+        ],
+        "system_xy": [
+          497.9340659340659,
+          216.5625
+        ],
+        "basis_sequence": 21,
+        "start_ms": 16799.025,
+        "end_ms": 17230.444,
+        "input_outcome": "dispatched",
+        "cleanup_outcome": "not_needed",
+        "observation_outcome": "available",
+        "verified_ms": 17256.408,
+        "sequence": 22,
+        "image_size": [
+          1365,
+          768
+        ]
+      },
+      "after": {
+        "counts": {
+          "A": [
+            5,
+            5,
+            5
+          ],
+          "B": [
+            6,
+            6,
+            6
+          ]
+        },
+        "hover": "B"
+      },
+      "pointer_after_click": {
+        "system_xy": [
+          498.0,
+          217.0
+        ],
+        "image_xy": [
+          354.05,
+          154.31
+        ]
+      },
+      "done_ms": 17256.505
+    },
+    {
+      "trial": 12,
+      "source": "B",
+      "target": "A",
+      "status": "landed",
+      "setup_start_ms": 17258.927,
+      "observe": {
+        "start_ms": 17265.918,
+        "end_ms": 17388.487,
+        "verified_ms": 17422.28,
+        "sequence": 22,
+        "image_size": [
+          1365,
+          768
+        ]
+      },
+      "initial": {
+        "counts": {
+          "A": [
+            5,
+            5,
+            5
+          ],
+          "B": [
+            6,
+            6,
+            6
+          ]
+        },
+        "hover": "B"
+      },
+      "move": {
+        "image_xy": [
+          354,
+          154
+        ],
+        "system_xy": [
+          497.9340659340659,
+          216.5625
+        ],
+        "basis_sequence": 22,
+        "start_ms": 17427.85,
+        "end_ms": 17829.595,
+        "input_outcome": "dispatched",
+        "cleanup_outcome": "not_needed",
+        "observation_outcome": "available",
+        "verified_ms": 17855.321,
+        "sequence": 23,
+        "image_size": [
+          1365,
+          768
+        ]
+      },
+      "before": {
+        "counts": {
+          "A": [
+            5,
+            5,
+            5
+          ],
+          "B": [
+            6,
+            6,
+            6
+          ]
+        },
+        "hover": "B"
+      },
+      "source_image_xy": [
+        354,
+        154
+      ],
+      "target_image_xy": [
+        81,
+        153
+      ],
+      "pointer_before_click": {
+        "system_xy": [
+          498.0,
+          217.0
+        ],
+        "image_xy": [
+          354.05,
+          154.31
+        ]
+      },
+      "display_bounds": [
+        0.0,
+        0.0,
+        1920.0,
+        1080.0
+      ],
+      "click": {
+        "image_xy": [
+          81,
+          153
+        ],
+        "system_xy": [
+          113.93406593406593,
+          215.15625
+        ],
+        "basis_sequence": 23,
+        "start_ms": 17858.238,
+        "end_ms": 18280.127,
+        "input_outcome": "dispatched",
+        "cleanup_outcome": "not_needed",
+        "observation_outcome": "available",
+        "verified_ms": 18306.533,
+        "sequence": 24,
+        "image_size": [
+          1365,
+          768
+        ]
+      },
+      "after": {
+        "counts": {
+          "A": [
+            6,
+            6,
+            6
+          ],
+          "B": [
+            6,
+            6,
+            6
+          ]
+        },
+        "hover": "A"
+      },
+      "pointer_after_click": {
+        "system_xy": [
+          114.0,
+          215.0
+        ],
+        "image_xy": [
+          81.05,
+          152.89
+        ]
+      },
+      "done_ms": 18306.621
+    },
+    {
+      "trial": 13,
+      "source": "A",
+      "target": "B",
+      "status": "landed",
+      "setup_start_ms": 18309.204,
+      "observe": {
+        "start_ms": 18318.328,
+        "end_ms": 18418.717,
+        "verified_ms": 18444.787,
+        "sequence": 24,
+        "image_size": [
+          1365,
+          768
+        ]
+      },
+      "initial": {
+        "counts": {
+          "A": [
+            6,
+            6,
+            6
+          ],
+          "B": [
+            6,
+            6,
+            6
+          ]
+        },
+        "hover": "A"
+      },
+      "move": {
+        "image_xy": [
+          81,
+          153
+        ],
+        "system_xy": [
+          113.93406593406593,
+          215.15625
+        ],
+        "basis_sequence": 24,
+        "start_ms": 18447.449,
+        "end_ms": 18862.602,
+        "input_outcome": "dispatched",
+        "cleanup_outcome": "not_needed",
+        "observation_outcome": "available",
+        "verified_ms": 18888.507,
+        "sequence": 25,
+        "image_size": [
+          1365,
+          768
+        ]
+      },
+      "before": {
+        "counts": {
+          "A": [
+            6,
+            6,
+            6
+          ],
+          "B": [
+            6,
+            6,
+            6
+          ]
+        },
+        "hover": "A"
+      },
+      "source_image_xy": [
+        81,
+        153
+      ],
+      "target_image_xy": [
+        354,
+        154
+      ],
+      "pointer_before_click": {
+        "system_xy": [
+          114.0,
+          215.0
+        ],
+        "image_xy": [
+          81.05,
+          152.89
+        ]
+      },
+      "display_bounds": [
+        0.0,
+        0.0,
+        1920.0,
+        1080.0
+      ],
+      "click": {
+        "image_xy": [
+          354,
+          154
+        ],
+        "system_xy": [
+          497.9340659340659,
+          216.5625
+        ],
+        "basis_sequence": 25,
+        "start_ms": 18891.322,
+        "end_ms": 19308.891,
+        "input_outcome": "dispatched",
+        "cleanup_outcome": "not_needed",
+        "observation_outcome": "available",
+        "verified_ms": 19334.38,
+        "sequence": 26,
+        "image_size": [
+          1365,
+          768
+        ]
+      },
+      "after": {
+        "counts": {
+          "A": [
+            6,
+            6,
+            6
+          ],
+          "B": [
+            7,
+            7,
+            7
+          ]
+        },
+        "hover": "B"
+      },
+      "pointer_after_click": {
+        "system_xy": [
+          498.0,
+          217.0
+        ],
+        "image_xy": [
+          354.05,
+          154.31
+        ]
+      },
+      "done_ms": 19334.469
+    },
+    {
+      "trial": 14,
+      "source": "B",
+      "target": "A",
+      "status": "landed",
+      "setup_start_ms": 19337.198,
+      "observe": {
+        "start_ms": 19347.434,
+        "end_ms": 19459.137,
+        "verified_ms": 19486.314,
+        "sequence": 26,
+        "image_size": [
+          1365,
+          768
+        ]
+      },
+      "initial": {
+        "counts": {
+          "A": [
+            6,
+            6,
+            6
+          ],
+          "B": [
+            7,
+            7,
+            7
+          ]
+        },
+        "hover": "B"
+      },
+      "move": {
+        "image_xy": [
+          354,
+          154
+        ],
+        "system_xy": [
+          497.9340659340659,
+          216.5625
+        ],
+        "basis_sequence": 26,
+        "start_ms": 19488.846,
+        "end_ms": 19898.913,
+        "input_outcome": "dispatched",
+        "cleanup_outcome": "not_needed",
+        "observation_outcome": "available",
+        "verified_ms": 19924.29,
+        "sequence": 27,
+        "image_size": [
+          1365,
+          768
+        ]
+      },
+      "before": {
+        "counts": {
+          "A": [
+            6,
+            6,
+            6
+          ],
+          "B": [
+            7,
+            7,
+            7
+          ]
+        },
+        "hover": "B"
+      },
+      "source_image_xy": [
+        354,
+        154
+      ],
+      "target_image_xy": [
+        81,
+        153
+      ],
+      "pointer_before_click": {
+        "system_xy": [
+          498.0,
+          217.0
+        ],
+        "image_xy": [
+          354.05,
+          154.31
+        ]
+      },
+      "display_bounds": [
+        0.0,
+        0.0,
+        1920.0,
+        1080.0
+      ],
+      "click": {
+        "image_xy": [
+          81,
+          153
+        ],
+        "system_xy": [
+          113.93406593406593,
+          215.15625
+        ],
+        "basis_sequence": 27,
+        "start_ms": 19926.93,
+        "end_ms": 20343.309,
+        "input_outcome": "dispatched",
+        "cleanup_outcome": "not_needed",
+        "observation_outcome": "available",
+        "verified_ms": 20372.008,
+        "sequence": 28,
+        "image_size": [
+          1365,
+          768
+        ]
+      },
+      "after": {
+        "counts": {
+          "A": [
+            7,
+            7,
+            7
+          ],
+          "B": [
+            7,
+            7,
+            7
+          ]
+        },
+        "hover": "A"
+      },
+      "pointer_after_click": {
+        "system_xy": [
+          114.0,
+          215.0
+        ],
+        "image_xy": [
+          81.05,
+          152.89
+        ]
+      },
+      "done_ms": 20372.093
+    },
+    {
+      "trial": 15,
+      "source": "A",
+      "target": "B",
+      "status": "landed",
+      "setup_start_ms": 20374.864,
+      "observe": {
+        "start_ms": 20387.182,
+        "end_ms": 20476.626,
+        "verified_ms": 20505.98,
+        "sequence": 28,
+        "image_size": [
+          1365,
+          768
+        ]
+      },
+      "initial": {
+        "counts": {
+          "A": [
+            7,
+            7,
+            7
+          ],
+          "B": [
+            7,
+            7,
+            7
+          ]
+        },
+        "hover": "A"
+      },
+      "move": {
+        "image_xy": [
+          81,
+          153
+        ],
+        "system_xy": [
+          113.93406593406593,
+          215.15625
+        ],
+        "basis_sequence": 28,
+        "start_ms": 20508.498,
+        "end_ms": 20916.171,
+        "input_outcome": "dispatched",
+        "cleanup_outcome": "not_needed",
+        "observation_outcome": "available",
+        "verified_ms": 20943.338,
+        "sequence": 29,
+        "image_size": [
+          1365,
+          768
+        ]
+      },
+      "before": {
+        "counts": {
+          "A": [
+            7,
+            7,
+            7
+          ],
+          "B": [
+            7,
+            7,
+            7
+          ]
+        },
+        "hover": "A"
+      },
+      "source_image_xy": [
+        81,
+        153
+      ],
+      "target_image_xy": [
+        354,
+        154
+      ],
+      "pointer_before_click": {
+        "system_xy": [
+          114.0,
+          215.0
+        ],
+        "image_xy": [
+          81.05,
+          152.89
+        ]
+      },
+      "display_bounds": [
+        0.0,
+        0.0,
+        1920.0,
+        1080.0
+      ],
+      "click": {
+        "image_xy": [
+          354,
+          154
+        ],
+        "system_xy": [
+          497.9340659340659,
+          216.5625
+        ],
+        "basis_sequence": 29,
+        "start_ms": 20946.036,
+        "end_ms": 21355.512,
+        "input_outcome": "dispatched",
+        "cleanup_outcome": "not_needed",
+        "observation_outcome": "available",
+        "verified_ms": 21381.145,
+        "sequence": 30,
+        "image_size": [
+          1365,
+          768
+        ]
+      },
+      "after": {
+        "counts": {
+          "A": [
+            7,
+            7,
+            7
+          ],
+          "B": [
+            8,
+            8,
+            8
+          ]
+        },
+        "hover": "B"
+      },
+      "pointer_after_click": {
+        "system_xy": [
+          498.0,
+          217.0
+        ],
+        "image_xy": [
+          354.05,
+          154.31
+        ]
+      },
+      "done_ms": 21381.23
+    },
+    {
+      "trial": 16,
+      "source": "B",
+      "target": "A",
+      "status": "landed",
+      "setup_start_ms": 21384.235,
+      "observe": {
+        "start_ms": 21394.312,
+        "end_ms": 21492.115,
+        "verified_ms": 21521.306,
+        "sequence": 30,
+        "image_size": [
+          1365,
+          768
+        ]
+      },
+      "initial": {
+        "counts": {
+          "A": [
+            7,
+            7,
+            7
+          ],
+          "B": [
+            8,
+            8,
+            8
+          ]
+        },
+        "hover": "B"
+      },
+      "move": {
+        "image_xy": [
+          354,
+          154
+        ],
+        "system_xy": [
+          497.9340659340659,
+          216.5625
+        ],
+        "basis_sequence": 30,
+        "start_ms": 21524.124,
+        "end_ms": 21933.744,
+        "input_outcome": "dispatched",
+        "cleanup_outcome": "not_needed",
+        "observation_outcome": "available",
+        "verified_ms": 21959.311,
+        "sequence": 31,
+        "image_size": [
+          1365,
+          768
+        ]
+      },
+      "before": {
+        "counts": {
+          "A": [
+            7,
+            7,
+            7
+          ],
+          "B": [
+            8,
+            8,
+            8
+          ]
+        },
+        "hover": "B"
+      },
+      "source_image_xy": [
+        354,
+        154
+      ],
+      "target_image_xy": [
+        81,
+        153
+      ],
+      "pointer_before_click": {
+        "system_xy": [
+          498.0,
+          217.0
+        ],
+        "image_xy": [
+          354.05,
+          154.31
+        ]
+      },
+      "display_bounds": [
+        0.0,
+        0.0,
+        1920.0,
+        1080.0
+      ],
+      "click": {
+        "image_xy": [
+          81,
+          153
+        ],
+        "system_xy": [
+          113.93406593406593,
+          215.15625
+        ],
+        "basis_sequence": 31,
+        "start_ms": 21962.31,
+        "end_ms": 22400.921,
+        "input_outcome": "dispatched",
+        "cleanup_outcome": "not_needed",
+        "observation_outcome": "available",
+        "verified_ms": 22435.932,
+        "sequence": 32,
+        "image_size": [
+          1365,
+          768
+        ]
+      },
+      "after": {
+        "counts": {
+          "A": [
+            8,
+            8,
+            8
+          ],
+          "B": [
+            8,
+            8,
+            8
+          ]
+        },
+        "hover": "A"
+      },
+      "pointer_after_click": {
+        "system_xy": [
+          114.0,
+          215.0
+        ],
+        "image_xy": [
+          81.05,
+          152.89
+        ]
+      },
+      "done_ms": 22436.033
+    }
+  ],
+  "controls": [
+    {
+      "trial": 1,
+      "source": "A",
+      "target": "A",
+      "status": "landed",
+      "setup_start_ms": 22439.342,
+      "observe": {
+        "start_ms": 22446.402,
+        "end_ms": 22539.687,
+        "verified_ms": 22565.82,
+        "sequence": 32,
+        "image_size": [
+          1365,
+          768
+        ]
+      },
+      "initial": {
+        "counts": {
+          "A": [
+            8,
+            8,
+            8
+          ],
+          "B": [
+            8,
+            8,
+            8
+          ]
+        },
+        "hover": "A"
+      },
+      "move": {
+        "image_xy": [
+          81,
+          153
+        ],
+        "system_xy": [
+          113.93406593406593,
+          215.15625
+        ],
+        "basis_sequence": 32,
+        "start_ms": 22568.372,
+        "end_ms": 23009.364,
+        "input_outcome": "dispatched",
+        "cleanup_outcome": "not_needed",
+        "observation_outcome": "available",
+        "verified_ms": 23042.376,
+        "sequence": 33,
+        "image_size": [
+          1365,
+          768
+        ]
+      },
+      "before": {
+        "counts": {
+          "A": [
+            8,
+            8,
+            8
+          ],
+          "B": [
+            8,
+            8,
+            8
+          ]
+        },
+        "hover": "A"
+      },
+      "source_image_xy": [
+        81,
+        153
+      ],
+      "target_image_xy": [
+        81,
+        153
+      ],
+      "pointer_before_click": {
+        "system_xy": [
+          114.0,
+          215.0
+        ],
+        "image_xy": [
+          81.05,
+          152.89
+        ]
+      },
+      "display_bounds": [
+        0.0,
+        0.0,
+        1920.0,
+        1080.0
+      ],
+      "click": {
+        "image_xy": [
+          81,
+          153
+        ],
+        "system_xy": [
+          113.93406593406593,
+          215.15625
+        ],
+        "basis_sequence": 33,
+        "start_ms": 23054.492,
+        "end_ms": 23442.95,
+        "input_outcome": "dispatched",
+        "cleanup_outcome": "not_needed",
+        "observation_outcome": "available",
+        "verified_ms": 23469.033,
+        "sequence": 34,
+        "image_size": [
+          1365,
+          768
+        ]
+      },
+      "after": {
+        "counts": {
+          "A": [
+            9,
+            9,
+            9
+          ],
+          "B": [
+            8,
+            8,
+            8
+          ]
+        },
+        "hover": "A"
+      },
+      "pointer_after_click": {
+        "system_xy": [
+          114.0,
+          215.0
+        ],
+        "image_xy": [
+          81.05,
+          152.89
+        ]
+      },
+      "done_ms": 23469.142
+    },
+    {
+      "trial": 2,
+      "source": "B",
+      "target": "B",
+      "status": "landed",
+      "setup_start_ms": 23472.495,
+      "observe": {
+        "start_ms": 23479.373,
+        "end_ms": 23577.942,
+        "verified_ms": 23604.886,
+        "sequence": 34,
+        "image_size": [
+          1365,
+          768
+        ]
+      },
+      "initial": {
+        "counts": {
+          "A": [
+            9,
+            9,
+            9
+          ],
+          "B": [
+            8,
+            8,
+            8
+          ]
+        },
+        "hover": "A"
+      },
+      "move": {
+        "image_xy": [
+          354,
+          154
+        ],
+        "system_xy": [
+          497.9340659340659,
+          216.5625
+        ],
+        "basis_sequence": 34,
+        "start_ms": 23607.401,
+        "end_ms": 24017.365,
+        "input_outcome": "dispatched",
+        "cleanup_outcome": "not_needed",
+        "observation_outcome": "available",
+        "verified_ms": 24042.531,
+        "sequence": 35,
+        "image_size": [
+          1365,
+          768
+        ]
+      },
+      "before": {
+        "counts": {
+          "A": [
+            9,
+            9,
+            9
+          ],
+          "B": [
+            8,
+            8,
+            8
+          ]
+        },
+        "hover": "B"
+      },
+      "source_image_xy": [
+        354,
+        154
+      ],
+      "target_image_xy": [
+        354,
+        154
+      ],
+      "pointer_before_click": {
+        "system_xy": [
+          498.0,
+          217.0
+        ],
+        "image_xy": [
+          354.05,
+          154.31
+        ]
+      },
+      "display_bounds": [
+        0.0,
+        0.0,
+        1920.0,
+        1080.0
+      ],
+      "click": {
+        "image_xy": [
+          354,
+          154
+        ],
+        "system_xy": [
+          497.9340659340659,
+          216.5625
+        ],
+        "basis_sequence": 35,
+        "start_ms": 24045.666,
+        "end_ms": 24453.275,
+        "input_outcome": "dispatched",
+        "cleanup_outcome": "not_needed",
+        "observation_outcome": "available",
+        "verified_ms": 24478.811,
+        "sequence": 36,
+        "image_size": [
+          1365,
+          768
+        ]
+      },
+      "after": {
+        "counts": {
+          "A": [
+            9,
+            9,
+            9
+          ],
+          "B": [
+            9,
+            9,
+            9
+          ]
+        },
+        "hover": "B"
+      },
+      "pointer_after_click": {
+        "system_xy": [
+          498.0,
+          217.0
+        ],
+        "image_xy": [
+          354.05,
+          154.31
+        ]
+      },
+      "done_ms": 24478.896
+    }
+  ],
+  "close": {
+    "state": "closed",
+    "cleanup_outcome": "released"
+  }
+}

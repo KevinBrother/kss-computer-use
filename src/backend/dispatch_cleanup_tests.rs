@@ -69,6 +69,7 @@ fn press_key(core: &mut BackendCore<DriverInput>) {
 }
 fn press_button(core: &mut BackendCore<DriverInput>, count: u8) {
     core.inject_event(&InputEvent::Button {
+        position: None,
         button: "left".into(),
         direction: Direction::Press,
         click_count: count,

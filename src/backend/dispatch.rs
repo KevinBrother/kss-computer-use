@@ -44,6 +44,7 @@ pub(crate) trait NativeInput {
         button: Button,
         direction: Direction,
         click_count: u8,
+        position: Option<(i32, i32)>,
     ) -> Result<(), BackendError>;
     fn key(&mut self, key: Key, direction: Direction) -> Result<(), BackendError>;
     /// One Unicode scalar on the native text path. `'\n'`/`'\r'`→Return and
@@ -215,13 +216,14 @@ impl NativeInput for DriverInput {
         button: Button,
         direction: Direction,
         click_count: u8,
+        position: Option<(i32, i32)>,
     ) -> Result<(), BackendError> {
         let d = match direction {
             Direction::Press => rpa_native_input::Direction::Press,
             Direction::Release => rpa_native_input::Direction::Release,
         };
         self.driver
-            .button(button, d, click_count)
+            .button_with_position(button, d, click_count, position)
             .map_err(|e| input_error("mouse button", e))
     }
 

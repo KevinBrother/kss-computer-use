@@ -158,6 +158,19 @@ pub trait Driver {
     /// without one (Windows, X11) still emit the real atomic event and rely
     /// on OS time/location aggregation for multi-click recognition.
     fn button(&mut self, button: Button, direction: Direction, click_count: u8) -> Result<()>;
+    /// An action-bound button may carry an absolute native point. Windows and
+    /// X11 retain their positionless button packets following a separate move;
+    /// Quartz requires the point in the button event itself. None is a free
+    /// button (including cleanup), always relative to the current cursor.
+    fn button_with_position(
+        &mut self,
+        button: Button,
+        direction: Direction,
+        click_count: u8,
+        _position: Option<(i32, i32)>,
+    ) -> Result<()> {
+        self.button(button, direction, click_count)
+    }
     fn key(&mut self, key: Key, direction: Direction) -> Result<()>;
     fn scroll(&mut self, length: i32, axis: Axis) -> Result<()>;
     /// Inject one Unicode scalar as text. `'\n'`/`'\r'` each produce ONE

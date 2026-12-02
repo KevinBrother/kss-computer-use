@@ -90,7 +90,7 @@ impl<I: NativeInput> BackendCore<I> {
                     BackendError::new("input_failed", format!("missing press metadata for {b:?}"))
                 })?;
                 self.input
-                    .button(b, Direction::Release, count)
+                    .button(b, Direction::Release, count, None)
                     .map_err(|e| {
                         BackendError::new(
                             "input_failed",
@@ -177,6 +177,7 @@ impl<I: NativeInput> BackendCore<I> {
                 self.input.move_mouse(*x, *y)?;
             }
             InputEvent::Button {
+                position,
                 button,
                 direction,
                 click_count,
@@ -194,12 +195,13 @@ impl<I: NativeInput> BackendCore<I> {
                         // Record BEFORE dispatch: a partial press must be
                         // released. Re-pressing overwrites the metadata.
                         self.held_buttons.insert(parsed, *click_count);
-                        self.input.button(parsed, Direction::Press, *click_count)?;
+                        self.input
+                            .button(parsed, Direction::Press, *click_count, *position)?;
                     }
                     Direction::Release => {
                         // Attempt first; forget only on success.
                         self.input
-                            .button(parsed, Direction::Release, *click_count)?;
+                            .button(parsed, Direction::Release, *click_count, *position)?;
                         self.held_buttons.remove(&parsed);
                     }
                 }

@@ -11,11 +11,18 @@ type ButtonCalls = Rc<RefCell<Vec<(Button, Direction, u8)>>>;
 
 struct RecordingInput {
     calls: ButtonCalls,
+    moves: Vec<(i32, i32)>,
+    fail_drag_move: bool,
+    button_points: Vec<(i32, i32)>,
     fail_once: Option<(Direction, u8)>,
 }
 
 impl NativeInput for RecordingInput {
-    fn move_mouse(&mut self, _x: i32, _y: i32) -> Result<(), BackendError> {
+    fn move_mouse(&mut self, x: i32, y: i32) -> Result<(), BackendError> {
+        if self.fail_drag_move && !self.moves.is_empty() {
+            return Err(be("input_failed", "drag sample not confirmed"));
+        }
+        self.moves.push((x, y));
         Ok(())
     }
     fn scroll(&mut self, _length: i32, _axis: Axis) -> Result<(), BackendError> {
@@ -32,7 +39,9 @@ impl NativeInput for RecordingInput {
         button: Button,
         direction: Direction,
         count: u8,
+        position: Option<(i32, i32)>,
     ) -> Result<(), BackendError> {
+        self.button_points.push(position.unwrap_or(STALE_CURSOR));
         self.calls.borrow_mut().push((button, direction, count));
         if self.fail_once == Some((direction, count)) {
             self.fail_once = None;
@@ -77,6 +86,9 @@ fn recording_backend(
     let calls = Rc::new(RefCell::new(Vec::new()));
     let core = BackendCore::new(RecordingInput {
         calls: calls.clone(),
+        moves: Vec::new(),
+        fail_drag_move: false,
+        button_points: Vec::new(),
         fail_once,
     });
     (
@@ -110,6 +122,56 @@ fn run_step(
         },
     };
     execute_step(s, &mut ctx, "click", &obs.meta.observation_id, &action)
+}
+
+// Model a WindowServer cursor query that still reports the previous point.
+// A posted move does not synchronously change what such a query returns.
+const STALE_CURSOR: (i32, i32) = (-71, -93);
+
+#[test]
+fn click_and_drag_use_mapped_points_even_when_the_cursor_lags() {
+    for (action, click) in [
+        (json!({"kind":"click", "position":[13,17], "count":2}), true),
+        (
+            json!({"kind":"drag", "path":[[3,5],[19,21]], "duration_ms":1}),
+            false,
+        ),
+    ] {
+        let (mut s, mut b, _, cancel) = recording_backend(None);
+        let record = run_step(&mut s, &mut b, &cancel, action, None);
+        assert_eq!(record.input_outcome, InputOutcome::Dispatched);
+        let device = b.core.input_mut();
+        let first = device.moves[0];
+        let last = *device.moves.last().unwrap();
+        assert_ne!(first, STALE_CURSOR);
+        if click {
+            assert_eq!(device.button_points, [first; 4]);
+        } else {
+            assert_ne!(first, last);
+            assert_eq!(device.button_points, [first, last]);
+        }
+    }
+}
+
+#[test]
+fn interrupted_drag_releases_at_current_cursor_not_the_planned_endpoint() {
+    for cancel_after_press in [true, false] {
+        let (mut s, mut b, _, cancel) = recording_backend(None);
+        // Cancel -> release_all; failed drag sample -> executor's release pass.
+        b.core.input_mut().fail_drag_move = !cancel_after_press;
+        let result = run_step(
+            &mut s,
+            &mut b,
+            &cancel,
+            json!({"kind":"drag", "path":[[3,5],[19,21]], "duration_ms":1}),
+            cancel_after_press.then_some(2),
+        );
+        assert_eq!(result.input_outcome, InputOutcome::Partial);
+        assert_eq!(result.cleanup_outcome, CleanupOutcome::Released);
+        let device = b.core.input_mut();
+        assert_eq!(device.button_points, [device.moves[0], STALE_CURSOR]);
+        assert!(b.core.held_snapshot().is_empty());
+    }
 }
 
 fn pairs(button: Button, count: u8) -> Vec<(Button, Direction, u8)> {
@@ -192,6 +254,7 @@ fn uncertain_press_or_release_cleanup_keeps_pair_metadata_and_skips_later_pairs(
             assert_eq!(record.input_outcome, InputOutcome::Partial);
             assert_eq!(record.cleanup_outcome, CleanupOutcome::Released);
             assert_eq!(record.error.as_ref().unwrap().code, codes::INPUT_ERROR);
+            assert_eq!(b.core.input_mut().button_points.last(), Some(&STALE_CURSOR));
             let mut expected = pairs(Button::Left, count);
             if direction == Direction::Release {
                 expected.push((Button::Left, Direction::Release, count));

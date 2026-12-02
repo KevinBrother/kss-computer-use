@@ -1,0 +1,30 @@
+{
+  "schema": 1,
+  "arm": "baseline",
+  "sha256": "49596a1aec40eff7ccdfe81206b57bc3fcc3d2ad6c2bd79cf091ccf7c3e99496",
+  "fixture_sha256": "fb2cadd33067637c504f01385ec4f4986def7453a8e3f50017488ddc85f5b17a",
+  "transport": "native macOS stdio release",
+  "pairs_planned": 8,
+  "run_status": "aborted",
+  "rows": [
+    {
+      "trial": 1,
+      "source": "A",
+      "target": "B",
+      "status": "precheck",
+      "setup_start_ms": 1248.893,
+      "observe": {
+        "start_ms": 1253.972,
+        "end_ms": 1498.618
+      },
+      "error": "missing_button_A",
+      "done_ms": 1521.884
+    }
+  ],
+  "controls": [],
+  "close": {
+    "state": "closed",
+    "cleanup_outcome": "released"
+  },
+  "error": "missing_button_A"
+}

@@ -31,11 +31,13 @@ fn pair_uses_latest_image_mapping_once_with_no_replay() {
         [
             &InputEvent::Move { x, y },
             &InputEvent::Button {
+                position: Some((x, y)),
                 button: "left".into(),
                 direction: Direction::Press,
                 click_count: 1
             },
             &InputEvent::Button {
+                position: Some((x, y)),
                 button: "left".into(),
                 direction: Direction::Release,
                 click_count: 1

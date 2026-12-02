@@ -11,6 +11,7 @@ use crate::runtime::actions::{Action, DRAG_MOVE_INTERVAL_MS, MULTI_CLICK_INTERVA
 pub enum PlanEvent {
     Move([i32; 2]),
     Button {
+        position: [i32; 2],
         button: String,
         direction: Direction,
         /// Native click-state of THIS press/up pair (1..=3).
@@ -140,6 +141,7 @@ impl Plan {
                             button: prior_button,
                             click_count: prior_count,
                             direction,
+                            ..
                         },
                     ) if button == prior_button && click_count == prior_count => direction,
                     (
@@ -169,10 +171,12 @@ impl Plan {
                 Some(InputEvent::Move { x, y })
             }
             PlanEvent::Button {
+                position,
                 button,
                 direction,
                 click_count,
             } => Some(InputEvent::Button {
+                position: Some(map(*position)),
                 button: button.clone(),
                 direction: *direction,
                 click_count: *click_count,
@@ -230,11 +234,13 @@ pub fn compile_plan(action: &Action, drag_moves: usize) -> Plan {
                 // multi-click position in the OS click sequence, not an
                 // instruction for a driver loop.
                 events.push(PlanEvent::Button {
+                    position: *position,
                     button: button.name().to_string(),
                     direction: Direction::Press,
                     click_count: i + 1,
                 });
                 events.push(PlanEvent::Button {
+                    position: *position,
                     button: button.name().to_string(),
                     direction: Direction::Release,
                     click_count: i + 1,
@@ -257,6 +263,7 @@ pub fn compile_plan(action: &Action, drag_moves: usize) -> Plan {
             hold_press = Some(events.len());
             events.push(PlanEvent::Button {
                 button: button.name().to_string(),
+                position: path[0],
                 direction: Direction::Press,
                 click_count: 1,
             });
@@ -270,6 +277,7 @@ pub fn compile_plan(action: &Action, drag_moves: usize) -> Plan {
             }
             events.push(PlanEvent::Button {
                 button: button.name().to_string(),
+                position: *path.last().expect("validated drag path"),
                 direction: Direction::Release,
                 click_count: 1,
             });
@@ -648,6 +656,7 @@ mod tests {
             let expected: Vec<_> = (1..=count)
                 .flat_map(|click_count| {
                     [Direction::Press, Direction::Release].map(|direction| InputEvent::Button {
+                        position: Some((9, 12)),
                         button: "right".into(),
                         direction,
                         click_count,

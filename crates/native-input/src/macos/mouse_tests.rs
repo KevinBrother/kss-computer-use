@@ -2,6 +2,50 @@
 //! probe the desktop, or call CGEventPost.
 use super::*;
 
+#[test]
+fn action_bound_buttons_ignore_a_lagging_cursor_but_free_release_reads_it() {
+    let stale = ffi::CGPoint {
+        x: -71.5,
+        y: -93.25,
+    };
+    let mut probes = 0;
+    for (direction, count, target) in [
+        (Direction::Press, 1, Some((650, 478))),
+        (Direction::Release, 1, Some((650, 478))),
+        (Direction::Press, 2, Some((650, 478))),
+        (Direction::Release, 2, Some((650, 478))),
+        (Direction::Release, 2, None),
+    ] {
+        let event = create_button_event(
+            std::ptr::null_mut(),
+            ffi::FLAG_NON_COALESCED,
+            Button::Left,
+            direction,
+            count,
+            target,
+            || {
+                probes += 1;
+                Ok(stale)
+            },
+        )
+        .unwrap();
+        let expected = target
+            .map(|(x, y)| ffi::CGPoint {
+                x: f64::from(x),
+                y: f64::from(y),
+            })
+            .unwrap_or(stale);
+        unsafe {
+            assert_eq!(ffi::CGEventGetLocation(event.0), expected);
+            assert_eq!(
+                ffi::CGEventGetIntegerValueField(event.0, ffi::FIELD_MOUSE_CLICK_STATE),
+                i64::from(count)
+            );
+        }
+        assert_eq!(probes, usize::from(target.is_none()));
+    }
+}
+
 fn assert_native_mouse_fields(spec: (u32, u32, u8)) {
     let (mouse_type, button_id, click_state) = spec;
     let point = ffi::CGPoint { x: 31.0, y: 47.0 };

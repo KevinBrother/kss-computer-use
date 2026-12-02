@@ -110,6 +110,8 @@ pub enum InputEvent {
         y: i32,
     },
     Button {
+        /// Mapped click/drag target; None for free buttons and failure cleanup.
+        position: Option<(i32, i32)>,
         button: String,
         direction: Direction,
         /// Native click-state of THIS press/up pair (valid 1..=3).

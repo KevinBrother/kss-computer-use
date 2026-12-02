@@ -122,6 +122,7 @@ fn actual_callbacks_only_confirm_successful_pointer_and_never_serialize_text() {
     assert_eq!(h.snapshot().phase, Phase::Observing);
     b.inject(&InputEvent::Move { x: 42, y: 51 }).unwrap();
     b.inject(&InputEvent::Button {
+        position: None,
         button: "left".into(),
         direction: Direction::Press,
         click_count: 1,

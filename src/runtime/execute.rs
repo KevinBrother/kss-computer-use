@@ -13,7 +13,7 @@ use std::sync::atomic::{AtomicBool, Ordering};
 use std::sync::Arc;
 use std::time::{Duration, Instant};
 
-use crate::backend::Backend;
+use crate::backend::{Backend, InputEvent};
 use crate::runtime::error::{codes, ToolError};
 use crate::runtime::plan::{Plan, PlanEvent};
 use crate::runtime::session::{
@@ -352,7 +352,11 @@ fn do_release_pass(
         if Instant::now() > cleanup_deadline {
             return; // remaining releases are covered by release_all
         }
-        if let Some(be) = plan.backend_event(index, map) {
+        if let Some(mut be) = plan.backend_event(index, map) {
+            // A cancelled drag need not have reached its planned endpoint.
+            if let InputEvent::Button { position, .. } = &mut be {
+                *position = None;
+            }
             match backend.inject(&be) {
                 Ok(()) => out.events_completed.push(index),
                 Err(e) => {

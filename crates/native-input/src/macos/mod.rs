@@ -96,6 +96,28 @@ fn create_mouse_event(
     Ok(event)
 }
 
+/// A posted move is asynchronous: never re-read the system cursor to build
+/// an action-bound button. Only free buttons and cleanup use the live probe.
+fn create_button_event(
+    source: ffi::CGEventSourceRef,
+    flags: u64,
+    button: Button,
+    direction: Direction,
+    click_count: u8,
+    position: Option<(i32, i32)>,
+    cursor: impl FnOnce() -> Result<ffi::CGPoint>,
+) -> Result<ffi::Event> {
+    let (mouse_type, button_id, click_state) = button_event_spec(button, direction, click_count)?;
+    let point = match position {
+        Some((x, y)) => ffi::CGPoint {
+            x: f64::from(x),
+            y: f64::from(y),
+        },
+        None => cursor()?,
+    };
+    create_mouse_event(source, mouse_type, point, button_id, click_state, flags)
+}
+
 /// (event type, CG mouse button id) for a button press or release.
 fn button_event_type(button: Button, direction: Direction) -> (u32, u32) {
     match (button, direction) {
@@ -379,10 +401,26 @@ impl Driver for Platform {
     }
 
     fn button(&mut self, button: Button, direction: Direction, click_count: u8) -> Result<()> {
-        let (mouse_type, button_id, click_state) =
-            button_event_spec(button, direction, click_count)?;
-        let point = self.cursor_point()?;
-        self.post_mouse_event(mouse_type, point, button_id, click_state)?;
+        self.button_with_position(button, direction, click_count, None)
+    }
+
+    fn button_with_position(
+        &mut self,
+        button: Button,
+        direction: Direction,
+        click_count: u8,
+        position: Option<(i32, i32)>,
+    ) -> Result<()> {
+        let event = create_button_event(
+            self.source.raw(),
+            self.flags,
+            button,
+            direction,
+            click_count,
+            position,
+            || self.cursor_point(),
+        )?;
+        unsafe { ffi::CGEventPost(ffi::CG_HID_EVENT_TAP, event.0) };
         match direction {
             Direction::Press => self.held_buttons |= held_bit(button),
             Direction::Release => self.held_buttons &= !held_bit(button),

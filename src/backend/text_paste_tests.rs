@@ -27,7 +27,13 @@ impl NativeInput for Recording {
     fn scroll(&mut self, _: i32, _: Axis) -> Result<(), BackendError> {
         panic!("unexpected scroll")
     }
-    fn button(&mut self, _: Button, _: Direction, _: u8) -> Result<(), BackendError> {
+    fn button(
+        &mut self,
+        _: Button,
+        _: Direction,
+        _: u8,
+        _: Option<(i32, i32)>,
+    ) -> Result<(), BackendError> {
         Ok(())
     }
     fn key(&mut self, key: Key, direction: Direction) -> Result<(), BackendError> {
@@ -135,6 +141,7 @@ fn held_key_or_button_rejects_before_clipboard_effects() {
             direction: Direction::Press,
         },
         InputEvent::Button {
+            position: None,
             button: "left".into(),
             direction: Direction::Press,
             click_count: 1,
@@ -202,7 +209,13 @@ impl NativeInput for Unsupported {
     fn scroll(&mut self, _: i32, _: Axis) -> Result<(), BackendError> {
         panic!("unexpected effect")
     }
-    fn button(&mut self, _: Button, _: Direction, _: u8) -> Result<(), BackendError> {
+    fn button(
+        &mut self,
+        _: Button,
+        _: Direction,
+        _: u8,
+        _: Option<(i32, i32)>,
+    ) -> Result<(), BackendError> {
         panic!("unexpected effect")
     }
     fn key(&mut self, _: Key, _: Direction) -> Result<(), BackendError> {

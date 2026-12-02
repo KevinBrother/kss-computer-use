@@ -210,6 +210,7 @@ impl Backend for FakeBackend {
                 button,
                 direction: _,
                 click_count,
+                ..
             } => {
                 crate::backend::keys::parse_button(button)?;
                 if !rpa_native_input::is_valid_click_count(*click_count) {

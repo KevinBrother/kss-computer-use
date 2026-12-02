@@ -96,6 +96,7 @@ impl NativeInput for MockInput {
         button: Button,
         direction: Direction,
         click_count: u8,
+        _position: Option<(i32, i32)>,
     ) -> Result<(), BackendError> {
         self.calls
             .borrow_mut()
@@ -210,6 +211,7 @@ fn failed_release_keeps_item_tracked_and_release_is_retried() {
     let left = parse_button("left").unwrap();
     let item = HeldItem::Button(left);
     c.inject_event(&InputEvent::Button {
+        position: None,
         button: "left".into(),
         click_count: 1,
         direction: Direction::Press,
@@ -220,6 +222,7 @@ fn failed_release_keeps_item_tracked_and_release_is_retried() {
     c.input_mut().fail_release.insert(item);
     let err = c
         .inject_event(&InputEvent::Button {
+            position: None,
             button: "left".into(),
             click_count: 1,
             direction: Direction::Release,
@@ -235,6 +238,7 @@ fn failed_release_keeps_item_tracked_and_release_is_retried() {
     // Retry now succeeds (the "device recovered") and clears tracking.
     c.input_mut().heal_release(item);
     c.inject_event(&InputEvent::Button {
+        position: None,
         button: "left".into(),
         click_count: 1,
         direction: Direction::Release,
@@ -266,6 +270,7 @@ fn release_all_preserves_failures_and_later_retry_actually_attempts_them() {
     })
     .unwrap();
     c.inject_event(&InputEvent::Button {
+        position: None,
         button: "left".into(),
         click_count: 1,
         direction: Direction::Press,
@@ -330,6 +335,7 @@ fn invalid_names_fail_before_any_dispatch() {
     assert_eq!(err.code, "invalid_key");
     let err = c
         .inject_event(&InputEvent::Button {
+            position: None,
             button: "aux".into(),
             click_count: 1,
             direction: Direction::Press,
@@ -496,6 +502,7 @@ fn drop_attempts_release_of_remaining_held_items() {
     })
     .unwrap();
     c.inject_event(&InputEvent::Button {
+        position: None,
         button: "right".into(),
         click_count: 1,
         direction: Direction::Press,
@@ -586,7 +593,7 @@ fn driver_input_preserves_driver_error_codes() {
             (
                 "button",
                 Box::new(|i: &mut DriverInput| {
-                    i.button(rpa_native_input::Button::Left, Direction::Press, 1)
+                    i.button(rpa_native_input::Button::Left, Direction::Press, 1, None)
                 }),
             ),
             (
@@ -606,6 +613,7 @@ fn driver_input_preserves_driver_error_codes() {
 }
 fn button_event(button: &str, direction: Direction, click_count: u8) -> InputEvent {
     InputEvent::Button {
+        position: None,
         button: button.into(),
         direction,
         click_count,

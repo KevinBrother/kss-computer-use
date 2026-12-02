@@ -10,6 +10,7 @@ import sys
 import time
 from PIL import Image
 from pixels import inspect, need
+from disposition import disposition
 ROOT=Path(__file__).resolve().parents[2]
 sys.path.insert(0,str(ROOT/'scripts/settle'))
 from collect_mac import host, sha
@@ -80,7 +81,7 @@ def trial(c,p,opened,row,source,target):
     row.update(status='unknown',click={});after=frame(c,p,'click',opened,row['click'],moved,positions[target]);row.update(after=after[1],pointer_after_click=pointer(after[0]))
     delta={k:[v-u for u,v in zip(state['counts'][k],after[1]['counts'][k])] for k in ('A','B')}
     other='A' if target=='B' else 'B'
-    row['status']='landed' if delta[target]==[1,1,1] and delta[other]==[0,0,0] else 'mislanded' if any(v for values in delta.values() for v in values) else 'unknown'
+    row['status'],row['complete_triplet']=disposition(delta[target],delta[other])
 
 def main():
     parser=argparse.ArgumentParser(description=__doc__);parser.add_argument('--live',action='store_true',required=True)
@@ -105,7 +106,7 @@ def main():
                     except Exception as e:row['error']=str(e);raise
                     finally:row['done_ms']=ms();save()
                     print(dest,row['trial'],source,target,row['status'],flush=True)
-                    need(row['status']!='unknown','no_evidence_stop')
+                    need(row['complete_triplet'],'incomplete_or_extra_events_stop')
             finally:
                 closed,_=c.tool('close',session_id=opened['session_id']);data['close']={k:closed.get(k) for k in ['state','cleanup_outcome']};need(data['close']=={'state':'closed','cleanup_outcome':'released'},'release_unverified')
         data['run_status']='complete'

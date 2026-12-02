@@ -47,11 +47,13 @@ fn prepare(action: &Action, m: &ObservationMapping, moves: usize) -> Result<Prep
             PlanEvent::Move([first.x, first.y]),
             PlanEvent::Button {
                 button: button.name().into(),
+                position: [first.x, first.y],
                 direction: Direction::Press,
                 click_count: 1,
             },
         ];
         let mut samples = vec![(0, 0, 0, 1)];
+        let mut last = first;
         let mut completed = 0;
         for segment in 0..segments {
             let steps = (moves / segments + usize::from(segment < moves % segments)) as u32;
@@ -59,6 +61,7 @@ fn prepare(action: &Action, m: &ObservationMapping, moves: usize) -> Result<Prep
                 let p = drag
                     .sample(segment, step, steps, m.generation())
                     .map_err(invalid)?;
+                last = p;
                 samples.push((events.len(), segment, step, steps));
                 events.push(PlanEvent::Move([p.x, p.y]));
                 completed += 1;
@@ -72,6 +75,7 @@ fn prepare(action: &Action, m: &ObservationMapping, moves: usize) -> Result<Prep
         }
         events.push(PlanEvent::Button {
             button: button.name().into(),
+            position: [last.x, last.y],
             direction: Direction::Release,
             click_count: 1,
         });
@@ -89,7 +93,7 @@ fn prepare(action: &Action, m: &ObservationMapping, moves: usize) -> Result<Prep
     } else {
         let mut plan = plan::compile_plan(action, moves);
         for e in &mut plan.events {
-            if let PlanEvent::Move(p) = e {
+            if let PlanEvent::Move(p) | PlanEvent::Button { position: p, .. } = e {
                 let native = m.map_image(point(*p), m.generation()).map_err(invalid)?;
                 *p = [native.x, native.y];
             }

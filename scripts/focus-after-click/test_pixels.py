@@ -171,6 +171,55 @@ class PixelEvidenceTests(unittest.TestCase):
             with self.assertRaises(Rejected): self.pixels.inspect(im,'AppKit',False,{})
             ocr.assert_not_called()
 
+    def test_chrome_anchor_ignores_focus_border_outside_state_row_even_if_wrapped(self):
+        for dy in (0,22,44):
+            with self.subTest(dy=dy):
+                im=Image.new('RGB',(900,410),'white'); src=self.fixture(app='Chrome')
+                im.paste(src); im.paste('white',(30,320,312,338))
+                im.paste(src.crop((30,320,312,338)),(30,320+dy))
+                im.putpixel((645,192),(235,129,46))  # focused TARGET border near-match
+                entry={}
+                with patch.object(self.pixels,'read_word',return_value='HKMT-2345'):
+                    self.pixels.inspect(im,'Chrome',False,entry)
+                self.assertEqual(entry['status_checked'],11)
+
+    def test_chrome_anchor_rejects_second_candidate_in_state_band_and_missing_last(self):
+        for defect in ('other_anchor','missing_tail','only_outside_band'):
+            im=self.fixture(app='Chrome'); orange=(235,129,46)
+            if defect=='other_anchor': im.paste(orange,(30,297,48,315))
+            if defect=='only_outside_band':
+                im.paste('white',(30,320,48,338)); im.paste(orange,(30,160,48,178))
+            if defect=='missing_tail': im.paste('white',(294,320,312,338))
+            with self.subTest(defect=defect), patch.object(self.pixels,'read_word') as read:
+                with self.assertRaises(Rejected): self.pixels.inspect(im,'Chrome',False,{})
+                read.assert_not_called()
+
+    def test_chrome_challenge_excludes_other_window_rows_without_widening_color(self):
+        im=self.fixture(app='Chrome')
+        # Independent same-color decoration outside the owned token strip.
+        im.paste((255,243,176),(400,100,870,130))
+        im.paste((255,243,176),(45,190,125,200))
+        with patch.object(self.pixels,'read_word',return_value='HKMT-2345') as read:
+            self.pixels.inspect(im,'Chrome',False,{})
+            read.assert_called_once_with(im,(30,40,330,92))
+
+    def test_chrome_two_adjacent_candidates_inside_token_strip_are_not_one_label(self):
+        im=self.fixture(app='Chrome')
+        im.paste('white',(30,40,330,92))
+        im.paste((255,243,176),(30,40,170,92))
+        im.paste((255,243,176),(176,40,316,92))
+        with patch.object(self.pixels,'read_word') as read:
+            with self.assertRaises(Rejected): self.pixels.inspect(im,'Chrome',False,{})
+            read.assert_not_called()
+
+    def test_chrome_challenge_outside_strip_is_never_used_as_fallback(self):
+        im=self.fixture(app='Chrome')
+        im.paste('white',(30,40,330,92))
+        im.paste((255,243,176),(30,158,330,210))
+        with patch.object(self.pixels,'read_word') as read:
+            with self.assertRaises(Rejected): self.pixels.inspect(im,'Chrome',False,{})
+            read.assert_not_called()
+
     def test_wrong_target_color_in_correct_location_is_not_a_target(self):
         self.assert_refused_before_ocr(self.fixture(target=(250, 0, 250)))
 

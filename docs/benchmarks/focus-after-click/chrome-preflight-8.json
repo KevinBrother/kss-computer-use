@@ -1,0 +1,140 @@
+{
+  "transport": "direct stdio macOS",
+  "release": "f6483ddd9595b3c4b8804d98f4d036aeed6adfc58e8eabf5bc583c6101295449",
+  "fixture_sha256": {
+    "Chrome": "ba0d214f5663247268ccf13850b4bcb5d57d3a3ee3fa1e60ab108132f7a9c431"
+  },
+  "collector_sha256": {
+    "live_pixels.py": "7ff641eda33475efb32d14175960d80c4ae82f93e78fefb327e1d6a9c78fe4c5",
+    "live_guard.py": "88b324e9e5f4ed2ef0bf81685de5b87fca12c0249991dbbfec212381e4f04ba9",
+    "live.py": "5277ba3651718ff521655db843540b10e947dd3ffa602111eba6e294d5b9e519"
+  },
+  "preflight": true,
+  "clock": "milliseconds monotonic from process epoch",
+  "operator": "deterministic fixture-visible classifier; no model calls",
+  "rows": [
+    {
+      "app": "Chrome",
+      "arm": "A",
+      "negative": false,
+      "status": "read_only_pass",
+      "calls": [
+        {
+          "phase": "setup_observe",
+          "op": "observe",
+          "text_requested": false,
+          "start_ms": 2906.423,
+          "end_ms": 3323.503,
+          "crop_size": [
+            1140,
+            684
+          ],
+          "embedded_icc_present": false,
+          "swatch_wh": {
+            "guard": [
+              32,
+              33
+            ],
+            "target": [
+              32,
+              33
+            ],
+            "anchor": [
+              16,
+              17
+            ]
+          },
+          "expected_target_patch_flat": false,
+          "status_checked": 11,
+          "palette_mode": "display_icc_719166ee",
+          "state": {
+            "focus": "GUARD",
+            "pointer": "OTHER",
+            "first": "PENDING",
+            "guard_clean": true,
+            "target_match": false,
+            "guard_empty": true,
+            "target_empty": true,
+            "target_down": false
+          },
+          "verified_ms": 3535.708,
+          "image_size": [
+            1920,
+            1080
+          ],
+          "sequence": 0
+        }
+      ],
+      "setup_start_ms": 184.804,
+      "recipe_advertised": true,
+      "fresh_challenge_verified": true,
+      "close": {
+        "state": "closed",
+        "cleanup_outcome": "released"
+      },
+      "end_ms": 3664.344
+    },
+    {
+      "app": "Chrome",
+      "arm": "A",
+      "negative": true,
+      "status": "read_only_pass",
+      "calls": [
+        {
+          "phase": "setup_observe",
+          "op": "observe",
+          "text_requested": false,
+          "start_ms": 6379.752,
+          "end_ms": 6773.724,
+          "crop_size": [
+            1140,
+            684
+          ],
+          "embedded_icc_present": false,
+          "swatch_wh": {
+            "guard": [
+              32,
+              33
+            ],
+            "target": [
+              32,
+              33
+            ],
+            "anchor": [
+              16,
+              17
+            ]
+          },
+          "expected_target_patch_flat": false,
+          "status_checked": 11,
+          "palette_mode": "display_icc_719166ee",
+          "state": {
+            "focus": "GUARD",
+            "pointer": "OTHER",
+            "first": "PENDING",
+            "guard_clean": true,
+            "target_match": false,
+            "guard_empty": true,
+            "target_empty": true,
+            "target_down": false
+          },
+          "verified_ms": 7323.727,
+          "image_size": [
+            1920,
+            1080
+          ],
+          "sequence": 0
+        }
+      ],
+      "setup_start_ms": 3664.863,
+      "recipe_advertised": true,
+      "fresh_challenge_verified": true,
+      "close": {
+        "state": "closed",
+        "cleanup_outcome": "released"
+      },
+      "end_ms": 7503.13
+    }
+  ],
+  "finished": true
+}

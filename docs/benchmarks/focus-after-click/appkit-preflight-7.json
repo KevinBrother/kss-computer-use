@@ -1,0 +1,150 @@
+{
+  "transport": "direct stdio macOS",
+  "release": "f6483ddd9595b3c4b8804d98f4d036aeed6adfc58e8eabf5bc583c6101295449",
+  "fixture_sha256": {
+    "AppKit": "6ec1afb77ccb3c1fcc6d4a46dd90e8c25512b793b8529dcb88ca839327c5298a"
+  },
+  "collector_sha256": {
+    "live_pixels.py": "612712b7f0a8aacd3a367eb33d57feb49cf588df4de19a35d688ac0e5f3dd98a",
+    "live_guard.py": "88b324e9e5f4ed2ef0bf81685de5b87fca12c0249991dbbfec212381e4f04ba9",
+    "live.py": "5277ba3651718ff521655db843540b10e947dd3ffa602111eba6e294d5b9e519"
+  },
+  "preflight": true,
+  "clock": "milliseconds monotonic from process epoch",
+  "operator": "deterministic fixture-visible classifier; no model calls",
+  "rows": [
+    {
+      "app": "AppKit",
+      "arm": "A",
+      "negative": false,
+      "status": "read_only_pass",
+      "calls": [
+        {
+          "phase": "setup_observe",
+          "op": "observe",
+          "text_requested": false,
+          "start_ms": 3884.001,
+          "end_ms": 4127.412,
+          "crop_size": [
+            888,
+            356
+          ],
+          "embedded_icc_present": false,
+          "swatch_wh": {
+            "guard": [
+              32,
+              32
+            ],
+            "target": [
+              32,
+              32
+            ],
+            "anchor": [
+              16,
+              16
+            ]
+          },
+          "expected_target_patch_flat": true,
+          "expected_target_patch_rgb": [
+            255,
+            255,
+            255
+          ],
+          "status_checked": 11,
+          "palette_mode": "display_icc_719166ee",
+          "state": {
+            "focus": "GUARD",
+            "pointer": "OTHER",
+            "first": "PENDING",
+            "guard_clean": true,
+            "target_match": false,
+            "guard_empty": true,
+            "target_empty": true,
+            "target_down": false
+          },
+          "verified_ms": 4311.599,
+          "image_size": [
+            1920,
+            1080
+          ],
+          "sequence": 0
+        }
+      ],
+      "setup_start_ms": 2957.825,
+      "recipe_advertised": true,
+      "fresh_challenge_verified": true,
+      "close": {
+        "state": "closed",
+        "cleanup_outcome": "released"
+      },
+      "end_ms": 4352.891
+    },
+    {
+      "app": "AppKit",
+      "arm": "A",
+      "negative": true,
+      "status": "read_only_pass",
+      "calls": [
+        {
+          "phase": "setup_observe",
+          "op": "observe",
+          "text_requested": false,
+          "start_ms": 5210.063,
+          "end_ms": 5410.39,
+          "crop_size": [
+            888,
+            356
+          ],
+          "embedded_icc_present": false,
+          "swatch_wh": {
+            "guard": [
+              32,
+              32
+            ],
+            "target": [
+              32,
+              32
+            ],
+            "anchor": [
+              16,
+              16
+            ]
+          },
+          "expected_target_patch_flat": true,
+          "expected_target_patch_rgb": [
+            255,
+            255,
+            255
+          ],
+          "status_checked": 11,
+          "palette_mode": "display_icc_719166ee",
+          "state": {
+            "focus": "GUARD",
+            "pointer": "OTHER",
+            "first": "PENDING",
+            "guard_clean": true,
+            "target_match": false,
+            "guard_empty": true,
+            "target_empty": true,
+            "target_down": false
+          },
+          "verified_ms": 5620.499,
+          "image_size": [
+            1920,
+            1080
+          ],
+          "sequence": 0
+        }
+      ],
+      "setup_start_ms": 4353.287,
+      "recipe_advertised": true,
+      "fresh_challenge_verified": true,
+      "close": {
+        "state": "closed",
+        "cleanup_outcome": "released"
+      },
+      "end_ms": 5653.832
+    }
+  ],
+  "finished": true
+}

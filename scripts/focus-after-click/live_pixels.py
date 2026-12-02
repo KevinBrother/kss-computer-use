@@ -85,6 +85,44 @@ def _status_row(arr, palette, anchor, scale, entry):
     entry['status_checked']=len(flags)
     return flags
 
+def _chrome_challenge(arr, rgb, ax, guard_y, scale):
+    # .token and #bits start at main's left edge. Above the marker center are
+    # its half-height, input, two-line label, row margin and 40px token label.
+    # Scope to the 9-character token strip, excluding app bar and field chrome.
+    h,w=arr.shape[:2]
+    l=max(0,round(ax-10*scale)); r=min(w,round(ax+332*scale))
+    t=max(0,round(guard_y-280*scale)); b=min(h,round(guard_y-120*scale))
+    need(r>l and b>t,'challenge_region_missing')
+    roi=arr[t:b,l:r]
+    x,y,e,f=rect(roi,rgb,(2.5,8,.50),'challenge_label',tol=18)
+    need(0<x<e<r-l and 0<y<f<b-t,'challenge_clipped')
+    # 8px vertical / 18px horizontal padding encloses the glyphs. An inner
+    # ring must be continuous, so two plausible rectangles cannot be merged
+    # as one by their joint aspect ratio and fill fraction.
+    inset=max(1,round(3*scale)); mask=np.max(abs(roi[y:f,x:e]-np.array(rgb)),axis=2)<=18
+    need(min(mask.shape)>2*inset+1,'challenge_label_shape')
+    inner=mask[inset:-inset,inset:-inset]
+    need(all(np.all(edge) for edge in (inner[0],inner[-1],inner[:,0],inner[:,-1])),
+         'challenge_label_not_single')
+    return l+x,t+y,l+e,t+f
+
+def _chrome_anchor(arr, rgb, guard, target):
+    # #bits starts at the same x as the 380px GUARD column, whose mark is
+    # centered; the second column is 428px away. Below the marks are the two
+    # 18px text rows (10px top margins) and #bits' 12px margin. Allow two
+    # extra wrapped lines, not a fixed y or a fallback to the rest of the frame.
+    gx,_,gr,gb=guard; tx,_,tr,_=target; scale=((tx+tr)-(gx+gr))/(2*428)
+    need(.6<scale<2.4,'fixture_long_baseline')
+    origin=(gx+gr)/2-190*scale
+    l=max(0,round(origin-14*scale)); r=min(arr.shape[1],round(origin+32*scale))
+    t=max(0,round(gb+50*scale)); b=min(arr.shape[0],round(gb+153*scale))
+    need(r>l and b>t,'anchor_region_missing')
+    # All matching ink in this band must form one bounded square. Never pick
+    # the first candidate or stop after finding any plausible status bits.
+    x,y,e,f=rect(arr[t:b,l:r],rgb,(.84,1.18,.93),'anchor',tol=22)
+    need(0<x<e<r-l and 0<y<f<b-t,'anchor_clipped')
+    return l+x,t+y,l+e,t+f
+
 def _decode_palette(arr,size,app,palette,entry):
     box={}
     # Keep non-content swatch evidence on stops; no screenshots or cropped text retained.
@@ -102,7 +140,10 @@ def _decode_palette(arr,size,app,palette,entry):
         # Closest two TARGET templates differ by 28 (max-channel distance).
         # Disjoint component bounds prevent a single swatch serving two modes;
         # if two different TARGETs both yield complete decodes, inspect refuses.
-        box[k]=rect(arr,color,(.84,1.18,.93),k,tol=12 if k=='target' else 22)
+        if app=='Chrome' and k=='anchor':
+            box[k]=_chrome_anchor(arr,color,box['guard'],box['target'])
+        else:
+            box[k]=rect(arr,color,(.84,1.18,.93),k,tol=12 if k=='target' else 22)
         x,y,r,b=box[k];swatches[k]=[r-x,b-y]
     entry['swatch_wh']=swatches;gx,gy,gr,gb=box['guard'];tx,ty,tr,tb=box['target'];ax,ay,ar,ab=box['anchor']
     scale=((gr-gx)+(gb-gy)+(tr-tx)+(tb-ty))/(4*34);sx=(ar-ax)/18;sy=(ab-ay)/18
@@ -119,7 +160,10 @@ def _decode_palette(arr,size,app,palette,entry):
     # These are emptiness bits and a mouse-down latch, not exact character or event counts.
     state=dict(focus='GUARD' if fg else 'TARGET' if ft else 'OTHER',pointer='GUARD' if pg else 'TARGET' if pt else 'OTHER',first='OK' if firstok else 'FAIL' if firstfail else 'PENDING',guard_clean=clean,target_match=match,guard_empty=ge,target_empty=te,target_down=down)
     positions={k:[round((x+r-1)/2),round(y-6*scale-20*scale)] for k,(x,y,r,b) in box.items() if k!='anchor'}
-    label=rect(arr,palette['label'],(2.5,8,.50),'challenge_label',tol=18)
+    if app=='Chrome':
+        label=_chrome_challenge(arr,palette['label'],ax,(gy+gb-1)/2,scale)
+    else:
+        label=rect(arr,palette['label'],(2.5,8,.50),'challenge_label',tol=18)
     need(label[3]<gy and label[0]<gx,'wrong_challenge_layout')
     return state,positions,label
 

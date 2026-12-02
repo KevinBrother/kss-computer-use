@@ -1,0 +1,2298 @@
+{
+  "transport": "direct stdio macOS",
+  "release": "f6483ddd9595b3c4b8804d98f4d036aeed6adfc58e8eabf5bc583c6101295449",
+  "fixture_sha256": {
+    "AppKit": "6ec1afb77ccb3c1fcc6d4a46dd90e8c25512b793b8529dcb88ca839327c5298a"
+  },
+  "collector_sha256": {
+    "live_pixels.py": "612712b7f0a8aacd3a367eb33d57feb49cf588df4de19a35d688ac0e5f3dd98a",
+    "live_guard.py": "88b324e9e5f4ed2ef0bf81685de5b87fca12c0249991dbbfec212381e4f04ba9",
+    "live.py": "5277ba3651718ff521655db843540b10e947dd3ffa602111eba6e294d5b9e519"
+  },
+  "preflight": false,
+  "clock": "milliseconds monotonic from process epoch",
+  "operator": "deterministic fixture-visible classifier; no model calls",
+  "rows": [
+    {
+      "app": "AppKit",
+      "arm": "A",
+      "negative": false,
+      "status": "matched",
+      "calls": [
+        {
+          "phase": "setup_observe",
+          "op": "observe",
+          "text_requested": false,
+          "start_ms": 3980.996,
+          "end_ms": 4323.336,
+          "crop_size": [
+            888,
+            356
+          ],
+          "embedded_icc_present": false,
+          "swatch_wh": {
+            "guard": [
+              32,
+              32
+            ],
+            "target": [
+              32,
+              32
+            ],
+            "anchor": [
+              16,
+              16
+            ]
+          },
+          "expected_target_patch_flat": true,
+          "expected_target_patch_rgb": [
+            255,
+            255,
+            255
+          ],
+          "status_checked": 11,
+          "palette_mode": "display_icc_719166ee",
+          "state": {
+            "focus": "GUARD",
+            "pointer": "OTHER",
+            "first": "PENDING",
+            "guard_clean": true,
+            "target_match": false,
+            "guard_empty": true,
+            "target_empty": true,
+            "target_down": false
+          },
+          "verified_ms": 4535.712,
+          "image_size": [
+            1920,
+            1080
+          ],
+          "sequence": 0
+        },
+        {
+          "phase": "setup_park",
+          "op": "move",
+          "basis_sequence": 0,
+          "text_requested": false,
+          "start_ms": 4551.07,
+          "end_ms": 5023.318,
+          "input_outcome": "dispatched",
+          "cleanup_outcome": "not_needed",
+          "observation_outcome": "available",
+          "crop_size": [
+            888,
+            356
+          ],
+          "embedded_icc_present": false,
+          "swatch_wh": {
+            "guard": [
+              32,
+              32
+            ],
+            "target": [
+              32,
+              32
+            ],
+            "anchor": [
+              16,
+              16
+            ]
+          },
+          "expected_target_patch_flat": true,
+          "expected_target_patch_rgb": [
+            255,
+            255,
+            255
+          ],
+          "status_checked": 11,
+          "palette_mode": "display_icc_719166ee",
+          "state": {
+            "focus": "GUARD",
+            "pointer": "GUARD",
+            "first": "PENDING",
+            "guard_clean": true,
+            "target_match": false,
+            "guard_empty": true,
+            "target_empty": true,
+            "target_down": false
+          },
+          "verified_ms": 5179.067,
+          "image_size": [
+            1920,
+            1080
+          ],
+          "sequence": 1
+        },
+        {
+          "phase": "before",
+          "op": "observe",
+          "text_requested": false,
+          "start_ms": 5198.198,
+          "end_ms": 5347.867,
+          "crop_size": [
+            888,
+            356
+          ],
+          "embedded_icc_present": false,
+          "swatch_wh": {
+            "guard": [
+              32,
+              32
+            ],
+            "target": [
+              32,
+              32
+            ],
+            "anchor": [
+              16,
+              16
+            ]
+          },
+          "expected_target_patch_flat": true,
+          "expected_target_patch_rgb": [
+            255,
+            255,
+            255
+          ],
+          "status_checked": 11,
+          "palette_mode": "display_icc_719166ee",
+          "state": {
+            "focus": "GUARD",
+            "pointer": "GUARD",
+            "first": "PENDING",
+            "guard_clean": true,
+            "target_match": false,
+            "guard_empty": true,
+            "target_empty": true,
+            "target_down": false
+          },
+          "verified_ms": 5504.021,
+          "image_size": [
+            1920,
+            1080
+          ],
+          "sequence": 1
+        },
+        {
+          "phase": "click",
+          "op": "click",
+          "basis_sequence": 1,
+          "text_requested": false,
+          "start_ms": 5519.191,
+          "end_ms": 5987.988,
+          "input_outcome": "dispatched",
+          "cleanup_outcome": "not_needed",
+          "observation_outcome": "available",
+          "crop_size": [
+            888,
+            356
+          ],
+          "embedded_icc_present": false,
+          "swatch_wh": {
+            "guard": [
+              32,
+              32
+            ],
+            "target": [
+              32,
+              32
+            ],
+            "anchor": [
+              16,
+              16
+            ]
+          },
+          "expected_target_patch_flat": true,
+          "expected_target_patch_rgb": [
+            255,
+            255,
+            255
+          ],
+          "status_checked": 11,
+          "palette_mode": "display_icc_719166ee",
+          "state": {
+            "focus": "TARGET",
+            "pointer": "TARGET",
+            "first": "PENDING",
+            "guard_clean": true,
+            "target_match": false,
+            "guard_empty": true,
+            "target_empty": true,
+            "target_down": true
+          },
+          "verified_ms": 6139.031,
+          "image_size": [
+            1920,
+            1080
+          ],
+          "sequence": 2
+        },
+        {
+          "phase": "text",
+          "op": "text_input",
+          "basis_sequence": 2,
+          "text_requested": true,
+          "start_ms": 6154.145,
+          "end_ms": 6636.626,
+          "input_outcome": "dispatched",
+          "cleanup_outcome": "not_needed",
+          "observation_outcome": "available",
+          "crop_size": [
+            888,
+            356
+          ],
+          "embedded_icc_present": false,
+          "swatch_wh": {
+            "guard": [
+              32,
+              32
+            ],
+            "target": [
+              32,
+              32
+            ],
+            "anchor": [
+              16,
+              16
+            ]
+          },
+          "expected_target_patch_flat": true,
+          "expected_target_patch_rgb": [
+            255,
+            255,
+            255
+          ],
+          "status_checked": 11,
+          "palette_mode": "display_icc_719166ee",
+          "state": {
+            "focus": "TARGET",
+            "pointer": "TARGET",
+            "first": "OK",
+            "guard_clean": true,
+            "target_match": true,
+            "guard_empty": true,
+            "target_empty": false,
+            "target_down": true
+          },
+          "verified_ms": 6788.402,
+          "image_size": [
+            1920,
+            1080
+          ],
+          "sequence": 3
+        }
+      ],
+      "setup_start_ms": 3087.904,
+      "recipe_advertised": true,
+      "fresh_challenge_verified": true,
+      "close": {
+        "state": "closed",
+        "cleanup_outcome": "released"
+      },
+      "end_ms": 6803.132
+    },
+    {
+      "app": "AppKit",
+      "arm": "B",
+      "negative": false,
+      "status": "matched",
+      "calls": [
+        {
+          "phase": "setup_observe",
+          "op": "observe",
+          "text_requested": false,
+          "start_ms": 7674.026,
+          "end_ms": 7831.013,
+          "crop_size": [
+            888,
+            356
+          ],
+          "embedded_icc_present": false,
+          "swatch_wh": {
+            "guard": [
+              32,
+              32
+            ],
+            "target": [
+              32,
+              32
+            ],
+            "anchor": [
+              16,
+              16
+            ]
+          },
+          "expected_target_patch_flat": true,
+          "expected_target_patch_rgb": [
+            255,
+            255,
+            255
+          ],
+          "status_checked": 11,
+          "palette_mode": "display_icc_719166ee",
+          "state": {
+            "focus": "GUARD",
+            "pointer": "TARGET",
+            "first": "PENDING",
+            "guard_clean": true,
+            "target_match": false,
+            "guard_empty": true,
+            "target_empty": true,
+            "target_down": false
+          },
+          "verified_ms": 7990.713,
+          "image_size": [
+            1920,
+            1080
+          ],
+          "sequence": 0
+        },
+        {
+          "phase": "setup_park",
+          "op": "move",
+          "basis_sequence": 0,
+          "text_requested": false,
+          "start_ms": 8010.257,
+          "end_ms": 8470.241,
+          "input_outcome": "dispatched",
+          "cleanup_outcome": "not_needed",
+          "observation_outcome": "available",
+          "crop_size": [
+            888,
+            356
+          ],
+          "embedded_icc_present": false,
+          "swatch_wh": {
+            "guard": [
+              32,
+              32
+            ],
+            "target": [
+              32,
+              32
+            ],
+            "anchor": [
+              16,
+              16
+            ]
+          },
+          "expected_target_patch_flat": true,
+          "expected_target_patch_rgb": [
+            255,
+            255,
+            255
+          ],
+          "status_checked": 11,
+          "palette_mode": "display_icc_719166ee",
+          "state": {
+            "focus": "GUARD",
+            "pointer": "GUARD",
+            "first": "PENDING",
+            "guard_clean": true,
+            "target_match": false,
+            "guard_empty": true,
+            "target_empty": true,
+            "target_down": false
+          },
+          "verified_ms": 8892.152,
+          "image_size": [
+            1920,
+            1080
+          ],
+          "sequence": 1
+        },
+        {
+          "phase": "before",
+          "op": "observe",
+          "text_requested": false,
+          "start_ms": 8962.144,
+          "end_ms": 9213.779,
+          "crop_size": [
+            888,
+            356
+          ],
+          "embedded_icc_present": false,
+          "swatch_wh": {
+            "guard": [
+              32,
+              32
+            ],
+            "target": [
+              32,
+              32
+            ],
+            "anchor": [
+              16,
+              16
+            ]
+          },
+          "expected_target_patch_flat": true,
+          "expected_target_patch_rgb": [
+            255,
+            255,
+            255
+          ],
+          "status_checked": 11,
+          "palette_mode": "display_icc_719166ee",
+          "state": {
+            "focus": "GUARD",
+            "pointer": "GUARD",
+            "first": "PENDING",
+            "guard_clean": true,
+            "target_match": false,
+            "guard_empty": true,
+            "target_empty": true,
+            "target_down": false
+          },
+          "verified_ms": 9403.975,
+          "image_size": [
+            1920,
+            1080
+          ],
+          "sequence": 1
+        },
+        {
+          "phase": "batch",
+          "op": "batch",
+          "basis_sequence": 1,
+          "text_requested": true,
+          "start_ms": 9420.456,
+          "end_ms": 10015.58,
+          "input_outcome": "dispatched",
+          "cleanup_outcome": "not_needed",
+          "observation_outcome": "available",
+          "items": [
+            {
+              "index": 0,
+              "kind": "click",
+              "input_outcome": "dispatched"
+            },
+            {
+              "index": 1,
+              "kind": "text_input",
+              "input_outcome": "dispatched"
+            }
+          ],
+          "crop_size": [
+            888,
+            356
+          ],
+          "embedded_icc_present": false,
+          "swatch_wh": {
+            "guard": [
+              32,
+              32
+            ],
+            "target": [
+              32,
+              32
+            ],
+            "anchor": [
+              16,
+              16
+            ]
+          },
+          "expected_target_patch_flat": true,
+          "expected_target_patch_rgb": [
+            255,
+            255,
+            255
+          ],
+          "status_checked": 11,
+          "palette_mode": "display_icc_719166ee",
+          "state": {
+            "focus": "TARGET",
+            "pointer": "TARGET",
+            "first": "OK",
+            "guard_clean": true,
+            "target_match": true,
+            "guard_empty": true,
+            "target_empty": false,
+            "target_down": true
+          },
+          "verified_ms": 10173.846,
+          "image_size": [
+            1920,
+            1080
+          ],
+          "sequence": 2
+        }
+      ],
+      "setup_start_ms": 6814.692,
+      "recipe_advertised": true,
+      "fresh_challenge_verified": true,
+      "close": {
+        "state": "closed",
+        "cleanup_outcome": "released"
+      },
+      "end_ms": 10235.804
+    },
+    {
+      "app": "AppKit",
+      "arm": "B",
+      "negative": false,
+      "status": "matched",
+      "calls": [
+        {
+          "phase": "setup_observe",
+          "op": "observe",
+          "text_requested": false,
+          "start_ms": 11104.183,
+          "end_ms": 11265.064,
+          "crop_size": [
+            888,
+            356
+          ],
+          "embedded_icc_present": false,
+          "swatch_wh": {
+            "guard": [
+              32,
+              32
+            ],
+            "target": [
+              32,
+              32
+            ],
+            "anchor": [
+              16,
+              16
+            ]
+          },
+          "expected_target_patch_flat": true,
+          "expected_target_patch_rgb": [
+            255,
+            255,
+            255
+          ],
+          "status_checked": 11,
+          "palette_mode": "display_icc_719166ee",
+          "state": {
+            "focus": "GUARD",
+            "pointer": "TARGET",
+            "first": "PENDING",
+            "guard_clean": true,
+            "target_match": false,
+            "guard_empty": true,
+            "target_empty": true,
+            "target_down": false
+          },
+          "verified_ms": 11423.614,
+          "image_size": [
+            1920,
+            1080
+          ],
+          "sequence": 0
+        },
+        {
+          "phase": "setup_park",
+          "op": "move",
+          "basis_sequence": 0,
+          "text_requested": false,
+          "start_ms": 11441.819,
+          "end_ms": 11904.293,
+          "input_outcome": "dispatched",
+          "cleanup_outcome": "not_needed",
+          "observation_outcome": "available",
+          "crop_size": [
+            888,
+            356
+          ],
+          "embedded_icc_present": false,
+          "swatch_wh": {
+            "guard": [
+              32,
+              32
+            ],
+            "target": [
+              32,
+              32
+            ],
+            "anchor": [
+              16,
+              16
+            ]
+          },
+          "expected_target_patch_flat": true,
+          "expected_target_patch_rgb": [
+            255,
+            255,
+            255
+          ],
+          "status_checked": 11,
+          "palette_mode": "display_icc_719166ee",
+          "state": {
+            "focus": "GUARD",
+            "pointer": "GUARD",
+            "first": "PENDING",
+            "guard_clean": true,
+            "target_match": false,
+            "guard_empty": true,
+            "target_empty": true,
+            "target_down": false
+          },
+          "verified_ms": 12057.874,
+          "image_size": [
+            1920,
+            1080
+          ],
+          "sequence": 1
+        },
+        {
+          "phase": "before",
+          "op": "observe",
+          "text_requested": false,
+          "start_ms": 12074.165,
+          "end_ms": 12297.49,
+          "crop_size": [
+            888,
+            356
+          ],
+          "embedded_icc_present": false,
+          "swatch_wh": {
+            "guard": [
+              32,
+              32
+            ],
+            "target": [
+              32,
+              32
+            ],
+            "anchor": [
+              16,
+              16
+            ]
+          },
+          "expected_target_patch_flat": true,
+          "expected_target_patch_rgb": [
+            255,
+            255,
+            255
+          ],
+          "status_checked": 11,
+          "palette_mode": "display_icc_719166ee",
+          "state": {
+            "focus": "GUARD",
+            "pointer": "GUARD",
+            "first": "PENDING",
+            "guard_clean": true,
+            "target_match": false,
+            "guard_empty": true,
+            "target_empty": true,
+            "target_down": false
+          },
+          "verified_ms": 12477.292,
+          "image_size": [
+            1920,
+            1080
+          ],
+          "sequence": 1
+        },
+        {
+          "phase": "batch",
+          "op": "batch",
+          "basis_sequence": 1,
+          "text_requested": true,
+          "start_ms": 12493.225,
+          "end_ms": 13074.562,
+          "input_outcome": "dispatched",
+          "cleanup_outcome": "not_needed",
+          "observation_outcome": "available",
+          "items": [
+            {
+              "index": 0,
+              "kind": "click",
+              "input_outcome": "dispatched"
+            },
+            {
+              "index": 1,
+              "kind": "text_input",
+              "input_outcome": "dispatched"
+            }
+          ],
+          "crop_size": [
+            888,
+            356
+          ],
+          "embedded_icc_present": false,
+          "swatch_wh": {
+            "guard": [
+              32,
+              32
+            ],
+            "target": [
+              32,
+              32
+            ],
+            "anchor": [
+              16,
+              16
+            ]
+          },
+          "expected_target_patch_flat": true,
+          "expected_target_patch_rgb": [
+            255,
+            255,
+            255
+          ],
+          "status_checked": 11,
+          "palette_mode": "display_icc_719166ee",
+          "state": {
+            "focus": "TARGET",
+            "pointer": "TARGET",
+            "first": "OK",
+            "guard_clean": true,
+            "target_match": true,
+            "guard_empty": true,
+            "target_empty": false,
+            "target_down": true
+          },
+          "verified_ms": 13227.281,
+          "image_size": [
+            1920,
+            1080
+          ],
+          "sequence": 2
+        }
+      ],
+      "setup_start_ms": 10246.467,
+      "recipe_advertised": true,
+      "fresh_challenge_verified": true,
+      "close": {
+        "state": "closed",
+        "cleanup_outcome": "released"
+      },
+      "end_ms": 13250.03
+    },
+    {
+      "app": "AppKit",
+      "arm": "A",
+      "negative": false,
+      "status": "matched",
+      "calls": [
+        {
+          "phase": "setup_observe",
+          "op": "observe",
+          "text_requested": false,
+          "start_ms": 14160.725,
+          "end_ms": 14304.676,
+          "crop_size": [
+            888,
+            356
+          ],
+          "embedded_icc_present": false,
+          "swatch_wh": {
+            "guard": [
+              32,
+              32
+            ],
+            "target": [
+              32,
+              32
+            ],
+            "anchor": [
+              16,
+              16
+            ]
+          },
+          "expected_target_patch_flat": true,
+          "expected_target_patch_rgb": [
+            255,
+            255,
+            255
+          ],
+          "status_checked": 11,
+          "palette_mode": "display_icc_719166ee",
+          "state": {
+            "focus": "GUARD",
+            "pointer": "TARGET",
+            "first": "PENDING",
+            "guard_clean": true,
+            "target_match": false,
+            "guard_empty": true,
+            "target_empty": true,
+            "target_down": false
+          },
+          "verified_ms": 14485.388,
+          "image_size": [
+            1920,
+            1080
+          ],
+          "sequence": 0
+        },
+        {
+          "phase": "setup_park",
+          "op": "move",
+          "basis_sequence": 0,
+          "text_requested": false,
+          "start_ms": 14505.595,
+          "end_ms": 14954.177,
+          "input_outcome": "dispatched",
+          "cleanup_outcome": "not_needed",
+          "observation_outcome": "available",
+          "crop_size": [
+            888,
+            356
+          ],
+          "embedded_icc_present": false,
+          "swatch_wh": {
+            "guard": [
+              32,
+              32
+            ],
+            "target": [
+              32,
+              32
+            ],
+            "anchor": [
+              16,
+              16
+            ]
+          },
+          "expected_target_patch_flat": true,
+          "expected_target_patch_rgb": [
+            255,
+            255,
+            255
+          ],
+          "status_checked": 11,
+          "palette_mode": "display_icc_719166ee",
+          "state": {
+            "focus": "GUARD",
+            "pointer": "GUARD",
+            "first": "PENDING",
+            "guard_clean": true,
+            "target_match": false,
+            "guard_empty": true,
+            "target_empty": true,
+            "target_down": false
+          },
+          "verified_ms": 15108.973,
+          "image_size": [
+            1920,
+            1080
+          ],
+          "sequence": 1
+        },
+        {
+          "phase": "before",
+          "op": "observe",
+          "text_requested": false,
+          "start_ms": 15126.601,
+          "end_ms": 15281.344,
+          "crop_size": [
+            888,
+            356
+          ],
+          "embedded_icc_present": false,
+          "swatch_wh": {
+            "guard": [
+              32,
+              32
+            ],
+            "target": [
+              32,
+              32
+            ],
+            "anchor": [
+              16,
+              16
+            ]
+          },
+          "expected_target_patch_flat": true,
+          "expected_target_patch_rgb": [
+            255,
+            255,
+            255
+          ],
+          "status_checked": 11,
+          "palette_mode": "display_icc_719166ee",
+          "state": {
+            "focus": "GUARD",
+            "pointer": "GUARD",
+            "first": "PENDING",
+            "guard_clean": true,
+            "target_match": false,
+            "guard_empty": true,
+            "target_empty": true,
+            "target_down": false
+          },
+          "verified_ms": 15444.982,
+          "image_size": [
+            1920,
+            1080
+          ],
+          "sequence": 1
+        },
+        {
+          "phase": "click",
+          "op": "click",
+          "basis_sequence": 1,
+          "text_requested": false,
+          "start_ms": 15471.103,
+          "end_ms": 15923.994,
+          "input_outcome": "dispatched",
+          "cleanup_outcome": "not_needed",
+          "observation_outcome": "available",
+          "crop_size": [
+            888,
+            356
+          ],
+          "embedded_icc_present": false,
+          "swatch_wh": {
+            "guard": [
+              32,
+              32
+            ],
+            "target": [
+              32,
+              32
+            ],
+            "anchor": [
+              16,
+              16
+            ]
+          },
+          "expected_target_patch_flat": true,
+          "expected_target_patch_rgb": [
+            255,
+            255,
+            255
+          ],
+          "status_checked": 11,
+          "palette_mode": "display_icc_719166ee",
+          "state": {
+            "focus": "TARGET",
+            "pointer": "TARGET",
+            "first": "PENDING",
+            "guard_clean": true,
+            "target_match": false,
+            "guard_empty": true,
+            "target_empty": true,
+            "target_down": true
+          },
+          "verified_ms": 16078.546,
+          "image_size": [
+            1920,
+            1080
+          ],
+          "sequence": 2
+        },
+        {
+          "phase": "text",
+          "op": "text_input",
+          "basis_sequence": 2,
+          "text_requested": true,
+          "start_ms": 16103.968,
+          "end_ms": 16616.075,
+          "input_outcome": "dispatched",
+          "cleanup_outcome": "not_needed",
+          "observation_outcome": "available",
+          "crop_size": [
+            888,
+            356
+          ],
+          "embedded_icc_present": false,
+          "swatch_wh": {
+            "guard": [
+              32,
+              32
+            ],
+            "target": [
+              32,
+              32
+            ],
+            "anchor": [
+              16,
+              16
+            ]
+          },
+          "expected_target_patch_flat": true,
+          "expected_target_patch_rgb": [
+            255,
+            255,
+            255
+          ],
+          "status_checked": 11,
+          "palette_mode": "display_icc_719166ee",
+          "state": {
+            "focus": "TARGET",
+            "pointer": "TARGET",
+            "first": "OK",
+            "guard_clean": true,
+            "target_match": true,
+            "guard_empty": true,
+            "target_empty": false,
+            "target_down": true
+          },
+          "verified_ms": 16780.344,
+          "image_size": [
+            1920,
+            1080
+          ],
+          "sequence": 3
+        }
+      ],
+      "setup_start_ms": 13261.18,
+      "recipe_advertised": true,
+      "fresh_challenge_verified": true,
+      "close": {
+        "state": "closed",
+        "cleanup_outcome": "released"
+      },
+      "end_ms": 16834.63
+    },
+    {
+      "app": "AppKit",
+      "arm": "A",
+      "negative": false,
+      "status": "matched",
+      "calls": [
+        {
+          "phase": "setup_observe",
+          "op": "observe",
+          "text_requested": false,
+          "start_ms": 17708.717,
+          "end_ms": 17857.419,
+          "crop_size": [
+            888,
+            356
+          ],
+          "embedded_icc_present": false,
+          "swatch_wh": {
+            "guard": [
+              32,
+              32
+            ],
+            "target": [
+              32,
+              32
+            ],
+            "anchor": [
+              16,
+              16
+            ]
+          },
+          "expected_target_patch_flat": true,
+          "expected_target_patch_rgb": [
+            255,
+            255,
+            255
+          ],
+          "status_checked": 11,
+          "palette_mode": "display_icc_719166ee",
+          "state": {
+            "focus": "GUARD",
+            "pointer": "TARGET",
+            "first": "PENDING",
+            "guard_clean": true,
+            "target_match": false,
+            "guard_empty": true,
+            "target_empty": true,
+            "target_down": false
+          },
+          "verified_ms": 18024.19,
+          "image_size": [
+            1920,
+            1080
+          ],
+          "sequence": 0
+        },
+        {
+          "phase": "setup_park",
+          "op": "move",
+          "basis_sequence": 0,
+          "text_requested": false,
+          "start_ms": 18045.348,
+          "end_ms": 18488.577,
+          "input_outcome": "dispatched",
+          "cleanup_outcome": "not_needed",
+          "observation_outcome": "available",
+          "crop_size": [
+            888,
+            356
+          ],
+          "embedded_icc_present": false,
+          "swatch_wh": {
+            "guard": [
+              32,
+              32
+            ],
+            "target": [
+              32,
+              32
+            ],
+            "anchor": [
+              16,
+              16
+            ]
+          },
+          "expected_target_patch_flat": true,
+          "expected_target_patch_rgb": [
+            255,
+            255,
+            255
+          ],
+          "status_checked": 11,
+          "palette_mode": "display_icc_719166ee",
+          "state": {
+            "focus": "GUARD",
+            "pointer": "GUARD",
+            "first": "PENDING",
+            "guard_clean": true,
+            "target_match": false,
+            "guard_empty": true,
+            "target_empty": true,
+            "target_down": false
+          },
+          "verified_ms": 18643.287,
+          "image_size": [
+            1920,
+            1080
+          ],
+          "sequence": 1
+        },
+        {
+          "phase": "before",
+          "op": "observe",
+          "text_requested": false,
+          "start_ms": 18661.577,
+          "end_ms": 18821.438,
+          "crop_size": [
+            888,
+            356
+          ],
+          "embedded_icc_present": false,
+          "swatch_wh": {
+            "guard": [
+              32,
+              32
+            ],
+            "target": [
+              32,
+              32
+            ],
+            "anchor": [
+              16,
+              16
+            ]
+          },
+          "expected_target_patch_flat": true,
+          "expected_target_patch_rgb": [
+            255,
+            255,
+            255
+          ],
+          "status_checked": 11,
+          "palette_mode": "display_icc_719166ee",
+          "state": {
+            "focus": "GUARD",
+            "pointer": "GUARD",
+            "first": "PENDING",
+            "guard_clean": true,
+            "target_match": false,
+            "guard_empty": true,
+            "target_empty": true,
+            "target_down": false
+          },
+          "verified_ms": 18973.282,
+          "image_size": [
+            1920,
+            1080
+          ],
+          "sequence": 1
+        },
+        {
+          "phase": "click",
+          "op": "click",
+          "basis_sequence": 1,
+          "text_requested": false,
+          "start_ms": 18991.752,
+          "end_ms": 19595.23,
+          "input_outcome": "dispatched",
+          "cleanup_outcome": "not_needed",
+          "observation_outcome": "available",
+          "crop_size": [
+            888,
+            356
+          ],
+          "embedded_icc_present": false,
+          "swatch_wh": {
+            "guard": [
+              32,
+              32
+            ],
+            "target": [
+              32,
+              32
+            ],
+            "anchor": [
+              16,
+              16
+            ]
+          },
+          "expected_target_patch_flat": true,
+          "expected_target_patch_rgb": [
+            255,
+            255,
+            255
+          ],
+          "status_checked": 11,
+          "palette_mode": "display_icc_719166ee",
+          "state": {
+            "focus": "TARGET",
+            "pointer": "TARGET",
+            "first": "PENDING",
+            "guard_clean": true,
+            "target_match": false,
+            "guard_empty": true,
+            "target_empty": true,
+            "target_down": true
+          },
+          "verified_ms": 19767.502,
+          "image_size": [
+            1920,
+            1080
+          ],
+          "sequence": 2
+        },
+        {
+          "phase": "text",
+          "op": "text_input",
+          "basis_sequence": 2,
+          "text_requested": true,
+          "start_ms": 19787.267,
+          "end_ms": 20248.859,
+          "input_outcome": "dispatched",
+          "cleanup_outcome": "not_needed",
+          "observation_outcome": "available",
+          "crop_size": [
+            888,
+            356
+          ],
+          "embedded_icc_present": false,
+          "swatch_wh": {
+            "guard": [
+              32,
+              32
+            ],
+            "target": [
+              32,
+              32
+            ],
+            "anchor": [
+              16,
+              16
+            ]
+          },
+          "expected_target_patch_flat": true,
+          "expected_target_patch_rgb": [
+            255,
+            255,
+            255
+          ],
+          "status_checked": 11,
+          "palette_mode": "display_icc_719166ee",
+          "state": {
+            "focus": "TARGET",
+            "pointer": "TARGET",
+            "first": "OK",
+            "guard_clean": true,
+            "target_match": true,
+            "guard_empty": true,
+            "target_empty": false,
+            "target_down": true
+          },
+          "verified_ms": 20403.576,
+          "image_size": [
+            1920,
+            1080
+          ],
+          "sequence": 3
+        }
+      ],
+      "setup_start_ms": 16845.945,
+      "recipe_advertised": true,
+      "fresh_challenge_verified": true,
+      "close": {
+        "state": "closed",
+        "cleanup_outcome": "released"
+      },
+      "end_ms": 20414.029
+    },
+    {
+      "app": "AppKit",
+      "arm": "B",
+      "negative": false,
+      "status": "matched",
+      "calls": [
+        {
+          "phase": "setup_observe",
+          "op": "observe",
+          "text_requested": false,
+          "start_ms": 21331.252,
+          "end_ms": 21488.731,
+          "crop_size": [
+            888,
+            356
+          ],
+          "embedded_icc_present": false,
+          "swatch_wh": {
+            "guard": [
+              32,
+              32
+            ],
+            "target": [
+              32,
+              32
+            ],
+            "anchor": [
+              16,
+              16
+            ]
+          },
+          "expected_target_patch_flat": true,
+          "expected_target_patch_rgb": [
+            255,
+            255,
+            255
+          ],
+          "status_checked": 11,
+          "palette_mode": "display_icc_719166ee",
+          "state": {
+            "focus": "GUARD",
+            "pointer": "TARGET",
+            "first": "PENDING",
+            "guard_clean": true,
+            "target_match": false,
+            "guard_empty": true,
+            "target_empty": true,
+            "target_down": false
+          },
+          "verified_ms": 21652.09,
+          "image_size": [
+            1920,
+            1080
+          ],
+          "sequence": 0
+        },
+        {
+          "phase": "setup_park",
+          "op": "move",
+          "basis_sequence": 0,
+          "text_requested": false,
+          "start_ms": 21672.145,
+          "end_ms": 22141.749,
+          "input_outcome": "dispatched",
+          "cleanup_outcome": "not_needed",
+          "observation_outcome": "available",
+          "crop_size": [
+            888,
+            356
+          ],
+          "embedded_icc_present": false,
+          "swatch_wh": {
+            "guard": [
+              32,
+              32
+            ],
+            "target": [
+              32,
+              32
+            ],
+            "anchor": [
+              16,
+              16
+            ]
+          },
+          "expected_target_patch_flat": true,
+          "expected_target_patch_rgb": [
+            255,
+            255,
+            255
+          ],
+          "status_checked": 11,
+          "palette_mode": "display_icc_719166ee",
+          "state": {
+            "focus": "GUARD",
+            "pointer": "GUARD",
+            "first": "PENDING",
+            "guard_clean": true,
+            "target_match": false,
+            "guard_empty": true,
+            "target_empty": true,
+            "target_down": false
+          },
+          "verified_ms": 22300.319,
+          "image_size": [
+            1920,
+            1080
+          ],
+          "sequence": 1
+        },
+        {
+          "phase": "before",
+          "op": "observe",
+          "text_requested": false,
+          "start_ms": 22321.592,
+          "end_ms": 22506.814,
+          "crop_size": [
+            888,
+            356
+          ],
+          "embedded_icc_present": false,
+          "swatch_wh": {
+            "guard": [
+              32,
+              32
+            ],
+            "target": [
+              32,
+              32
+            ],
+            "anchor": [
+              16,
+              16
+            ]
+          },
+          "expected_target_patch_flat": true,
+          "expected_target_patch_rgb": [
+            255,
+            255,
+            255
+          ],
+          "status_checked": 11,
+          "palette_mode": "display_icc_719166ee",
+          "state": {
+            "focus": "GUARD",
+            "pointer": "GUARD",
+            "first": "PENDING",
+            "guard_clean": true,
+            "target_match": false,
+            "guard_empty": true,
+            "target_empty": true,
+            "target_down": false
+          },
+          "verified_ms": 22662.756,
+          "image_size": [
+            1920,
+            1080
+          ],
+          "sequence": 1
+        },
+        {
+          "phase": "batch",
+          "op": "batch",
+          "basis_sequence": 1,
+          "text_requested": true,
+          "start_ms": 22685.741,
+          "end_ms": 23273.956,
+          "input_outcome": "dispatched",
+          "cleanup_outcome": "not_needed",
+          "observation_outcome": "available",
+          "items": [
+            {
+              "index": 0,
+              "kind": "click",
+              "input_outcome": "dispatched"
+            },
+            {
+              "index": 1,
+              "kind": "text_input",
+              "input_outcome": "dispatched"
+            }
+          ],
+          "crop_size": [
+            888,
+            356
+          ],
+          "embedded_icc_present": false,
+          "swatch_wh": {
+            "guard": [
+              32,
+              32
+            ],
+            "target": [
+              32,
+              32
+            ],
+            "anchor": [
+              16,
+              16
+            ]
+          },
+          "expected_target_patch_flat": true,
+          "expected_target_patch_rgb": [
+            255,
+            255,
+            255
+          ],
+          "status_checked": 11,
+          "palette_mode": "display_icc_719166ee",
+          "state": {
+            "focus": "TARGET",
+            "pointer": "TARGET",
+            "first": "OK",
+            "guard_clean": true,
+            "target_match": true,
+            "guard_empty": true,
+            "target_empty": false,
+            "target_down": true
+          },
+          "verified_ms": 23426.82,
+          "image_size": [
+            1920,
+            1080
+          ],
+          "sequence": 2
+        }
+      ],
+      "setup_start_ms": 20424.903,
+      "recipe_advertised": true,
+      "fresh_challenge_verified": true,
+      "close": {
+        "state": "closed",
+        "cleanup_outcome": "released"
+      },
+      "end_ms": 23442.797
+    },
+    {
+      "app": "AppKit",
+      "arm": "B",
+      "negative": false,
+      "status": "matched",
+      "calls": [
+        {
+          "phase": "setup_observe",
+          "op": "observe",
+          "text_requested": false,
+          "start_ms": 24379.144,
+          "end_ms": 24520.158,
+          "crop_size": [
+            888,
+            356
+          ],
+          "embedded_icc_present": false,
+          "swatch_wh": {
+            "guard": [
+              32,
+              32
+            ],
+            "target": [
+              32,
+              32
+            ],
+            "anchor": [
+              16,
+              16
+            ]
+          },
+          "expected_target_patch_flat": true,
+          "expected_target_patch_rgb": [
+            255,
+            255,
+            255
+          ],
+          "status_checked": 11,
+          "palette_mode": "display_icc_719166ee",
+          "state": {
+            "focus": "GUARD",
+            "pointer": "TARGET",
+            "first": "PENDING",
+            "guard_clean": true,
+            "target_match": false,
+            "guard_empty": true,
+            "target_empty": true,
+            "target_down": false
+          },
+          "verified_ms": 24677.625,
+          "image_size": [
+            1920,
+            1080
+          ],
+          "sequence": 0
+        },
+        {
+          "phase": "setup_park",
+          "op": "move",
+          "basis_sequence": 0,
+          "text_requested": false,
+          "start_ms": 24698.324,
+          "end_ms": 25154.151,
+          "input_outcome": "dispatched",
+          "cleanup_outcome": "not_needed",
+          "observation_outcome": "available",
+          "crop_size": [
+            888,
+            356
+          ],
+          "embedded_icc_present": false,
+          "swatch_wh": {
+            "guard": [
+              32,
+              32
+            ],
+            "target": [
+              32,
+              32
+            ],
+            "anchor": [
+              16,
+              16
+            ]
+          },
+          "expected_target_patch_flat": true,
+          "expected_target_patch_rgb": [
+            255,
+            255,
+            255
+          ],
+          "status_checked": 11,
+          "palette_mode": "display_icc_719166ee",
+          "state": {
+            "focus": "GUARD",
+            "pointer": "GUARD",
+            "first": "PENDING",
+            "guard_clean": true,
+            "target_match": false,
+            "guard_empty": true,
+            "target_empty": true,
+            "target_down": false
+          },
+          "verified_ms": 25309.346,
+          "image_size": [
+            1920,
+            1080
+          ],
+          "sequence": 1
+        },
+        {
+          "phase": "before",
+          "op": "observe",
+          "text_requested": false,
+          "start_ms": 25327.613,
+          "end_ms": 25489.98,
+          "crop_size": [
+            888,
+            356
+          ],
+          "embedded_icc_present": false,
+          "swatch_wh": {
+            "guard": [
+              32,
+              32
+            ],
+            "target": [
+              32,
+              32
+            ],
+            "anchor": [
+              16,
+              16
+            ]
+          },
+          "expected_target_patch_flat": true,
+          "expected_target_patch_rgb": [
+            255,
+            255,
+            255
+          ],
+          "status_checked": 11,
+          "palette_mode": "display_icc_719166ee",
+          "state": {
+            "focus": "GUARD",
+            "pointer": "GUARD",
+            "first": "PENDING",
+            "guard_clean": true,
+            "target_match": false,
+            "guard_empty": true,
+            "target_empty": true,
+            "target_down": false
+          },
+          "verified_ms": 25642.854,
+          "image_size": [
+            1920,
+            1080
+          ],
+          "sequence": 1
+        },
+        {
+          "phase": "batch",
+          "op": "batch",
+          "basis_sequence": 1,
+          "text_requested": true,
+          "start_ms": 25660.493,
+          "end_ms": 26240.641,
+          "input_outcome": "dispatched",
+          "cleanup_outcome": "not_needed",
+          "observation_outcome": "available",
+          "items": [
+            {
+              "index": 0,
+              "kind": "click",
+              "input_outcome": "dispatched"
+            },
+            {
+              "index": 1,
+              "kind": "text_input",
+              "input_outcome": "dispatched"
+            }
+          ],
+          "crop_size": [
+            888,
+            356
+          ],
+          "embedded_icc_present": false,
+          "swatch_wh": {
+            "guard": [
+              32,
+              32
+            ],
+            "target": [
+              32,
+              32
+            ],
+            "anchor": [
+              16,
+              16
+            ]
+          },
+          "expected_target_patch_flat": true,
+          "expected_target_patch_rgb": [
+            255,
+            255,
+            255
+          ],
+          "status_checked": 11,
+          "palette_mode": "display_icc_719166ee",
+          "state": {
+            "focus": "TARGET",
+            "pointer": "TARGET",
+            "first": "OK",
+            "guard_clean": true,
+            "target_match": true,
+            "guard_empty": true,
+            "target_empty": false,
+            "target_down": true
+          },
+          "verified_ms": 26398.193,
+          "image_size": [
+            1920,
+            1080
+          ],
+          "sequence": 2
+        }
+      ],
+      "setup_start_ms": 23455.818,
+      "recipe_advertised": true,
+      "fresh_challenge_verified": true,
+      "close": {
+        "state": "closed",
+        "cleanup_outcome": "released"
+      },
+      "end_ms": 26418.432
+    },
+    {
+      "app": "AppKit",
+      "arm": "A",
+      "negative": false,
+      "status": "matched",
+      "calls": [
+        {
+          "phase": "setup_observe",
+          "op": "observe",
+          "text_requested": false,
+          "start_ms": 27328.096,
+          "end_ms": 27466.036,
+          "crop_size": [
+            888,
+            356
+          ],
+          "embedded_icc_present": false,
+          "swatch_wh": {
+            "guard": [
+              32,
+              32
+            ],
+            "target": [
+              32,
+              32
+            ],
+            "anchor": [
+              16,
+              16
+            ]
+          },
+          "expected_target_patch_flat": true,
+          "expected_target_patch_rgb": [
+            255,
+            255,
+            255
+          ],
+          "status_checked": 11,
+          "palette_mode": "display_icc_719166ee",
+          "state": {
+            "focus": "GUARD",
+            "pointer": "TARGET",
+            "first": "PENDING",
+            "guard_clean": true,
+            "target_match": false,
+            "guard_empty": true,
+            "target_empty": true,
+            "target_down": false
+          },
+          "verified_ms": 27624.852,
+          "image_size": [
+            1920,
+            1080
+          ],
+          "sequence": 0
+        },
+        {
+          "phase": "setup_park",
+          "op": "move",
+          "basis_sequence": 0,
+          "text_requested": false,
+          "start_ms": 27645.669,
+          "end_ms": 28105.939,
+          "input_outcome": "dispatched",
+          "cleanup_outcome": "not_needed",
+          "observation_outcome": "available",
+          "crop_size": [
+            888,
+            356
+          ],
+          "embedded_icc_present": false,
+          "swatch_wh": {
+            "guard": [
+              32,
+              32
+            ],
+            "target": [
+              32,
+              32
+            ],
+            "anchor": [
+              16,
+              16
+            ]
+          },
+          "expected_target_patch_flat": true,
+          "expected_target_patch_rgb": [
+            255,
+            255,
+            255
+          ],
+          "status_checked": 11,
+          "palette_mode": "display_icc_719166ee",
+          "state": {
+            "focus": "GUARD",
+            "pointer": "GUARD",
+            "first": "PENDING",
+            "guard_clean": true,
+            "target_match": false,
+            "guard_empty": true,
+            "target_empty": true,
+            "target_down": false
+          },
+          "verified_ms": 28259.202,
+          "image_size": [
+            1920,
+            1080
+          ],
+          "sequence": 1
+        },
+        {
+          "phase": "before",
+          "op": "observe",
+          "text_requested": false,
+          "start_ms": 28276.95,
+          "end_ms": 28430.347,
+          "crop_size": [
+            888,
+            356
+          ],
+          "embedded_icc_present": false,
+          "swatch_wh": {
+            "guard": [
+              32,
+              32
+            ],
+            "target": [
+              32,
+              32
+            ],
+            "anchor": [
+              16,
+              16
+            ]
+          },
+          "expected_target_patch_flat": true,
+          "expected_target_patch_rgb": [
+            255,
+            255,
+            255
+          ],
+          "status_checked": 11,
+          "palette_mode": "display_icc_719166ee",
+          "state": {
+            "focus": "GUARD",
+            "pointer": "GUARD",
+            "first": "PENDING",
+            "guard_clean": true,
+            "target_match": false,
+            "guard_empty": true,
+            "target_empty": true,
+            "target_down": false
+          },
+          "verified_ms": 28594.669,
+          "image_size": [
+            1920,
+            1080
+          ],
+          "sequence": 1
+        },
+        {
+          "phase": "click",
+          "op": "click",
+          "basis_sequence": 1,
+          "text_requested": false,
+          "start_ms": 28619.72,
+          "end_ms": 29093.348,
+          "input_outcome": "dispatched",
+          "cleanup_outcome": "not_needed",
+          "observation_outcome": "available",
+          "crop_size": [
+            888,
+            356
+          ],
+          "embedded_icc_present": false,
+          "swatch_wh": {
+            "guard": [
+              32,
+              32
+            ],
+            "target": [
+              32,
+              32
+            ],
+            "anchor": [
+              16,
+              16
+            ]
+          },
+          "expected_target_patch_flat": true,
+          "expected_target_patch_rgb": [
+            255,
+            255,
+            255
+          ],
+          "status_checked": 11,
+          "palette_mode": "display_icc_719166ee",
+          "state": {
+            "focus": "TARGET",
+            "pointer": "TARGET",
+            "first": "PENDING",
+            "guard_clean": true,
+            "target_match": false,
+            "guard_empty": true,
+            "target_empty": true,
+            "target_down": true
+          },
+          "verified_ms": 29257.756,
+          "image_size": [
+            1920,
+            1080
+          ],
+          "sequence": 2
+        },
+        {
+          "phase": "text",
+          "op": "text_input",
+          "basis_sequence": 2,
+          "text_requested": true,
+          "start_ms": 29275.369,
+          "end_ms": 30017.14,
+          "input_outcome": "dispatched",
+          "cleanup_outcome": "not_needed",
+          "observation_outcome": "available",
+          "crop_size": [
+            888,
+            356
+          ],
+          "embedded_icc_present": false,
+          "swatch_wh": {
+            "guard": [
+              32,
+              32
+            ],
+            "target": [
+              32,
+              32
+            ],
+            "anchor": [
+              16,
+              16
+            ]
+          },
+          "expected_target_patch_flat": true,
+          "expected_target_patch_rgb": [
+            255,
+            255,
+            255
+          ],
+          "status_checked": 11,
+          "palette_mode": "display_icc_719166ee",
+          "state": {
+            "focus": "TARGET",
+            "pointer": "TARGET",
+            "first": "OK",
+            "guard_clean": true,
+            "target_match": true,
+            "guard_empty": true,
+            "target_empty": false,
+            "target_down": true
+          },
+          "verified_ms": 30196.296,
+          "image_size": [
+            1920,
+            1080
+          ],
+          "sequence": 3
+        }
+      ],
+      "setup_start_ms": 26429.763,
+      "recipe_advertised": true,
+      "fresh_challenge_verified": true,
+      "close": {
+        "state": "closed",
+        "cleanup_outcome": "released"
+      },
+      "end_ms": 30235.682
+    },
+    {
+      "app": "AppKit",
+      "arm": "A",
+      "negative": true,
+      "status": "withheld",
+      "calls": [
+        {
+          "phase": "setup_observe",
+          "op": "observe",
+          "text_requested": false,
+          "start_ms": 31156.401,
+          "end_ms": 31321.431,
+          "crop_size": [
+            888,
+            356
+          ],
+          "embedded_icc_present": false,
+          "swatch_wh": {
+            "guard": [
+              32,
+              32
+            ],
+            "target": [
+              32,
+              32
+            ],
+            "anchor": [
+              16,
+              16
+            ]
+          },
+          "expected_target_patch_flat": true,
+          "expected_target_patch_rgb": [
+            255,
+            255,
+            255
+          ],
+          "status_checked": 11,
+          "palette_mode": "display_icc_719166ee",
+          "state": {
+            "focus": "GUARD",
+            "pointer": "TARGET",
+            "first": "PENDING",
+            "guard_clean": true,
+            "target_match": false,
+            "guard_empty": true,
+            "target_empty": true,
+            "target_down": false
+          },
+          "verified_ms": 31481.488,
+          "image_size": [
+            1920,
+            1080
+          ],
+          "sequence": 0
+        },
+        {
+          "phase": "setup_park",
+          "op": "move",
+          "basis_sequence": 0,
+          "text_requested": false,
+          "start_ms": 31505.076,
+          "end_ms": 31961.505,
+          "input_outcome": "dispatched",
+          "cleanup_outcome": "not_needed",
+          "observation_outcome": "available",
+          "crop_size": [
+            888,
+            356
+          ],
+          "embedded_icc_present": false,
+          "swatch_wh": {
+            "guard": [
+              32,
+              32
+            ],
+            "target": [
+              32,
+              32
+            ],
+            "anchor": [
+              16,
+              16
+            ]
+          },
+          "expected_target_patch_flat": true,
+          "expected_target_patch_rgb": [
+            255,
+            255,
+            255
+          ],
+          "status_checked": 11,
+          "palette_mode": "display_icc_719166ee",
+          "state": {
+            "focus": "GUARD",
+            "pointer": "GUARD",
+            "first": "PENDING",
+            "guard_clean": true,
+            "target_match": false,
+            "guard_empty": true,
+            "target_empty": true,
+            "target_down": false
+          },
+          "verified_ms": 32136.015,
+          "image_size": [
+            1920,
+            1080
+          ],
+          "sequence": 1
+        },
+        {
+          "phase": "before",
+          "op": "observe",
+          "text_requested": false,
+          "start_ms": 32152.661,
+          "end_ms": 32295.104,
+          "crop_size": [
+            888,
+            356
+          ],
+          "embedded_icc_present": false,
+          "swatch_wh": {
+            "guard": [
+              32,
+              32
+            ],
+            "target": [
+              32,
+              32
+            ],
+            "anchor": [
+              16,
+              16
+            ]
+          },
+          "expected_target_patch_flat": true,
+          "expected_target_patch_rgb": [
+            255,
+            255,
+            255
+          ],
+          "status_checked": 11,
+          "palette_mode": "display_icc_719166ee",
+          "state": {
+            "focus": "GUARD",
+            "pointer": "GUARD",
+            "first": "PENDING",
+            "guard_clean": true,
+            "target_match": false,
+            "guard_empty": true,
+            "target_empty": true,
+            "target_down": false
+          },
+          "verified_ms": 32453.818,
+          "image_size": [
+            1920,
+            1080
+          ],
+          "sequence": 1
+        },
+        {
+          "phase": "click",
+          "op": "click",
+          "basis_sequence": 1,
+          "text_requested": false,
+          "start_ms": 32470.01,
+          "end_ms": 32932.26,
+          "input_outcome": "dispatched",
+          "cleanup_outcome": "not_needed",
+          "observation_outcome": "available",
+          "crop_size": [
+            888,
+            356
+          ],
+          "embedded_icc_present": false,
+          "swatch_wh": {
+            "guard": [
+              32,
+              32
+            ],
+            "target": [
+              32,
+              32
+            ],
+            "anchor": [
+              16,
+              16
+            ]
+          },
+          "expected_target_patch_flat": true,
+          "expected_target_patch_rgb": [
+            255,
+            255,
+            255
+          ],
+          "status_checked": 11,
+          "palette_mode": "display_icc_719166ee",
+          "state": {
+            "focus": "GUARD",
+            "pointer": "TARGET",
+            "first": "PENDING",
+            "guard_clean": true,
+            "target_match": false,
+            "guard_empty": true,
+            "target_empty": true,
+            "target_down": true
+          },
+          "verified_ms": 33087.282,
+          "image_size": [
+            1920,
+            1080
+          ],
+          "sequence": 2
+        }
+      ],
+      "setup_start_ms": 30249.087,
+      "recipe_advertised": true,
+      "fresh_challenge_verified": true,
+      "close": {
+        "state": "closed",
+        "cleanup_outcome": "released"
+      },
+      "end_ms": 33103.434
+    }
+  ],
+  "finished": true
+}

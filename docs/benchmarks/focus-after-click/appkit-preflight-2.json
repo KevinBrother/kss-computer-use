@@ -1,0 +1,55 @@
+{
+  "transport": "direct stdio macOS",
+  "release": "f6483ddd9595b3c4b8804d98f4d036aeed6adfc58e8eabf5bc583c6101295449",
+  "fixture_sha256": {
+    "AppKit": "6157cc85e62bcabe9cc9292e01106a914c94002e0e859af2591410f3ddfb79ff"
+  },
+  "collector_sha256": {
+    "live_pixels.py": "a1a83f8b8062dbe099b98dbb023f683dece817f2ed811c77d33f38157a54b6fc",
+    "live_guard.py": "4e4f8a75f29fe2758d4602bb41af7a44fda95c1227d06734830ccf28ba12722a",
+    "live.py": "3fde56310e6d5c3a50854c346c22c82f48ce8e04cf8bbf1d7b2f40252c558738"
+  },
+  "preflight": true,
+  "clock": "milliseconds monotonic from process epoch",
+  "operator": "deterministic fixture-visible classifier; no model calls",
+  "rows": [
+    {
+      "app": "AppKit",
+      "arm": "A",
+      "negative": false,
+      "status": "stopped",
+      "calls": [
+        {
+          "phase": "setup_observe",
+          "op": "observe",
+          "text_requested": false,
+          "start_ms": 3846.078,
+          "end_ms": 4162.127,
+          "swatch_wh": {
+            "guard": [
+              34,
+              34
+            ]
+          }
+        }
+      ],
+      "setup_start_ms": 2923.249,
+      "recipe_advertised": true,
+      "close": {
+        "state": "closed",
+        "cleanup_outcome": "released"
+      },
+      "reason": "target_missing",
+      "end_ms": 4282.225
+    },
+    {
+      "app": "AppKit",
+      "arm": "A",
+      "negative": true,
+      "status": "not_attempted",
+      "calls": []
+    }
+  ],
+  "reason": "target_missing",
+  "finished": false
+}

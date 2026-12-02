@@ -29,7 +29,7 @@
 {"kind":"batch","actions":[{"kind":"click","position":[320,210]},{"kind":"text_input","text":"QRTV-4821"}]}
 ~~~
 
-只接受此顺序的一次左键单击与一段原生单行文本，不允许再接回车、Tab、第二次点击或提交。截图前后和每个输入事件前会核对前台应用实例；无法核对或应用已切换则停止，返回 `foreground_unverified`。**这不锁定窗口，也不能确认同一应用中的字段已聚焦。** 不用于密码、真实客户数据、发送消息、命令行或不确定的控件。末图要核对目标文本完整、相邻框未被改动；若焦点必须先确认，仍用两次单步，看第一步已返回的图再输入。见[对照结果与适用边界](docs/macos-click-text.md)及[无网络双字段夹具](examples/acceptance/click-text/README.md)。
+只接受此顺序的一次左键单击与一段原生单行文本，不允许再接回车、Tab、第二次点击或提交。截图前后和每个输入事件前会核对前台应用实例；无法核对或应用已切换则停止，返回 `foreground_unverified`。**这不锁定窗口，也不能确认同一应用中的字段已聚焦。** 不用于密码、真实客户数据、发送消息、命令行或不确定的控件。末图要核对目标文本完整、相邻框未被改动；若焦点必须先确认，仍用两次单步，看第一步已返回的图再输入。见[对照结果与适用边界](docs/macos-click-text.md)、[跨字段焦点与拒焦验收](docs/macos-focus-after-click.md)及[无网络双字段夹具](examples/acceptance/click-text/README.md)。
 
 通用截图链路的改动、跨应用 release 对照与复测方法见[通用截图性能](docs/generic-capture-performance.md)。模型往返与用户任务墙钟要另算，见[客户端分段计时](docs/client-turn-latency.md)；首次发布构建和键盘批次的基线见[第一轮性能验收](docs/computer-use-performance.md)。macOS 上「图已经回来了，还在等什么」的实测见[逐步决策延迟](docs/macos-decision-latency.md)。
 

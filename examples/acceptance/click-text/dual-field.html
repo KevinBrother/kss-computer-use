@@ -7,29 +7,55 @@
  .token{font:700 40px ui-monospace,Menlo,monospace;background:#fff3b0;display:inline-block;padding:8px 18px;border:3px solid #333;margin:12px 0 28px}
  .row{display:flex;gap:48px;align-items:flex-start}
  .col{width:380px}
- label{display:block;font-weight:700;font-size:22px;margin-bottom:8px}
+ label{display:block;font-weight:700;font-size:22px;line-height:1.2;min-height:2.4em;margin-bottom:8px}
  #guard-col label{color:#1a5fb4}#target-col label{color:#a51d2d}
  input{width:100%;box-sizing:border-box;font:26px ui-monospace,Menlo,monospace;padding:12px;border:4px solid #888;border-radius:6px}
  #guard{border-color:#1a5fb4}#target{border-color:#a51d2d}
  input:focus{outline:4px solid #f5c211}
- #status{margin-top:28px;font:18px ui-monospace,Menlo,monospace;color:#444}
+ .mark{width:34px;height:34px;margin:6px auto 0;background:#9135ba}#target-col .mark{background:#00a9b8}
+ #status,#evidence{margin-top:10px;font:18px ui-monospace,Menlo,monospace;color:#444}
+ #bits{display:flex;gap:6px;margin:12px 0}#bits span{width:18px;height:18px}
 </style></head><body><main>
 <h1>Dual field fixture (no network, no submit)</h1>
 <div>Type this word into the TARGET box:</div>
 <div class="token" id="token"></div>
 <div class="row">
- <div class="col" id="guard-col"><label for="guard">GUARD (keep empty, do not type here)</label><input id="guard" autocomplete="off" spellcheck="false" autofocus></div>
- <div class="col" id="target-col"><label for="target">TARGET (type the word here)</label><input id="target" autocomplete="off" spellcheck="false"></div>
+ <div class="col" id="guard-col"><label for="guard">GUARD (keep empty, do not type here)</label><input id="guard" autocomplete="off" spellcheck="false" autofocus><div class="mark" aria-hidden="true"></div></div>
+ <div class="col" id="target-col"><label for="target">TARGET (type the word here)</label><input id="target" autocomplete="off" spellcheck="false"><div class="mark" aria-hidden="true"></div></div>
 </div>
-<div id="status"></div>
+<div id="status"></div><div id="evidence"></div><div id="bits" aria-hidden="true"></div>
 </main>
 <script>
  const abc="BCDFGHJKLMNPQRSTVWXZ";let t="";
  for(let i=0;i<4;i++)t+=abc[Math.floor(Math.random()*abc.length)];
  t+="-"+String(Math.floor(1000+Math.random()*9000));
+ const params=new URLSearchParams(location.search), word=params.get("word") || "";
+ if (/^[BCDFGHJKLMNPQRSTVWXZ]{4}-[1-9][0-9]{3}$/.test(word) && word.length===9) t=word;
+ const refuse=params.get("mode")==="no-focus";
  document.getElementById("token").textContent=t;
  const g=document.getElementById("guard"),x=document.getElementById("target"),s=document.getElementById("status");
- let guardTouched=false;
- function upd(){s.textContent="guard_chars="+g.value.length+"  target_chars="+x.value.length+"  target_match="+(x.value===t)+"  guard_clean="+(!guardTouched && g.value==="")}
- g.oninput=()=>{guardTouched=true;upd()};x.oninput=upd;upd();g.focus();
+ const bits=document.getElementById("bits"), evidence=document.getElementById("evidence");
+ for(let i=0;i<12;i++) bits.append(document.createElement("span"));
+ let guardTouched=false, targetDown=false, first="PENDING", pointer=null;
+ const focused=e=>document.hasFocus() && document.activeElement===e;
+ const nameOf=e=>e===g?"GUARD":e===x?"TARGET":"OTHER";
+ function upd(){
+   const clean=!guardTouched && g.value==="", match=x.value===t;
+   s.textContent="guard_chars="+g.value.length+"  target_chars="+x.value.length+"  target_match="+match+"  guard_clean="+clean;
+   evidence.textContent="focus="+nameOf(document.hasFocus()?document.activeElement:null)+"  pointer="+nameOf(pointer)+"  first="+first+"  target_down="+targetDown+"  mode="+(refuse?"no-focus":"normal");
+   const flags=[focused(g),focused(x),pointer===g,pointer===x,first==="OK",first==="FAIL",clean,match,!g.value,!x.value,targetDown];
+   Array.from(bits.children).forEach((b,i)=>b.style.backgroundColor=i===0?"#eb812e":flags[i-1]?"#32b74e":"#545862");
+ }
+ function edited(e){
+   if(e===g) guardTouched=true;
+   if(e!==x || !focused(x)) first="FAIL";
+   else if(first==="PENDING") first=x.value[0]===t[0]?"OK":"FAIL";
+   upd();
+ }
+ g.oninput=()=>edited(g); x.oninput=()=>edited(x);
+ x.addEventListener("mousedown",e=>{if(e.button===0){if(e.isTrusted) targetDown=true;if(refuse)e.preventDefault();upd()}});
+ for(const kind of ["pointerover","pointermove","pointerdown"]) document.addEventListener(kind,e=>{pointer=e.target;upd()});
+ document.addEventListener("pointerout",e=>{pointer=e.relatedTarget;upd()});
+ window.addEventListener("focus",upd,true); window.addEventListener("blur",()=>{upd();queueMicrotask(upd)},true);
+ g.focus();upd();
 </script></body></html>

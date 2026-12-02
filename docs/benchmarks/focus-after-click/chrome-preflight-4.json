@@ -1,0 +1,69 @@
+{
+  "transport": "direct stdio macOS",
+  "release": "f6483ddd9595b3c4b8804d98f4d036aeed6adfc58e8eabf5bc583c6101295449",
+  "fixture_sha256": {
+    "Chrome": "ba0d214f5663247268ccf13850b4bcb5d57d3a3ee3fa1e60ab108132f7a9c431"
+  },
+  "collector_sha256": {
+    "live_pixels.py": "6bf9ba1c3084a67069653818c96db071063cdc9b76166c3d2462600b99fc9570",
+    "live_guard.py": "88b324e9e5f4ed2ef0bf81685de5b87fca12c0249991dbbfec212381e4f04ba9",
+    "live.py": "5277ba3651718ff521655db843540b10e947dd3ffa602111eba6e294d5b9e519"
+  },
+  "preflight": true,
+  "clock": "milliseconds monotonic from process epoch",
+  "operator": "deterministic fixture-visible classifier; no model calls",
+  "rows": [
+    {
+      "app": "Chrome",
+      "arm": "A",
+      "negative": false,
+      "status": "stopped",
+      "calls": [
+        {
+          "phase": "setup_observe",
+          "op": "observe",
+          "text_requested": false,
+          "start_ms": 2918.621,
+          "end_ms": 3219.495,
+          "crop_size": [
+            1140,
+            684
+          ],
+          "embedded_icc_present": false,
+          "swatch_wh": {
+            "guard": [
+              32,
+              33
+            ],
+            "target": [
+              32,
+              33
+            ],
+            "anchor": [
+              16,
+              17
+            ]
+          },
+          "expected_target_patch_flat": false
+        }
+      ],
+      "setup_start_ms": 201.239,
+      "recipe_advertised": true,
+      "close": {
+        "state": "closed",
+        "cleanup_outcome": "released"
+      },
+      "reason": "ambiguous_status_patch",
+      "end_ms": 3511.247
+    },
+    {
+      "app": "Chrome",
+      "arm": "A",
+      "negative": true,
+      "status": "not_attempted",
+      "calls": []
+    }
+  ],
+  "reason": "ambiguous_status_patch",
+  "finished": false
+}

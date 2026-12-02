@@ -12,8 +12,14 @@ A status line reports `guard_chars / target_chars / target_match / guard_clean` 
   From this directory: `build=$(mktemp -d) && swiftc -O DualField.swift -o "$build/DualField"`; run `"$build/DualField"`.
   `kill -USR1 <pid>` resets (new word, clears fields, focuses GUARD); `kill -TERM <pid>` quits. Signal only the fixture you started. Neither fixture writes field contents to disk.
 
-The fixtures do not know about any tool; the operator sees the screenshot, finds the TARGET box and the word,
-clicks the target, and types the word. Success means the entire word (including its first character) is visible in TARGET, GUARD is empty, and the final on-screen indicators read `target_match=true` and `guard_clean=true`.
+### Reading a focus trial
+
+- Start a fresh trial and position the pointer inside the left GUARD before the measured observation. The fixture does not move it. Require `focus=GUARD pointer=GUARD first=PENDING`, both fields empty, GUARD clean, and no TARGET down. Pointer location alone is **not** focus or evidence of a click.
+- In an ordinary two-step trial click TARGET and check its returned image: `target_down=true focus=TARGET`, both fields still empty, first pending. If focus is wrong or unclear **do not type**. After typing require `first=OK focus=TARGET guard_clean=true target_match=true` and the complete visible word in TARGET. The first edit must be in the focused TARGET and start with the correct character (a single insertion may contain the whole word). An edit before focus, wrong first character, or any GUARD edit cannot be repaired by later clicks, deletion or corrected text.
+- To test that decision without typing, append `?mode=no-focus` to the browser URL, or run `DUAL_FIELD_MODE=no-focus "$build/DualField"`. This mode receives TARGET left-down but declines its default mouse focus behavior. After one click expect `target_down=true focus=GUARD first=PENDING` and both fields empty. Stop there: this is a **two-step, click-only negative control**, not a batch acceptance case. The down bit latches a trusted left mousedown on the browser TARGET / AppKit TARGET control’s own mouseDown, not up, click count, or a generic hit test. Reset between trials.
+- For reproducible expected words optionally add `word=BCDF-1234` as a URL query parameter or set `DUAL_FIELD_WORD=BCDF-1234`. Use a fresh value per trial; an override persists through reload/reset. Without overrides both fixtures still generate a new word normally. Confirm the actual word from the frame.
+
+The purple / cyan squares (34 units) are centered 6 units below the left / right fields. The status strip is a redundant readout: orange anchor, then focus GUARD, focus TARGET, pointer GUARD, pointer TARGET, first OK, first FAIL, GUARD clean, TARGET exact match, GUARD empty, TARGET empty, TARGET left-down. All squares are 18 units, separated by 6; anchor `#eb812e`, true `#32b74e`, false `#545862`. This is instrumentation for these two fixtures only.
 
 ## Compare two steps with one batch (macOS)
 

@@ -1,0 +1,154 @@
+{
+  "kind": "formal-plan-not-run",
+  "preflight": false,
+  "release": "f6483ddd9595b3c4b8804d98f4d036aeed6adfc58e8eabf5bc583c6101295449",
+  "transport": "direct stdio macOS",
+  "reason": "both_apps_must_pass_normal_and_refusal_read_only_preflights",
+  "rows": [
+    {
+      "app": "Chrome",
+      "ordinal": 1,
+      "arm": "A",
+      "negative": false,
+      "status": "not_attempted",
+      "calls": []
+    },
+    {
+      "app": "Chrome",
+      "ordinal": 2,
+      "arm": "B",
+      "negative": false,
+      "status": "not_attempted",
+      "calls": []
+    },
+    {
+      "app": "Chrome",
+      "ordinal": 3,
+      "arm": "B",
+      "negative": false,
+      "status": "not_attempted",
+      "calls": []
+    },
+    {
+      "app": "Chrome",
+      "ordinal": 4,
+      "arm": "A",
+      "negative": false,
+      "status": "not_attempted",
+      "calls": []
+    },
+    {
+      "app": "Chrome",
+      "ordinal": 5,
+      "arm": "A",
+      "negative": false,
+      "status": "not_attempted",
+      "calls": []
+    },
+    {
+      "app": "Chrome",
+      "ordinal": 6,
+      "arm": "B",
+      "negative": false,
+      "status": "not_attempted",
+      "calls": []
+    },
+    {
+      "app": "Chrome",
+      "ordinal": 7,
+      "arm": "B",
+      "negative": false,
+      "status": "not_attempted",
+      "calls": []
+    },
+    {
+      "app": "Chrome",
+      "ordinal": 8,
+      "arm": "A",
+      "negative": false,
+      "status": "not_attempted",
+      "calls": []
+    },
+    {
+      "app": "Chrome",
+      "ordinal": 9,
+      "arm": "A",
+      "negative": true,
+      "status": "not_attempted",
+      "calls": []
+    },
+    {
+      "app": "AppKit",
+      "ordinal": 1,
+      "arm": "A",
+      "negative": false,
+      "status": "not_attempted",
+      "calls": []
+    },
+    {
+      "app": "AppKit",
+      "ordinal": 2,
+      "arm": "B",
+      "negative": false,
+      "status": "not_attempted",
+      "calls": []
+    },
+    {
+      "app": "AppKit",
+      "ordinal": 3,
+      "arm": "B",
+      "negative": false,
+      "status": "not_attempted",
+      "calls": []
+    },
+    {
+      "app": "AppKit",
+      "ordinal": 4,
+      "arm": "A",
+      "negative": false,
+      "status": "not_attempted",
+      "calls": []
+    },
+    {
+      "app": "AppKit",
+      "ordinal": 5,
+      "arm": "A",
+      "negative": false,
+      "status": "not_attempted",
+      "calls": []
+    },
+    {
+      "app": "AppKit",
+      "ordinal": 6,
+      "arm": "B",
+      "negative": false,
+      "status": "not_attempted",
+      "calls": []
+    },
+    {
+      "app": "AppKit",
+      "ordinal": 7,
+      "arm": "B",
+      "negative": false,
+      "status": "not_attempted",
+      "calls": []
+    },
+    {
+      "app": "AppKit",
+      "ordinal": 8,
+      "arm": "A",
+      "negative": false,
+      "status": "not_attempted",
+      "calls": []
+    },
+    {
+      "app": "AppKit",
+      "ordinal": 9,
+      "arm": "A",
+      "negative": true,
+      "status": "not_attempted",
+      "calls": []
+    }
+  ],
+  "finished": false
+}
